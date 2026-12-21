@@ -5,7 +5,7 @@
 // @version      3.0.0
 // @description  Turns docs.python.org into a bilingual (RU/EN) guide to stdlib modules and their modern alternatives: roles, shares, difficulty, problems solved, install commands, catalog, export.
 // @description:ru Превращает docs.python.org в двуязычный (RU/EN) навигатор по stdlib и современным альтернативам: роли, доли, сложность, решаемые проблемы, команды установки, каталог, экспорт.
-// @author       Leonid Antonov (ktyz1992), Claude (Anthropic)
+// @author       Leonid Antonov (ktyz1992), Claude (Anthropic), Gemini (Google)
 // @license      MIT
 // @homepageURL  https://github.com/ktyz1992/python-docs-navigator
 // @supportURL   https://github.com/ktyz1992/python-docs-navigator/issues
