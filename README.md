@@ -15,8 +15,8 @@
     <td width="50%"><img src="docs/2.jpg" alt="Catalog"></td>
   </tr>
   <tr>
-    <td align="center">Подсказка на оглавлении</td>
-    <td align="center">Каталог</td>
+    <td align="center">Index tooltip</td>
+    <td align="center">Catalog</td>
   </tr>
 </table>
 
