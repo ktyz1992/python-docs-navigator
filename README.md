@@ -11,8 +11,8 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/1.jpg" alt="Подсказка с альтернативами"></td>
-    <td width="50%"><img src="docs/2.jpg" alt="Каталог альтернатив"></td>
+    <td width="50%"><img src="docs/1.jpg" alt="Index tooltip"></td>
+    <td width="50%"><img src="docs/2.jpg" alt="Catalog"></td>
   </tr>
   <tr>
     <td align="center">Подсказка на оглавлении</td>
