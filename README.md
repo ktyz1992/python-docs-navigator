@@ -4,7 +4,9 @@
 ![Userscript](https://img.shields.io/badge/userscript-Tampermonkey%20%7C%20Violentmonkey-green)
 ![Languages](https://img.shields.io/badge/UI-RU%20%7C%20EN-orange)
 
-**[Русский](#русский) · [English](#english)**
+
+[**⬇ INSTALL USER-SCRIPT**](https://raw.githubusercontent.com/ktyz1992/python-docs-navigator/main/python-docs-navigator.user.js)
+
 
 <table>
   <tr>
@@ -18,6 +20,9 @@
 </table>
 
 ---
+
+
+**[Русский](#русский) · [English](#english)**
 
 ## Русский
 
