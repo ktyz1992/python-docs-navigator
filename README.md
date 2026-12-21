@@ -6,6 +6,7 @@
 
 
 [**⬇ INSTALL USER-SCRIPT**](https://raw.githubusercontent.com/ktyz1992/python-docs-navigator/main/python-docs-navigator.user.js)
+<sub>Requires a userscript manager extension (Tampermonkey or Violentmonkey)</sub>
 
 
 <table>
