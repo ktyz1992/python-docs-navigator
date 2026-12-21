@@ -2,7 +2,7 @@
 // @name         Python Docs Navigator: stdlib vs modern ecosystem
 // @name:ru      Python Docs Navigator: stdlib и современная экосистема
 // @namespace    https://github.com/ktyz1992/python-docs-navigator
-// @version      3.0.0
+// @version      3.1.0
 // @description  Turns docs.python.org into a bilingual (RU/EN) guide to stdlib modules and their modern alternatives: roles, shares, difficulty, problems solved, install commands, catalog, export.
 // @description:ru Превращает docs.python.org в двуязычный (RU/EN) навигатор по stdlib и современным альтернативам: роли, доли, сложность, решаемые проблемы, команды установки, каталог, экспорт.
 // @author       Leonid Antonov (ktyz1992), Claude (Anthropic), Gemini (Google)
@@ -43,8 +43,8 @@
     [10, "Регулярные выражения", [["re", "stdlib", "85%", "встроенные регулярки"], ["regex", "надмножество", "11%", "расширенный синтаксис и Unicode"], ["re2", "ускоритель / drop-in", "4%", "линейное время без ReDoS"]]],
     [11, "Функциональные обёртки и кэш", [["functools", "stdlib", "76%", "lru_cache, partial, wraps"], ["cachetools", "компаньон", "16%", "TTL/LFU-кэши"], ["toolz", "компаньон", "5%", "композиция и каррирование"], ["cytoolz", "ускоритель / drop-in", "3%", "быстрая Cython-версия toolz"]]],
     [12, "Комбинаторика и итераторы", [["itertools", "stdlib", "82%", "встроенные ленивые генераторы"], ["more-itertools", "компаньон", "18%", "расширенные рецепты над итераторами"]]],
-    [13, "Модульное тестирование", [["pytest", "полная замена", "78%", "фикстуры, параметризация и плагины"], ["unittest", "stdlib", "22%", "встроенный раннер без зависимостей"]]],
-    [14, "HTTP-клиенты, серверы и URL", [["httpx", "полная замена", "44%", "единый sync/async клиент с HTTP/2"], ["urllib", "stdlib", "22%", "встроенный разбор URL и простые запросы"], ["uvicorn", "расширение задачи", "16%", "ASGI-сервер"], ["yarl", "полная замена", "8%", "неизменяемые URL"], ["http", "stdlib", "6%", "протокольные примитивы"], ["granian", "расширение задачи", "4%", "ASGI/WSGI-сервер на Rust"]]],
+    [13, "Модульное тестирование", [["pytest", "полная замена", "72%", "фикстуры, параметризация и плагины"], ["unittest", "stdlib", "20%", "встроенный раннер без зависимостей"], ["hypothesis", "расширение задачи", "8%", "property-based тестирование с генерацией граничных случаев"]]],
+    [14, "HTTP-клиенты, серверы и URL", [["requests", "полная замена", "28%", "синхронный HTTP-клиент де-факто"], ["httpx", "полная замена", "24%", "единый sync/async клиент с HTTP/2"], ["urllib", "stdlib", "14%", "встроенный разбор URL и простые запросы"], ["uvicorn", "расширение задачи", "12%", "ASGI-сервер"], ["aiohttp", "полная замена", "9%", "асинхронный HTTP-клиент и сервер"], ["yarl", "полная замена", "5%", "неизменяемые URL"], ["http", "stdlib", "3%", "протокольные примитивы"], ["tenacity", "компаньон", "3%", "повторы запросов с задержкой и джиттером"], ["granian", "расширение задачи", "2%", "ASGI/WSGI-сервер на Rust"]]],
     [15, "Асинхронный цикл событий", [["asyncio", "stdlib", "64%", "встроенный async-рантайм"], ["anyio", "компаньон", "18%", "структурная конкурентность поверх бэкендов"], ["uvloop", "ускоритель / drop-in", "12%", "быстрый цикл событий на libuv"], ["trio", "полная замена", "6%", "строгие nursery и отмена задач"]]],
     [16, "Запуск внешних команд", [
       ["subprocess", "stdlib", "80%", "безопасный запуск процессов"],
@@ -57,7 +57,7 @@
     [19, "Перечисления", [["enum", "stdlib", "100%", "Enum, IntEnum, StrEnum, Flag; замены нет"]]],
     [20, "Контекстные менеджеры", [["contextlib", "stdlib", "82%", "contextmanager, ExitStack, suppress"], ["anyio", "компаньон", "18%", "CancelScope и TaskGroup"]]],
     [21, "Абстрактные базовые классы", [["abc", "stdlib", "100%", "ABC и декоратор @abstractmethod; замены нет"]]],
-    [22, "Реляционные и встраиваемые БД", [["SQLAlchemy", "полная замена", "46%", "ORM и конструктор SQL"], ["sqlite3", "stdlib", "30%", "встроенная файловая СУБД"], ["duckdb", "расширение задачи", "16%", "аналитическая колоночная СУБД"], ["aiosqlite", "компаньон", "8%", "асинхронная обёртка над sqlite3"]]],
+    [22, "Реляционные и встраиваемые БД", [["SQLAlchemy", "полная замена", "42%", "ORM и конструктор SQL"], ["sqlite3", "stdlib", "27%", "встроенная файловая СУБД"], ["duckdb", "расширение задачи", "15%", "аналитическая колоночная СУБД"], ["alembic", "компаньон", "9%", "миграции схемы БД для SQLAlchemy"], ["aiosqlite", "компаньон", "7%", "асинхронная обёртка над sqlite3"]]],
     [23, "Временные файлы и каталоги", [["tempfile", "stdlib", "100%", "безопасное создание временных файлов и папок; замены нет"]]],
     [24, "Поверхностное и глубокое копирование", [["copy", "stdlib", "100%", "функции copy() и deepcopy(); замены нет"]]],
     [25, "Форматирование стектрейсов и диагностика", [["rich", "расширение задачи", "62%", "цветные трейсбеки с контекстом переменных"], ["traceback", "stdlib", "38%", "встроенное извлечение и печать стека"]]],
@@ -65,23 +65,13 @@
     [27, "Встроенные типы рантайма", [["types", "stdlib", "100%", "SimpleNamespace, ModuleType, FunctionType, MappingProxyType; замены нет"]]],
     [28, "Предупреждения времени выполнения", [["warnings", "stdlib", "100%", "выпуск и фильтрация DeprecationWarning и UserWarning; замены нет"]]],
     [29, "Потоки, процессы и пулы исполнителей", [["threading", "stdlib", "34%", "потоки и блокировки"], ["concurrent", "stdlib", "26%", "ThreadPoolExecutor и ProcessPoolExecutor"], ["multiprocessing", "stdlib", "18%", "процессы и общая память"], ["anyio", "компаньон", "12%", "пул потоков и группы задач"], ["joblib", "расширение задачи", "6%", "параллельные циклы с кэшем"], ["ray", "расширение задачи", "4%", "кластерные задачи"]]],
-    [30, "TLS, сертификаты и криптография", [["cryptography", "расширение задачи", "55%", "сертификаты X.509, шифрование и подписи"], ["ssl", "stdlib", "33%", "встроенный TLS-слой сокетов"], ["truststore", "компаньон", "12%", "системное хранилище сертификатов ОС"]]],
+    [30, "TLS, сертификаты и криптография", [["cryptography", "расширение задачи", "50%", "сертификаты X.509, шифрование и подписи"], ["ssl", "stdlib", "28%", "встроенный TLS-слой сокетов"], ["certifi", "компаньон", "12%", "корневой набор сертификатов Mozilla"], ["truststore", "компаньон", "10%", "системное хранилище сертификатов ОС"]]],
     [31, "Криптографическое хеширование", [["hashlib", "stdlib", "78%", "SHA-256 и встроенные хеши"], ["argon2-cffi", "расширение задачи", "14%", "стойкое хеширование паролей"], ["blake3", "ускоритель / drop-in", "8%", "быстрый SIMD-хеш"]]],
     [32, "Генерация случайных чисел и токенов", [["random", "stdlib", "54%", "прикладной ГСЧ"], ["secrets", "stdlib", "30%", "криптостойкие токены"], ["numpy", "расширение задачи", "16%", "векторизованный Generator и распределения"]]],
     [33, "Базовая математика и массивы", [["math", "stdlib", "62%", "скалярные математические функции в прикладном коде"], ["numpy", "расширение задачи", "38%", "векторизованные массивы и матрицы"]]],
     [34, "Поиск файлов по маске", [["glob", "stdlib", "85%", "встроенные шаблоны путей"], ["wcmatch", "надмножество", "15%", "расширенные маски и исключения"]]],
-        [35, "Конфиги TOML и INI", [
-      ["tomllib", "stdlib", "48%", "встроенное чтение TOML"],
-      ["pydantic-settings", "полная замена", "24%", "типизированные настройки из env и файлов"],
-      ["configparser", "stdlib", "11%", "INI-файлы"],
-      ["tomlkit", "расширение задачи", "9%", "запись TOML с сохранением комментариев"],
-      ["msgspec", "расширение задачи", "8%", "быстрое чтение/запись TOML со строгой валидацией схем"],
-    ]],
-    [36, "Табличные файлы CSV", [
-      ["csv", "stdlib", "60%", "построчное чтение и запись без зависимостей"],
-      ["polars", "полная замена", "28%", "быстрый многопоточный разбор на Rust"],
-      ["duckdb", "расширение задачи", "12%", "прямые SQL-запросы поверх CSV-файлов"],
-    ]],
+    [35, "Конфиги TOML и INI", [["tomllib", "stdlib", "44%", "встроенное чтение TOML"], ["pydantic-settings", "полная замена", "22%", "типизированные настройки из env и файлов"], ["configparser", "stdlib", "10%", "INI-файлы"], ["tomlkit", "расширение задачи", "9%", "запись TOML с сохранением комментариев"], ["msgspec", "расширение задачи", "8%", "быстрое чтение/запись TOML со строгой валидацией схем"], ["tomli-w", "компаньон", "7%", "минималистичная запись TOML без сохранения комментариев"]]],
+    [36, "Табличные файлы CSV", [["csv", "stdlib", "44%", "построчное чтение и запись без зависимостей"], ["pandas", "полная замена", "26%", "классический DataFrame для таблиц и анализа"], ["polars", "полная замена", "20%", "быстрый многопоточный разбор на Rust"], ["duckdb", "расширение задачи", "10%", "прямые SQL-запросы поверх CSV-файлов"]]],
     [37, "Кодирование Base64", [["base64", "stdlib", "90%", "встроенные Base64/Base32/Base16"], ["pybase64", "ускоритель / drop-in", "10%", "SIMD-ускорение"]]],
     [38, "Шаблоны и строковые константы", [["string", "stdlib", "52%", "константы символов и Template"], ["Jinja2", "расширение задачи", "48%", "полноценный шаблонизатор"]]],
     [39, "Сетевые сокеты", [["socket", "stdlib", "68%", "низкоуровневые TCP/UDP-сокеты"], ["anyio", "полная замена", "22%", "переносимые async-потоки"], ["trio", "полная замена", "10%", "безопасные async-сокеты"]]],
@@ -103,7 +93,7 @@
     [55, "Метаданные точки входа", [["__main__", "stdlib", "100%", "область видимости запускаемого сценария; замены нет"]]],
     [56, "Виртуальные окружения и начальная установка пакетов", [["uv", "полная замена", "60%", "окружения и пакеты на Rust"], ["venv", "stdlib", "32%", "встроенные виртуальные окружения"], ["ensurepip", "stdlib", "8%", "начальная установка pip"]]],
     [57, "Определение MIME-типа", [["mimetypes", "stdlib", "64%", "сопоставление по расширению файла"], ["python-magic", "расширение задачи", "22%", "сигнатуры через libmagic"], ["filetype", "расширение задачи", "14%", "сигнатуры на чистом Python"]]],
-    [58, "Кодеки и Unicode", [["unicodedata", "stdlib", "46%", "таблицы категорий и NFC/NFD"], ["codecs", "stdlib", "28%", "потоковые кодеки"], ["charset-normalizer", "расширение задачи", "14%", "автоопределение кодировки"], ["regex", "расширение задачи", "8%", "Unicode-свойства в регулярках"], ["ftfy", "расширение задачи", "4%", "починка битой кодировки"], ["encodings", "stdlib", "", "внутренний реестр кодировок CPython; замены нет"]]],
+    [58, "Кодеки и Unicode", [["unicodedata", "stdlib", "43%", "таблицы категорий и NFC/NFD"], ["codecs", "stdlib", "26%", "потоковые кодеки"], ["charset-normalizer", "расширение задачи", "13%", "автоопределение кодировки"], ["regex", "расширение задачи", "8%", "Unicode-свойства в регулярках"], ["python-slugify", "расширение задачи", "6%", "транслитерация и URL-безопасные slug-строки"], ["ftfy", "расширение задачи", "4%", "починка битой кодировки"], ["encodings", "stdlib", "", "внутренний реестр кодировок CPython; замены нет"]]],
     [59, "Бинарная сериализация объектов", [["pickle", "stdlib", "48%", "встроенная сериализация Python-объектов"], ["pydantic", "полная замена", "28%", "безопасный обмен по схемам"], ["msgspec", "полная замена", "14%", "быстрый MessagePack/JSON"], ["cloudpickle", "надмножество", "10%", "сериализация лямбд и замыканий"]]],
     [60, "Двоичные структуры и протоколы", [["struct", "stdlib", "84%", "упаковка по форматным строкам"], ["construct", "полная замена", "16%", "декларативные бинарные парсеры"]]],
     [61, "Описательная и научная статистика", [["scipy", "расширение задачи", "62%", "распределения, критерии и тесты"], ["statistics", "stdlib", "38%", "базовые средние и квантили"]]],
@@ -111,7 +101,7 @@
     [63, "Секреты и ввод пароля", [["keyring", "расширение задачи", "54%", "системное хранилище секретов ОС"], ["getpass", "stdlib", "46%", "скрытый ввод пароля в терминале"]]],
     [64, "Интерактивная отладка", [["pdb", "stdlib", "50%", "встроенный консольный отладчик"], ["debugpy", "полная замена", "32%", "DAP-отладчик для IDE"], ["ipdb", "надмножество", "12%", "pdb с интерфейсом IPython"], ["bdb", "stdlib", "6%", "базовый движок точек останова"]]],
     [65, "Профилирование CPU, памяти и бенчмарки", [["profiling", "stdlib", "30%", "единый пакет Python 3.15 (tracing и sampling / Tachyon)"], ["timeit", "stdlib", "24%", "быстрые микробенчмарки"], ["py-spy", "полная замена", "16%", "внешний сэмплинг CPU"], ["tracemalloc", "stdlib", "10%", "снимки памяти"], ["memray", "полная замена", "7%", "память Python и C/C++"], ["pstats", "stdlib", "5%", "разбор отчётов"], ["scalene", "полная замена", "3%", "CPU/GPU/память по строкам"], ["pyperf", "полная замена", "2%", "изолированные бенчмарки"], ["snakeviz", "компаньон", "1%", "визуализация в браузере"], ["tuna", "компаньон", "1%", "профили и время импорта"], ["profile", "stdlib", "1%", "устаревающий профайлер на Python"]]],
-    [66, "Красивый вывод и форматирование в терминале", [["rich", "расширение задачи", "60%", "таблицы, стили, перенос и rich.repr"], ["pprint", "stdlib", "22%", "печать словарей и списков"], ["textwrap", "stdlib", "14%", "перенос строк"], ["reprlib", "stdlib", "4%", "усечение длинных repr"]]],
+    [66, "Красивый вывод и форматирование в терминале", [["rich", "расширение задачи", "50%", "таблицы, стили, перенос и rich.repr"], ["tqdm", "расширение задачи", "20%", "лёгкий прогресс-бар для циклов и потоков"], ["pprint", "stdlib", "16%", "печать словарей и списков"], ["textwrap", "stdlib", "10%", "перенос строк"], ["reprlib", "stdlib", "4%", "усечение длинных repr"]]],
     [67, "Разбор аргументов в стиле оболочки", [["shlex", "stdlib", "100%", "split() и экранирование quote(); замены нет"]]],
     [68, "Сопоставление имён по шаблону", [["fnmatch", "stdlib", "84%", "простые маски * и ?"], ["wcmatch", "надмножество", "16%", "расширенные шаблоны и исключения"]]],
     [69, "Сравнение последовательностей и строк", [["difflib", "stdlib", "64%", "текстовые диффы и базовое сходство"], ["rapidfuzz", "полная замена", "36%", "быстрое нечёткое сравнение на C++"]]],
@@ -149,7 +139,7 @@
     [101, "Аудиофайлы и звуковые сигналы", [["soundfile", "расширение задачи", "44%", "WAV, FLAC и OGG через libsndfile"], ["sounddevice", "расширение задачи", "30%", "вывод звука через PortAudio"], ["wave", "stdlib", "20%", "чтение и запись WAV"], ["winsound", "stdlib", "6%", "системные звуки Windows"]]],
     [102, "Генерация документации", [["sphinx", "полная замена", "48%", "reST, API-индексы и перекрёстные ссылки"], ["mkdocs", "полная замена", "34%", "документация из Markdown"], ["pydoc", "stdlib", "18%", "встроенная справка по модулям"], ["pydoc_data", "stdlib", "", "справочные данные; замены нет"]]],
     [103, "Старые парсеры CLI (getopt, optparse)", [["click", "полная замена", "46%", "явные опции и подкоманды"], ["typer", "полная замена", "28%", "типизированный CLI"], ["cyclopts", "полная замена", "14%", "типизированные аргументы без click"], ["optparse", "stdlib", "7%", "сохранён ради совместимости"], ["getopt", "stdlib", "5%", "флаги в стиле C"]]],
-    [104, "Среда разработки и анализ кода", [["ruff", "расширение задачи", "58%", "линтер и форматтер на Rust"], ["basedpyright", "расширение задачи", "30%", "строгая проверка типов"], ["idlelib", "stdlib", "12%", "встроенный редактор IDLE"]]],
+    [104, "Среда разработки и анализ кода", [["ruff", "расширение задачи", "50%", "линтер и форматтер на Rust"], ["mypy", "расширение задачи", "24%", "классический статический проверщик типов"], ["basedpyright", "расширение задачи", "18%", "строгая проверка типов на базе pyright"], ["idlelib", "stdlib", "8%", "встроенный редактор IDLE"]]],
     [105, "Учебная 2D-графика", [["pygame-ce", "расширение задачи", "56%", "движок на SDL от сообщества"], ["turtle", "stdlib", "44%", "встроенная черепашья графика"], ["turtledemo", "stdlib", "", "примеры; замены нет"]]],
     [106, "Внутренний тестовый пакет CPython", [["pytest", "полная замена", "86%", "стандарт тестирования прикладных проектов"], ["test", "stdlib", "14%", "набор тестов самого интерпретатора"]]],
     [107, "Встроенные пасхалки", [["this", "stdlib", "50%", "текст «Дзен Python»; замены нет"], ["antigravity", "stdlib", "50%", "открытие комикса xkcd; замены нет"]]],
@@ -202,7 +192,7 @@
     pdb: 2, debugpy: 2, ipdb: 2, bdb: 3,
     timeit: 1, "py-spy": 1, tracemalloc: 2, memray: 2,
     pstats: 2, scalene: 2, pyperf: 2, snakeviz: 1, tuna: 1, profile: 2,
-    rich: 1, pprint: 1, textwrap: 1, reprlib: 1,
+    pprint: 1, textwrap: 1, reprlib: 1,
     shlex: 1, fnmatch: 1, difflib: 2, rapidfuzz: 1, heapq: 1, bisect: 1,
     cffi: 3, ctypes: 3, PyO3: 3, nanobind: 3,
     mmap: 2, atexit: 1, gc: 2, faulthandler: 1,
@@ -238,6 +228,9 @@
     this: 1, antigravity: 1,
           profiling: 2, uuid: 1, "ulid-py": 1, copyreg: 2, pickletools: 2,
     stringprep: 2, plistlib: 1, _thread: 3, trace: 2, tabnanny: 1,
+          hypothesis: 2, requests: 1, aiohttp: 2, tenacity: 1,
+    alembic: 2, certifi: 1, "tomli-w": 1, pandas: 2,
+    "python-slugify": 1, tqdm: 1, mypy: 2,
   };
 
       const EXPLICIT_LINKS = {
@@ -306,6 +299,61 @@
     "102:sphinx": ["pydoc"],
     "102:mkdocs": ["pydoc"],
     "105:pygame-ce": ["turtle"],
+          "108:ulid-py": ["uuid"],
+    "14:requests": ["urllib"],
+    "14:aiohttp": ["urllib", "http"],
+    "14:tenacity": ["urllib"],
+    "35:tomli-w": ["tomllib"],
+    "58:python-slugify": ["unicodedata"],
+  };
+
+
+  // Направленные связи, которые НЕ дублируют пилюлю роли «пакет ↔ stdlib»:
+  // 1) реальные связки, общий API и вложенность между сторонними пакетами;
+  // 2) внутренние зависимости между двумя модулями внутри самого stdlib.
+  const FAMILY_EDGES = [
+    // Сторонние пакеты между собой
+    [6, "msgspec", "pydantic", "у pydantic богаче валидаторы и JSON Schema, но выше вес, чем у msgspec", "pydantic has richer validators and JSON Schema, but more overhead than msgspec"],
+    [11, "toolz", "cytoolz", "cytoolz повторяет API toolz в скомпилированной Cython-реализации", "cytoolz mirrors the toolz API in a compiled Cython implementation"],
+    [15, "trio", "anyio", "anyio переносит модель TaskGroup и CancelScope из trio на asyncio и trio", "anyio brings trio's TaskGroup and CancelScope model to both asyncio and trio"],
+    [18, "click", "typer", "typer использует click как зависимость и работает поверх него", "typer depends on click and runs on top of it"],
+    [46, "lxml", "beautifulsoup4", "beautifulsoup4 умеет использовать lxml как быстрый парсер под капотом", "beautifulsoup4 can use lxml as its underlying parser backend"],
+    [103, "click", "typer", "typer использует click как зависимость и работает поверх него", "typer depends on click and runs on top of it"],
+
+    // Внутренние зависимости внутри самого stdlib
+    [64, "bdb", "pdb", "pdb построен поверх базового движка точек останова bdb", "pdb is built on top of the bdb breakpoint framework"],
+    [76, "token", "tokenize", "tokenize возвращает числовые коды токенов из token", "tokenize emits token type constants defined in token"],
+    [89, "codeop", "code", "code компилирует неполный многострочный ввод через codeop", "code compiles incomplete multi-line input via codeop"],
+          [14, "requests", "httpx", "httpx сохраняет привычный стиль API requests, добавляя async и HTTP/2", "httpx keeps a requests-like API while adding async and HTTP/2"],
+    [14, "yarl", "aiohttp", "aiohttp использует yarl для представления и сборки URL", "aiohttp uses yarl to represent and build URLs"],
+    [22, "SQLAlchemy", "alembic", "alembic строит миграции схемы поверх моделей SQLAlchemy", "alembic manages schema migrations on top of SQLAlchemy models"],
+    [36, "pandas", "polars", "polars решает ту же задачу DataFrame, что и pandas, но на Rust и с ленивыми запросами", "polars solves the same DataFrame problem as pandas, built in Rust with lazy queries"],
+  ];
+
+
+  // Только бесспорные стандарты де-факто для новых проектов (уровень uv и ruff):
+  // там, где альтернативы в теме реально существуют, но в новом коде почти не обсуждаются.
+  const RECOMMENDED = {
+    "13:pytest": [
+      "Бесспорный стандарт тестирования: фикстуры, параметризация и плагины оставляют unittest далеко позади",
+      "Undisputed testing default: fixtures, parametrization and plugins leave unittest far behind",
+    ],
+    "56:uv": [
+      "Закрывает venv, pip, lock-файлы и версии Python в одном быстром бинарнике на Rust",
+      "Replaces venv, pip, lockfiles and Python version management in one fast Rust binary",
+    ],
+    "69:rapidfuzz": [
+      "На порядки быстрее difflib на C++ и без лицензионных ограничений старого fuzzywuzzy",
+      "Orders of magnitude faster than difflib in C++ without legacy fuzzywuzzy licensing caveats",
+    ],
+    "91:filelock": [
+      "Снимает развилку между fcntl (POSIX) и msvcrt (Windows) одним переносимым API",
+      "Eliminates the fcntl (POSIX) vs msvcrt (Windows) split with one portable API",
+    ],
+    "104:ruff": [
+      "Заменяет сразу линтер, сортировщик импортов и форматтер с кратным выигрышем по скорости",
+      "Replaces linter, import sorter and formatter at once with orders-of-magnitude speedups",
+    ],
   };
 
   /* ====================================================================
@@ -483,6 +531,17 @@
     "ulid-py": "Lexicographically sortable 128-bit IDs", "copyreg": "Pickle registration", "pickletools": "Pickle bytecode tools",
     "stringprep": "RFC 3454 string preparation", "plistlib": "Apple .plist read/write", "_thread": "Low-level threading API",
     "trace": "Line-by-line execution trace", "tabnanny": "Detect ambiguous indentation",
+          "hypothesis": "Property-based testing with generated edge cases",
+    "requests": "De facto synchronous HTTP client",
+    "aiohttp": "Async HTTP client and server",
+    "tenacity": "Retries with backoff and jitter",
+    "alembic": "Database schema migrations for SQLAlchemy",
+    "certifi": "Mozilla's root certificate bundle",
+    "tomli-w": "Minimal TOML writer without comment preservation",
+    "pandas": "Classic DataFrames for tabular analysis",
+    "python-slugify": "Unicode transliteration into URL-safe slugs",
+    "tqdm": "Lightweight progress bars for loops and streams",
+    "mypy": "Classic static type checker for Python",
   };
 
   /* PKG_RAW: [имя, [ru: проблема, когда выбирать, нюансы], [en: problem, when, notes], {lic, since, inst, pip}] */
@@ -783,6 +842,51 @@
       ["random нельзя использовать для токенов и паролей.", "Криптостойкие токены, ключи сброса пароля, сравнение за постоянное время.", "Основан на os.urandom."],
       ["random must not be used for tokens and passwords.", "Cryptographically strong tokens, password-reset keys, constant-time comparison.", "Based on os.urandom."],
       { since: "3.6" }],
+        ["requests",
+      ["urllib многословен для повседневных HTTP-запросов, сессий и JSON.", "Синхронные скрипты, интеграции и поддержка существующего кода с огромным числом примеров.", "Нет async и HTTP/2; таймаут по умолчанию отсутствует — всегда передавайте timeout=(connect, read)."],
+      ["urllib is verbose for everyday HTTP calls, sessions and JSON.", "Synchronous scripts, integrations and existing codebases with abundant examples.", "No async or HTTP/2; no default timeout — always pass timeout=(connect, read)."],
+      { lic: "Apache-2.0" }],
+    ["aiohttp",
+      ["Нужен зрелый асинхронный HTTP-клиент и сервер в одном пакете для плотного asyncio-трафика.", "Высоконагруженные async-клиенты с тонкой настройкой пула соединений и лёгкие HTTP/WebSocket-серверы.", "API заметно отличается от requests/httpx; для синхронных вызовов нужен отдельный клиент."],
+      ["You need a mature async HTTP client and server in one package for heavy asyncio traffic.", "High-throughput async clients with fine connection-pool control and lightweight HTTP/WebSocket servers.", "API differs from requests/httpx; synchronous code requires a separate client."],
+      { lic: "Apache-2.0" }],
+    ["pandas",
+      ["Модуль csv читает строки без типов, индексов, группировок и операций над таблицами.", "Исследовательский анализ таблиц, временные ряды и совместимость со всей экосистемой ноутбуков.", "Выше расход памяти и однопоточное выполнение по умолчанию; на больших файлах быстрее polars или duckdb."],
+      ["The csv module reads untyped rows with no indexing, grouping or table operations.", "Exploratory tabular analysis, time series and compatibility with the notebook ecosystem.", "Higher memory usage and single-threaded execution by default; polars or duckdb are faster on large files."],
+      { lic: "BSD-3-Clause" }],
+    ["alembic",
+      ["SQLAlchemy описывает модели и запросы, но не хранит историю изменений схемы БД.", "Версионируемые миграции схемы (autogenerate, upgrade/downgrade) в проектах на SQLAlchemy.", "Автогенерация не видит часть изменений (например, переименования колонок) — скрипты миграций нужно проверять вручную."],
+      ["SQLAlchemy describes models and queries, but does not track schema evolution.", "Versioned schema migrations (autogenerate, upgrade/downgrade) for SQLAlchemy projects.", "Autogenerate misses some changes (such as column renames) — always review generated revisions."],
+      { lic: "MIT" }],
+    ["hypothesis",
+      ["Ручная параметризация проверяет только те граничные случаи, о которых автор вспомнил заранее.", "Поиск редких багов в парсерах, сериализаторах и бизнес-правилах через генерацию и сжатие контрпримеров.", "Тесты работают дольше обычных юнит-тестов — тяжёлые стратегии стоит ограничивать профилями."],
+      ["Manual parametrization only tests edge cases the author thought of in advance.", "Finding subtle bugs in parsers, serializers and invariants via generated and shrunk counterexamples.", "Runs slower than plain unit tests — bound heavy strategies with profiles."],
+      { lic: "MPL-2.0" }],
+    ["tenacity",
+      ["Самописные циклы повторов при сетевых сбоях быстро обрастают ошибками с таймаутами и задержками.", "Декоратор @retry с экспоненциальным backoff, джиттером, фильтром исключений и поддержкой asyncio.", "Повторяйте только идемпотентные операции или запросы с ключом идемпотентности."],
+      ["Hand-rolled retry loops for flaky network calls quickly accumulate timeout and backoff bugs.", "The @retry decorator with exponential backoff, jitter, exception filters and asyncio support.", "Only retry idempotent operations or requests protected by an idempotency key."],
+      { lic: "Apache-2.0" }],
+    ["certifi",
+      ["На части систем и минимальных образов нет актуального системного набора корневых сертификатов.", "Предсказуемый бандл корневых CA Mozilla для HTTP-клиентов и TLS-соединений.", "Не видит локальные корпоративные сертификаты ОС — для них подключайте truststore."],
+      ["Some systems and minimal containers lack an up-to-date root certificate bundle.", "A predictable Mozilla root CA bundle for HTTP clients and TLS connections.", "Does not see local corporate OS certificates — pair with truststore for those."],
+      { lic: "MPL-2.0" }],
+    ["tomli-w",
+      ["Встроенный tomllib умеет только читать TOML, а tomlkit избыточен при простой генерации файла.", "Лёгкая сериализация словарей в TOML без зависимостей, когда сохранять комментарии не требуется.", "Не сохраняет исходное форматирование и комментарии — для правки чужих конфигов берите tomlkit."],
+      ["Built-in tomllib is read-only, while tomlkit is heavier than needed for plain file generation.", "Lightweight zero-dependency TOML dumping when comment preservation is not needed.", "Drops comments and original formatting — use tomlkit when editing hand-written configs."],
+      { lic: "MIT" }],
+    ["python-slugify",
+      ["Обычная нормализация в unicodedata не транслитерирует кириллицу и не собирает чистые URL-идентификаторы.", "Преобразование заголовков и имён файлов на разных языках в аккуратные ASCII-slug.", "На PyPI есть одноимённый пакет slugify — ставьте именно python-slugify."],
+      ["Plain unicodedata normalization does not transliterate Cyrillic or build clean URL identifiers.", "Turning multilingual titles and filenames into clean ASCII slugs.", "An unrelated slugify package exists on PyPI — install python-slugify specifically."],
+      { lic: "MIT" }],
+    ["tqdm",
+      ["Для отображения хода длинного цикла или скачивания часто не нужен весь набор виджетов rich.", "Минималистичный прогресс-бар поверх любого итератора, CLI, потоков и ноутбуков.", "При параллельной записи логов используйте tqdm.write(), чтобы не ломать строку прогресса."],
+      ["Tracking a long loop or download often does not justify pulling in all of rich.", "Minimal progress bars wrapping any iterable across CLIs, threads and notebooks.", "Use tqdm.write() when logging concurrently so output does not break the progress line."],
+      { lic: "MIT / MPL-2.0" }],
+    ["mypy",
+      ["Аннотации типов в Python не проверяются во время выполнения без отдельного статического анализатора.", "Проверка типов в существующих проектах с большой базой плагинов (Django, SQLAlchemy, pydantic).", "На крупных проектах медленнее pyright/basedpyright и мягче по умолчанию без флага --strict."],
+      ["Python type annotations are not checked at runtime without a static analyzer.", "Type checking in codebases relying on mature plugins (Django, SQLAlchemy, pydantic).", "Slower than pyright/basedpyright on large repos and looser by default without --strict."],
+      { lic: "MIT" }],
+
   ];
 
   /* ====================================================================
@@ -919,8 +1023,9 @@
   const LS_KEY = "pdn:settings:v3";
   const DEFAULTS = {
     lang: (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en",
-    minShare: 20, sort: "topic", collapsed: false, theme: "auto", pos: null,
+    minShare: 20, maxLevel: 3, sort: "topic", collapsed: false, theme: "auto", pos: null,
   };
+
   const S = (() => {
     try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(LS_KEY) || "{}") }; }
     catch { return { ...DEFAULTS }; }
@@ -1050,6 +1155,11 @@
     if (selfShare === null) return true;
     return otherVal >= selfShare * (ratio / 100);
   }
+  function passesLevelThreshold(name) {
+    const maxLvl = Number(S.maxLevel) || 3;
+    const lvl = COMPLEXITY[name];
+    return lvl === undefined || lvl <= maxLvl;
+  }
   function altNamesFor(modName, records) {
     return new Set(
       records.flatMap((r) => {
@@ -1057,11 +1167,12 @@
         return r.entries
           .filter(([n, role, share]) =>
             role !== "stdlib" && getLinkedStdMods(r.num, n, r.entries).includes(modName) &&
-            passesShareThreshold(share, selfShare))
+            passesShareThreshold(share, selfShare) && passesLevelThreshold(n))
           .map(([n]) => n);
       })
     );
   }
+
 
   /* ---------- проверка целостности данных ---------- */
   (function validateData() {
@@ -1086,6 +1197,43 @@
         issues.push(`EXPLICIT_LINKS ${key}: «${m}» не stdlib-запись этой темы`);
       }
     }
+    const seenEdges = new Set();
+    for (const [num, from, to, ru, en] of FAMILY_EDGES) {
+      const topic = TOPICS.find((x) => x[0] === num);
+      if (!topic) { issues.push(`FAMILY_EDGES #${num}: нет такой темы`); continue; }
+      const roleByName = new Map(topic[2].map(([n, r]) => [n, r]));
+      if (!roleByName.has(from)) issues.push(`FAMILY_EDGES #${num}: «${from}» нет в теме`);
+      if (!roleByName.has(to)) issues.push(`FAMILY_EDGES #${num}: «${to}» нет в теме`);
+      if (from === to) issues.push(`FAMILY_EDGES #${num}: самопетля на «${from}»`);
+      if (roleByName.has(from) && roleByName.has(to)) {
+        const fromIsStd = roleByName.get(from) === "stdlib";
+        const toIsStd = roleByName.get(to) === "stdlib";
+        if (fromIsStd !== toIsStd) {
+          issues.push(`FAMILY_EDGES #${num}: связь ${from} -> ${to} смешивает stdlib и PyPI (это зона пилюль ролей)`);
+        }
+      }
+      const edgeKey = `${num}:${from}->${to}`;
+      if (seenEdges.has(edgeKey)) issues.push(`FAMILY_EDGES: дубль ${edgeKey}`);
+      seenEdges.add(edgeKey);
+      if (!ru || !en) issues.push(`FAMILY_EDGES ${edgeKey}: пустой текст RU или EN`);
+    }
+        const recTopics = new Set();
+    for (const [key, note] of Object.entries(RECOMMENDED)) {
+      const [numStr, name] = key.split(":");
+      const num = Number(numStr);
+      const topic = TOPICS.find((x) => x[0] === num);
+      if (!topic) { issues.push(`RECOMMENDED ${key}: нет такой темы`); continue; }
+      if (!topic[2].some(([n]) => n === name)) {
+        issues.push(`RECOMMENDED ${key}: «${name}» нет в теме`);
+      }
+      if (recTopics.has(num)) {
+        issues.push(`RECOMMENDED #${num}: больше одного «стандарта де-факто» в теме`);
+      }
+      recTopics.add(num);
+      if (!Array.isArray(note) || !note[0] || !note[1]) {
+        issues.push(`RECOMMENDED ${key}: пустое обоснование RU или EN`);
+      }
+    }
     if (issues.length) console.warn(`[Python Docs Navigator] ${t("dataIssues")} (${issues.length}):\n` + issues.join("\n"));
   })();
 
@@ -1108,6 +1256,36 @@
     }
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
+
+  function syncDocsTheme(mode) {
+    const selects = [...document.querySelectorAll("select")];
+    const nativeSelect = selects.find((sel) => {
+      const vals = [...sel.options].map((o) => o.value);
+      const hasThemeOpts = vals.includes("dark") && vals.includes("light");
+      const onchange = sel.getAttribute("onchange") || "";
+      return hasThemeOpts && (
+        /theme/i.test(onchange) ||
+        /theme/i.test(sel.id) ||
+        /theme/i.test(sel.className) ||
+        !!sel.closest(".theme-selector")
+      );
+    });
+
+    if (nativeSelect) {
+      const target = [...nativeSelect.options].some((o) => o.value === mode)
+        ? mode
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      nativeSelect.value = target;
+      nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    try { localStorage.setItem("currentTheme", mode); } catch { /* ignore */ }
+    if (typeof window.activateTheme === "function") {
+      try { window.activateTheme(mode); } catch { /* ignore */ }
+    }
+  }
+
+
 
   function getPalette(dark) {
     if (dark) {
@@ -1172,6 +1350,9 @@
 .pdn-input:focus{border-color:$lnk}
 .pdn-card{display:flex;flex-direction:column;gap:4px;padding:7px 10px;border-radius:8px;background:$card;border:1px solid $bd}
 .pdn-card.pdn-self{background:$self;border-color:$lnk;border-left:4px solid $lnk;padding:9px 11px}
+.pdn-card{transition:opacity .12s ease,border-color .12s ease,box-shadow .12s ease}
+.pdn-card.pdn-rel{border-color:$lnk}
+.pdn-card.pdn-rel-dim{opacity:.45}
 .pdn-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .pdn-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:14px;color:$lnk}
 .pdn-self .pdn-name{color:$fg;font-size:15px}
@@ -1188,14 +1369,17 @@
 .pdn-code{font-family:ui-monospace,Menlo,Consolas,monospace;background:$inp;border:1px solid $bd;border-radius:5px;padding:2px 6px;font-size:12px;color:$fg}
 .pdn-inl{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .pdn-topic{font-size:12.5px;color:$mut;margin-bottom:8px;font-weight:500}
-.pdn-list{display:flex;flex-direction:column;gap:7px}
+.pdn-list{position:relative;display:flex;flex-direction:column;gap:7px}
 .pdn-sep{height:1px;background:$bd;margin:10px 0}
 .pdn-legend{margin-top:10px;padding-top:8px;border-top:1px solid $bd;font-size:12px;color:$mut}
 .pdn-legend>summary{cursor:pointer;user-select:none;font-weight:600}
 .pdn-legend-box{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 #${TOOLTIP_ID}{position:fixed;z-index:2147483647;max-width:470px;min-width:290px;max-height:78vh;overflow:auto;padding:14px 16px;border-radius:12px;background:$bg;border:1px solid $bd;box-shadow:$sh;font-size:14px;line-height:1.48;display:none;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
 #${PANEL_ID}{position:fixed;z-index:9999;width:min(320px,94vw);max-height:62vh;display:flex;flex-direction:column;border-radius:10px;background:$bg;border:1px solid $bd;box-shadow:$sh}
+#${PANEL_ID}.pdn-snapped{border-radius:10px 10px 0 0;border-bottom:0}
 #${PANEL_ID} .pdn-hdr{display:flex;align-items:center;gap:4px;padding:7px 8px 7px 10px;border-radius:10px 10px 0 0;font-weight:600;user-select:none;background:$hbg;border-bottom:1px solid $bd;cursor:grab}
+#${PANEL_ID}.pdn-collapsed:not(.pdn-snapped) .pdn-hdr{border-radius:10px;border-bottom:0}
+#${PANEL_ID}.pdn-collapsed.pdn-snapped .pdn-hdr{border-bottom:0}
 #${PANEL_ID} .pdn-hdr .pdn-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #${PANEL_ID} .pdn-body{display:flex;flex-direction:column;min-height:0;flex:1}
 .pdn-seg{display:inline-flex}
@@ -1215,10 +1399,12 @@
 .pdn-nav button:hover{background:$card}
 .pdn-content{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:18px}
 .pdn-topic-h{margin:0 0 8px;font-size:14.5px;font-weight:700;color:$fg;background:none;border:0;padding:0}
-.pdn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px;align-items:start}
+.pdn-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px;align-items:start}
 .pdn-inline{margin:10px 0;border:1px solid $bd;border-radius:8px;background:$bg;padding:6px 10px}
 .pdn-inline>summary{cursor:pointer;font-weight:600;color:$fg}
 .pdn-inline-body{margin-top:10px}
+.pdn-card{position:relative}
+.pdn-mark{position:absolute;top:-1px;right:12px;width:12px;height:15px;background:$lnk;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);cursor:help}
 @media (max-width:760px){.pdn-nav{display:none}}
 `.replace(/\$(\w+)/g, "var(--pdn-$1)");
 
@@ -1306,18 +1492,309 @@
     return box;
   }
 
+  function collectConnectedEdges(topicNum, startName) {
+    const topicEdges = FAMILY_EDGES
+      .filter(([num]) => num === topicNum)
+      .map(([, from, to, ru, en]) => ({ from, to, ru, en }));
+
+    const visited = new Set([startName]);
+    const queue = [startName];
+    while (queue.length) {
+      const cur = queue.shift();
+      for (const e of topicEdges) {
+        if (e.from === cur && !visited.has(e.to)) {
+          visited.add(e.to);
+          queue.push(e.to);
+        } else if (e.to === cur && !visited.has(e.from)) {
+          visited.add(e.from);
+          queue.push(e.from);
+        }
+      }
+    }
+
+    return topicEdges.filter((e) => visited.has(e.from) && visited.has(e.to));
+  }
+
+  function clearFamilyArrows() {
+    document.querySelectorAll(".pdn-edges").forEach((el) => el.remove());
+    document.querySelectorAll(".pdn-rel,.pdn-rel-dim").forEach((el) => {
+      el.classList.remove("pdn-rel", "pdn-rel-dim");
+    });
+  }
+
+  function drawFamilyArrows(host, activeName, topicNum) {
+    clearFamilyArrows();
+    const cards = [...host.querySelectorAll(".pdn-card")];
+    const cardMap = new Map(cards.map((el) => [el.dataset.pkg, el]));
+
+    const edges = collectConnectedEdges(topicNum, activeName)
+      .filter(({ from, to }) => cardMap.has(from) && cardMap.has(to));
+    if (!edges.length) return;
+
+    const NS = ["http:", "", "www.w3.org", "2000", "svg"].join("/");
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "pdn-edges");
+    svg.style.cssText =
+      "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:visible;z-index:2147483647";
+
+    const defs = document.createElementNS(NS, "defs");
+    const marker = document.createElementNS(NS, "marker");
+    marker.setAttribute("id", "pdn-arrow");
+    marker.setAttribute("viewBox", "0 0 10 10");
+    marker.setAttribute("refX", "8.5");
+    marker.setAttribute("refY", "5");
+    marker.setAttribute("markerWidth", "6.5");
+    marker.setAttribute("markerHeight", "6.5");
+    marker.setAttribute("orient", "auto");
+    const tip = document.createElementNS(NS, "path");
+    tip.setAttribute("d", "M 1 1.5 L 8.5 5 L 1 8.5 z");
+    tip.setAttribute("fill", "var(--pdn-lnk)");
+    marker.append(tip);
+    defs.append(marker);
+    svg.append(defs);
+
+    const pal = getPalette(isDarkTheme());
+    svg.style.setProperty("--pdn-lnk", pal.link);
+    svg.style.setProperty("--pdn-bg", pal.bg);
+    svg.style.setProperty("--pdn-fg", pal.fg);
+
+    document.body.append(svg);
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 8;
+    const r = 4;
+
+    const overlaps = (a, b, gap = 4) =>
+      !(a.right + gap < b.left || a.left - gap > b.right || a.bottom + gap < b.top || a.top - gap > b.bottom);
+
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+    const orthoPath = (pts) => {
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [px, py] = pts[i - 1];
+        const [cx, cy] = pts[i];
+        const [nx, ny] = pts[i + 1];
+        const d1x = Math.sign(cx - px);
+        const d1y = Math.sign(cy - py);
+        const d2x = Math.sign(nx - cx);
+        const d2y = Math.sign(ny - cy);
+        const len1 = Math.hypot(cx - px, cy - py);
+        const len2 = Math.hypot(nx - cx, ny - cy);
+        const rad = Math.min(r, len1 / 2, len2 / 2);
+        d += ` L ${cx - d1x * rad} ${cy - d1y * rad}`;
+        d += ` Q ${cx} ${cy} ${cx + d2x * rad} ${cy + d2y * rad}`;
+      }
+      const last = pts[pts.length - 1];
+      return `${d} L ${last[0]} ${last[1]}`;
+    };
+
+    const segBox = ([x1, y1], [x2, y2]) => ({
+      left: Math.min(x1, x2) - 3,
+      right: Math.max(x1, x2) + 3,
+      top: Math.min(y1, y2) - 3,
+      bottom: Math.max(y1, y2) + 3,
+    });
+
+    const cardBoxes = cards.map((el) => {
+      const rc = el.getBoundingClientRect();
+      return {
+        pkg: el.dataset.pkg,
+        left: rc.left,
+        right: rc.right,
+        top: rc.top,
+        bottom: rc.bottom,
+      };
+    });
+    const innerCardBoxes = cardBoxes.map((c) => ({
+      pkg: c.pkg,
+      left: c.left + 4,
+      right: c.right - 4,
+      top: c.top + 4,
+      bottom: c.bottom - 4,
+    }));
+    const headingBoxes = [...(host.parentElement?.querySelectorAll(".pdn-topic-h, .pdn-topic") || [])]
+      .map((el) => {
+        const rc = el.getBoundingClientRect();
+        return { left: rc.left, right: rc.right, top: rc.top, bottom: rc.bottom };
+      });
+    const gridLeft = Math.min(...cardBoxes.map((c) => c.left));
+    const gridRight = Math.max(...cardBoxes.map((c) => c.right));
+
+    const occupiedPills = [];
+    const occupiedSegs = [];
+    const sideUsage = { top: 0, bottom: 0, left: 0, right: 0 };
+    const linked = new Set([activeName]);
+    const pendingDraw = [];
+
+    edges.forEach(({ from, to, ru, en }) => {
+      linked.add(from);
+      linked.add(to);
+
+      const ra = cardMap.get(from).getBoundingClientRect();
+      const rb = cardMap.get(to).getBoundingClientRect();
+      const rawText = (S.lang === "en" ? en : ru) || ru || en || "";
+      const labelText = rawText.replaceAll("{from}", from).replaceAll("{to}", to);
+
+      let pillW = 0;
+      const pillH = 19;
+      if (labelText) {
+        const probe = document.createElementNS(NS, "text");
+        probe.setAttribute("font-size", "10.5");
+        probe.setAttribute("font-family", "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif");
+        probe.setAttribute("font-weight", "600");
+        probe.textContent = labelText;
+        svg.append(probe);
+        pillW = Math.max(48, probe.getComputedTextLength() + 16);
+        probe.remove();
+      }
+
+      const order = ["left", "right", "top", "bottom"];
+
+      const buildCandidate = (side, tier) => {
+        const off = 22 + tier * 24;
+        let pts;
+        let lx;
+        let ly;
+
+        if (side === "top") {
+          const x1 = ra.left + ra.width * 0.42;
+          const x2 = rb.left + rb.width * 0.58;
+          const y = Math.max(pad + pillH / 2, Math.min(ra.top, rb.top) - off);
+          pts = [[x1, ra.top], [x1, y], [x2, y], [x2, rb.top]];
+          lx = (x1 + x2) / 2;
+          ly = y;
+        } else if (side === "bottom") {
+          const x1 = ra.left + ra.width * 0.42;
+          const x2 = rb.left + rb.width * 0.58;
+          const y = Math.min(vh - pad - pillH / 2, Math.max(ra.bottom, rb.bottom) + off);
+          pts = [[x1, ra.bottom], [x1, y], [x2, y], [x2, rb.bottom]];
+          lx = (x1 + x2) / 2;
+          ly = y;
+        } else if (side === "left") {
+          const y1 = ra.top + ra.height * 0.44;
+          const y2 = rb.top + rb.height * 0.56;
+          const x = Math.max(pad + 10, Math.min(ra.left, rb.left, gridLeft) - off);
+          pts = [[ra.left, y1], [x, y1], [x, y2], [rb.left, y2]];
+          lx = x;
+          ly = (y1 + y2) / 2;
+        } else {
+          const y1 = ra.top + ra.height * 0.44;
+          const y2 = rb.top + rb.height * 0.56;
+          const x = Math.min(vw - pad - 10, Math.max(ra.right, rb.right, gridRight) + off);
+          pts = [[ra.right, y1], [x, y1], [x, y2], [rb.right, y2]];
+          lx = x;
+          ly = (y1 + y2) / 2;
+        }
+
+        const cx = pillW ? clamp(lx, pillW / 2 + pad, vw - pillW / 2 - pad) : lx;
+        const cy = clamp(ly, pillH / 2 + pad, vh - pillH / 2 - pad);
+        const pillBox = pillW
+          ? { left: cx - pillW / 2, right: cx + pillW / 2, top: cy - pillH / 2, bottom: cy + pillH / 2 }
+          : null;
+        const segs = [];
+        for (let i = 0; i < pts.length - 1; i++) segs.push(segBox(pts[i], pts[i + 1]));
+
+        let score = sideUsage[side] * 8 + tier * 20;
+        if (pillBox) {
+          for (const p of occupiedPills) if (overlaps(pillBox, p, 5)) score += 120;
+          for (const s of occupiedSegs) if (overlaps(pillBox, s, 2)) score += 60;
+          for (const c of cardBoxes) if (overlaps(pillBox, c, 2)) score += 90;
+          for (const hb of headingBoxes) if (overlaps(pillBox, hb, 2)) score += 90;
+        }
+        for (const s of segs) {
+          // Штрафуем проход линии сквозь тело ЛЮБОЙ карточки, включая сами from и to
+          for (const c of innerCardBoxes) if (overlaps(s, c, 0)) score += 200;
+          for (const os of occupiedSegs) if (overlaps(s, os, 1)) score += 35;
+          for (const p of occupiedPills) if (overlaps(s, p, 2)) score += 50;
+        }
+        return { side, pts, labelText, cx, cy, pillW, pillH, pillBox, segs, score };
+      };
+
+      let best = null;
+      for (const side of order) {
+        for (let tier = 0; tier < 3; tier++) {
+          const cand = buildCandidate(side, tier);
+          if (!best || cand.score < best.score) best = cand;
+        }
+      }
+
+      sideUsage[best.side] += 1;
+      if (best.pillBox) occupiedPills.push(best.pillBox);
+      occupiedSegs.push(...best.segs);
+      pendingDraw.push(best);
+    });
+
+    // Проход 1: все линии снизу
+    for (const item of pendingDraw) {
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", orthoPath(item.pts));
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "var(--pdn-lnk)");
+      path.setAttribute("stroke-width", "1.75");
+      path.setAttribute("marker-end", "url(#pdn-arrow)");
+      svg.append(path);
+    }
+
+    // Проход 2: все капсулы с текстом поверх линий
+    for (const { labelText, cx, cy, pillW, pillH } of pendingDraw) {
+      if (!labelText) continue;
+      const pill = document.createElementNS(NS, "rect");
+      pill.setAttribute("x", String(cx - pillW / 2));
+      pill.setAttribute("y", String(cy - pillH / 2));
+      pill.setAttribute("width", String(pillW));
+      pill.setAttribute("height", String(pillH));
+      pill.setAttribute("rx", "9.5");
+      pill.setAttribute("fill", "var(--pdn-bg)");
+      pill.setAttribute("stroke", "var(--pdn-lnk)");
+      pill.setAttribute("stroke-width", "1");
+      svg.append(pill);
+
+      const txt = document.createElementNS(NS, "text");
+      txt.setAttribute("x", String(cx));
+      txt.setAttribute("y", String(cy + 0.5));
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("dominant-baseline", "central");
+      txt.setAttribute("fill", "var(--pdn-fg)");
+      txt.setAttribute("font-size", "10.5");
+      txt.setAttribute("font-family", "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif");
+      txt.setAttribute("font-weight", "600");
+      txt.textContent = labelText;
+      svg.append(txt);
+    }
+
+    for (const cardEl of cards) {
+      cardEl.classList.add(linked.has(cardEl.dataset.pkg) ? "pdn-rel" : "pdn-rel-dim");
+    }
+  }
+
+
   function entryCard(o) {
     const [name, role, share, desc] = o.entry;
     const pal = o.pal;
     const isSelf = !!o.self;
     const rs = pal.roles[role] || pal.roles.stdlib;
-    const card = h("div", { class: "pdn-card" + (isSelf ? " pdn-self" : "") });
+        const card = h("div", { class: "pdn-card" + (isSelf ? " pdn-self" : ""), "data-pkg": name });
+    if (o.topicNum != null) {
+      card.addEventListener("mouseenter", () => {
+        if (card.parentElement) drawFamilyArrows(card.parentElement, name, o.topicNum);
+      });
+      card.addEventListener("mouseleave", clearFamilyArrows);
+    }
     const top = h("div", { class: "pdn-top" });
     const { href, external } = entryUrl(name, role);
     top.append(h("a", {
       class: "pdn-name", href, target: external ? "_blank" : null, rel: external ? "noopener noreferrer" : null,
       title: external ? t("openPypi", name) : t("openDocs", name), text: external ? `${name} ↗` : name,
     }));
+
+    const recNote = o.topicNum != null ? RECOMMENDED[`${o.topicNum}:${name}`] : null;
+    if (recNote) {
+      const reason = S.lang === "en" ? recNote[1] : recNote[0];
+      const prefix = S.lang === "en" ? "De facto standard: " : "Стандарт де-факто: ";
+      card.append(h("span", { class: "pdn-mark", title: prefix + reason, "aria-label": prefix + reason }));
+    }
 
     if (!isSelf && EXTERNAL_INDEX.has(name)) {
       const extInfo = EXTERNAL_INDEX.get(name);
@@ -1391,7 +1868,8 @@
         e[0] !== modName && e[1] !== "stdlib" && getLinkedStdMods(rec.num, e[0], rec.entries).includes(modName));
       const selfShare = getSelfShareInRecord(rec, modName);
       const relevant = rec.entries.filter((e) =>
-        e[0] === modName || (targeted.includes(e) && passesShareThreshold(e[2], selfShare)));
+        e[0] === modName || (targeted.includes(e) && passesShareThreshold(e[2], selfShare) && passesLevelThreshold(e[0])));
+
 
       for (const entry of relevant) {
         const isSelf = entry[0] === modName;
@@ -1400,7 +1878,7 @@
           const covered = [...EXTERNAL_INDEX.get(entry[0]).stdMods];
           if (covered.length) extra = h("div", { class: "pdn-muted", text: t("linked", covered.length, covered.join(", ")) });
         }
-        list.append(entryCard({ entry, self: isSelf, pal, extra }));
+        list.append(entryCard({ entry, self: isSelf, pal, extra, topicNum: rec.num }));
       }
 
       const shown = relevant.filter((e) => e[0] !== modName && e[1] !== "stdlib").length;
@@ -1612,8 +2090,11 @@
   const catBtn = h("button", { type: "button", class: "pdn-btn", text: "☰", onClick: () => toggleCatalog() });
   const themeBtn = h("button", { type: "button", class: "pdn-btn", text: "◐", onClick: () => {
     S.theme = S.theme === "auto" ? "dark" : S.theme === "dark" ? "light" : "auto";
-    saveSettings(); applyTheme();
+    saveSettings();
+    syncDocsTheme(S.theme);
+    applyTheme();
   } });
+
   const collapseBtn = h("button", { type: "button", class: "pdn-btn", text: "–" });
   header.append(title, langSeg, catBtn, themeBtn, collapseBtn);
   panel.appendChild(header);
@@ -1633,6 +2114,14 @@
   minShareSlider.value = String(S.minShare);
   const shareBar = h("div", { style: "display:flex;align-items:center;gap:8px;padding:4px 8px 2px;font-size:11px;" }, shareLabel, minShareSlider);
   if (!isLibraryIndexPage) shareBar.style.display = "none";
+
+    const levelSelect = h("select", { class: "pdn-input", style: "margin:2px 8px 4px;padding:3px 6px;font-size:11.5px" });
+  [["3", "lvlAny"], ["1", "lvl1"], ["2", "lvl2"]].forEach(([val, key]) => {
+    levelSelect.append(h("option", { value: val, "data-k": key }));
+  });
+  levelSelect.value = String(S.maxLevel);
+  if (!isLibraryIndexPage) levelSelect.style.display = "none";
+
 
   const coverageBanner = h("div", { style: "display:none;align-items:center;justify-content:space-between;gap:6px;margin:4px 8px 2px;padding:4px 8px;border-radius:6px;font-size:11.5px;font-weight:600;" });
   const coverageText = h("span");
@@ -1777,6 +2266,8 @@
     title.textContent = isLibraryIndexPage ? t("titlePk", items.length) : t("titleApi", items.length);
     search.placeholder = isLibraryIndexPage ? t("phPk") : t("phFn");
     [...sortSelect.options].forEach((o) => { o.textContent = t(o.dataset.k); });
+      [...levelSelect.options].forEach((o) => { o.textContent = t(o.dataset.k); });
+
     shareLabel.textContent = t("share", Number(S.minShare) || 0);
     minShareSlider.title = t("shareTip");
     langSeg.title = t("langTip");
@@ -1842,54 +2333,107 @@
     inlineRefresh.forEach((fn) => fn());
     if (activeTip && tooltip.style.display === "block") fillTooltip(activeTip.modName, activeTip.records);
   });
+  levelSelect.addEventListener("change", () => {
+  S.maxLevel = Number(levelSelect.value) || 3;
+  saveSettings();
+  refreshPills();
+  inlineRefresh.forEach((fn) => fn());
+  if (activeTip && tooltip.style.display === "block") fillTooltip(activeTip.modName, activeTip.records);
+});
+
   const setCollapsed = (c) => {
     S.collapsed = c; saveSettings();
     body.style.display = c ? "none" : "flex";
+    panel.classList.toggle("pdn-collapsed", !!c);
     collapseBtn.textContent = c ? "+" : "–";
   };
+
   collapseBtn.addEventListener("click", () => setCollapsed(!S.collapsed));
 
-  body.append(legend, shareBar, search, sortSelect, coverageBanner, list, footer);
+  body.append(legend, shareBar, levelSelect, search, sortSelect, coverageBanner, list, footer);
+
   panel.appendChild(body);
   document.body.appendChild(panel);
 
   // позиция панели и перетаскивание
+  const SNAP_PX = 12;
+
   function placePanel() {
-    if (S.pos && Number.isFinite(S.pos.x) && Number.isFinite(S.pos.y)) {
-      const x = Math.min(Math.max(0, S.pos.x), window.innerWidth - 80);
-      const y = Math.min(Math.max(0, S.pos.y), window.innerHeight - 40);
-      panel.style.left = `${x}px`; panel.style.top = `${y}px`; panel.style.right = "auto"; panel.style.bottom = "auto";
+    if (S.pos && Number.isFinite(S.pos.x)) {
+      const x = Math.min(Math.max(0, S.pos.x), Math.max(0, window.innerWidth - 80));
+      panel.style.left = `${x}px`;
+      panel.style.right = "auto";
+      if (S.pos.snappedBottom) {
+        panel.style.top = "auto";
+        panel.style.bottom = "0px";
+        panel.classList.add("pdn-snapped");
+      } else {
+        const y = Math.min(Math.max(0, Number(S.pos.y) || 0), Math.max(0, window.innerHeight - 40));
+        panel.style.top = `${y}px`;
+        panel.style.bottom = "auto";
+        panel.classList.remove("pdn-snapped");
+      }
     } else {
-      panel.style.right = "16px"; panel.style.bottom = "16px";
+      panel.style.left = "";
+      panel.style.top = "auto";
+      panel.style.right = "16px";
+      panel.style.bottom = "0px";
+      panel.classList.add("pdn-snapped");
     }
   }
   placePanel();
+
   header.addEventListener("pointerdown", (e) => {
     if (e.target.closest("button")) return;
     const r = panel.getBoundingClientRect();
-    const dx = e.clientX - r.left, dy = e.clientY - r.top;
+    const dx = e.clientX - r.left;
+    const dy = e.clientY - r.top;
     header.setPointerCapture(e.pointerId);
     header.style.cursor = "grabbing";
+
     const move = (ev) => {
-      panel.style.left = `${Math.min(Math.max(0, ev.clientX - dx), window.innerWidth - 80)}px`;
-      panel.style.top = `${Math.min(Math.max(0, ev.clientY - dy), window.innerHeight - 40)}px`;
-      panel.style.right = "auto"; panel.style.bottom = "auto";
+      const x = Math.min(Math.max(0, ev.clientX - dx), Math.max(0, window.innerWidth - 80));
+      const rawY = Math.min(Math.max(0, ev.clientY - dy), Math.max(0, window.innerHeight - 40));
+      const distToBottom = window.innerHeight - (rawY + r.height);
+      const snap = distToBottom <= SNAP_PX;
+
+      panel.style.left = `${x}px`;
+      panel.style.right = "auto";
+      if (snap) {
+        panel.style.top = "auto";
+        panel.style.bottom = "0px";
+        panel.classList.add("pdn-snapped");
+      } else {
+        panel.style.top = `${rawY}px`;
+        panel.style.bottom = "auto";
+        panel.classList.remove("pdn-snapped");
+      }
     };
+
     const up = () => {
       header.releasePointerCapture(e.pointerId);
       header.removeEventListener("pointermove", move);
       header.removeEventListener("pointerup", up);
       header.style.cursor = "";
       const rr = panel.getBoundingClientRect();
-      S.pos = { x: Math.round(rr.left), y: Math.round(rr.top) };
+      const snappedBottom = panel.classList.contains("pdn-snapped");
+      S.pos = {
+        x: Math.round(rr.left),
+        y: Math.round(rr.top),
+        snappedBottom,
+      };
       saveSettings();
     };
+
     header.addEventListener("pointermove", move);
     header.addEventListener("pointerup", up);
   });
+
   header.addEventListener("dblclick", (e) => {
     if (e.target.closest("button")) return;
-    S.pos = null; panel.style.left = panel.style.top = ""; placePanel(); saveSettings();
+    S.pos = null;
+    placePanel();
+    saveSettings();
   });
 
   /* ====================================================================
@@ -2001,7 +2545,7 @@
       lvl.value = String(state.maxLevel);
       lvl.addEventListener("change", () => { state.maxLevel = Number(lvl.value); render(); });
       resultsInfo = h("span", { class: "pdn-muted" });
-      tools.append(input, roleBtns.map((x) => x.b), lvl, resultsInfo);
+      tools.append(input, ...roleBtns.map((x) => x.b), lvl, resultsInfo);
 
       const main = h("div", { class: "pdn-dlg-main" });
       nav = h("div", { class: "pdn-nav" });
@@ -2041,8 +2585,8 @@
         for (const entry of grp.ents) {
           entryCount += 1;
           grid.append(entryCard({
-            entry, pal, self: false,
-            onTopic: (num) => { state.q = ""; r.input.value = ""; state.roles.clear(); render(); sections.get(num)?.scrollIntoView?.(); document.getElementById(`pdn-t${num}`)?.scrollIntoView({ block: "start" }); },
+            entry, pal, self: false, topicNum: grp.num,
+            onTopic: (num) => { state.q = ""; r.input.value = ""; state.roles.clear(); render(); document.getElementById(`pdn-t${num}`)?.scrollIntoView({ block: "start" }); },
           }));
         }
         sec.append(grid);
@@ -2074,6 +2618,7 @@
   document.addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || "") || e.target?.isContentEditable;
     if (e.key === "Escape") {
+      clearFamilyArrows();
       if (catalog.open) { catalog.closeCatalog(); return; }
       if (tooltip.style.display === "block") hideTooltipNow();
       return;
@@ -2090,13 +2635,17 @@
       search.focus();
     }
   });
+  document.addEventListener("scroll", clearFamilyArrows, true);
 
   setCollapsed(!!S.collapsed);
+  if (S.theme !== "auto") syncDocsTheme(S.theme);
+
   applyTheme();
 
   const themeObserver = new MutationObserver(() => { if (S.theme === "auto") applyTheme(); });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
   window.addEventListener("resize", placePanel);
+
 
 })();
