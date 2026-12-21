@@ -6,6 +6,17 @@
 
 **[Русский](#русский) · [English](#english)**
 
+<table>
+  <tr>
+    <td width="50%"><img src="docs/1.jpg" alt="Подсказка с альтернативами"></td>
+    <td width="50%"><img src="docs/2.jpg" alt="Каталог альтернатив"></td>
+  </tr>
+  <tr>
+    <td align="center">Подсказка на оглавлении</td>
+    <td align="center">Каталог</td>
+  </tr>
+</table>
+
 ---
 
 ## Русский
