@@ -129,6 +129,7 @@ The script runs on `https://docs.python.org/*` and on a local copy of the docs (
 ### Authors
 
 - Leonid Antonov ([@ktyz1992](https://github.com/ktyz1992))
+- Gemini (Google): co-developed the script, designed the data model, filtering rules, and UI behavior.
 - [Claude](https://www.anthropic.com/claude) (Anthropic): co-developed the script and prepared the data.
 
 ### License
