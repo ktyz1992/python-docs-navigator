@@ -77,6 +77,7 @@
 ### Авторы
 
 - Leonid Antonov ([@ktyz1992](https://github.com/ktyz1992))
+- Gemini (Google): соразработка скрипта, проектирование модели данных, правил фильтрации и поведения интерфейса.
 - [Claude](https://www.anthropic.com/claude) (Anthropic): совместная разработка скрипта и подготовка данных.
 
 ### Лицензия
