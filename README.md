@@ -1,4 +1,4 @@
-# Python Docs Navigator (Python 3.15)
+# Python Docs Navigator
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Userscript](https://img.shields.io/badge/userscript-Tampermonkey%20%7C%20Violentmonkey-green)
