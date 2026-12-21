@@ -6,7 +6,7 @@
 
 
 [**⬇ INSTALL USER-SCRIPT**](https://raw.githubusercontent.com/ktyz1992/python-docs-navigator/main/python-docs-navigator.user.js)
-<sub>Requires a userscript manager extension (Tampermonkey or Violentmonkey) · Then open [docs.python.org/3/library](https://docs.python.org/3/library) to see it in action</sub>
+<sub><br>Requires a userscript manager extension (Tampermonkey or Violentmonkey) · Then open [docs.python.org/3/library](https://docs.python.org/3/library) to see it in action</sub>
 
 
 <table>
