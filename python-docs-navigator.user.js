@@ -2,7 +2,7 @@
 // @name         Python Docs Navigator: stdlib vs modern ecosystem
 // @name:ru      Python Docs Navigator: stdlib и современная экосистема
 // @namespace    https://github.com/ktyz1992/python-docs-navigator
-// @version      3.2.0
+// @version      3.3.0
 // @description  Turns docs.python.org into a bilingual (RU/EN) guide to stdlib modules and their modern alternatives: roles, shares, difficulty, problems solved, install commands, catalog, export.
 // @description:ru Превращает docs.python.org в двуязычный (RU/EN) навигатор по stdlib и современным альтернативам: роли, доли, сложность, решаемые проблемы, команды установки, каталог, экспорт.
 // @author       Leonid Antonov (ktyz1992), Claude (Anthropic), Gemini (Google)
@@ -25,7 +25,7 @@
     [1, "ОС и процессы", [["os", "stdlib", "75%", "базовые вызовы ОС и переменные окружения"], ["psutil", "расширение задачи", "15%", "мониторинг CPU, памяти и процессов"], ["anyio", "расширение задачи", "10%", "асинхронные операции с ОС"]]],
     [2, "Параметры и состояние интерпретатора", [["sys", "stdlib", "100%", "argv, path, modules, потоки stdin/stdout/stderr; замены нет"]]],
     [3, "Аннотации типов", [["typing", "stdlib", "55%", "базовые типы, Protocol, Literal, TypedDict"], ["typing_extensions", "компаньон", "45%", "бэкпорты свежих конструкций типизации"]]],
-    [4, "Файловые пути и операции с деревом каталогов", [["pathlib", "stdlib", "62%", "объектные локальные пути"], ["shutil", "stdlib", "30%", "копирование, удаление и disk_usage"], ["universal-pathlib", "надмножество", "8%", "единый Path для S3, GCS и HTTP"]]],
+    [4, "Файловые пути и операции с деревом каталогов", [["pathlib", "stdlib", "62%", "объектные локальные пути"], ["shutil", "stdlib", "30%", "копирование, удаление и disk_usage"], ["universal-pathlib", "надмножество", "8%", "единый UPath для S3, GCS и HTTP"]]],
     [5, "Дата, время, часовые пояса и календари", [["datetime", "stdlib", "46%", "даты и время"], ["time", "stdlib", "22%", "монотонные таймеры, паузы и timestamp"], ["zoneinfo", "stdlib", "10%", "пояса IANA"], ["tzdata", "компаньон", "9%", "база IANA для Windows и контейнеров"], ["pendulum", "надмножество", "6%", "удобный подкласс datetime"], ["whenever", "полная замена", "5%", "строгая модель времени без ловушек naive/aware"], ["calendar", "stdlib", "2%", "календарные сетки"]]],
         [6, "Сериализация JSON", [
       ["json", "stdlib", "58%", "встроенный JSON без зависимостей"],
@@ -234,6 +234,8 @@
   };
 
       const EXPLICIT_LINKS = {
+    // #4 Файловые пути и операции с деревом каталогов
+    "4:universal-pathlib": ["pathlib"],
         // #5 Дата, время, часовые пояса и календари
     "5:tzdata": ["zoneinfo"],
     "5:pendulum": ["datetime"],
@@ -864,8 +866,8 @@
       ["gzip/bz2/lzma are either slow or compress poorly.", "Fast Zstandard compression and streams, works on older Pythons.", "Python 3.14+ ships a built-in compression.zstd."],
       { lic: "BSD-3-Clause" }],
     ["universal-pathlib",
-      ["pathlib работает только с локальной файловой системой.", "Единый Path для S3, GCS, HTTP и других через fsspec.", "Нужны отдельные backend-пакеты (s3fs, gcsfs и т. п.)."],
-      ["pathlib only works with the local filesystem.", "A single Path API for S3, GCS, HTTP and more via fsspec.", "Requires backend packages (s3fs, gcsfs, etc.)."],
+      ["pathlib работает только с локальной файловой системой.", "Единый UPath для S3, GCS, HTTP и других через fsspec.", "Нужны отдельные backend-пакеты (s3fs, gcsfs и т. п.)."],
+      ["pathlib only works with the local filesystem.", "A single UPath API for S3, GCS, HTTP and more via fsspec.", "Requires backend packages (s3fs, gcsfs, etc.)."],
       { lic: "MIT" }],
     ["tomlkit",
       ["tomllib только читает TOML.", "Запись TOML с сохранением комментариев и форматирования.", "Медленнее, чем простые парсеры."],
@@ -2010,8 +2012,26 @@
       sortOut: "Категории: сначала с полной заменой",
       share: (v) => (v > 0 ? `≥ ${v}% от std` : "Отн.: все"),
       shareTip: "Минимальная доля относительно самого stdlib-модуля (0% — показывать все)",
-      st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "есть конкуренты",
+            st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "есть конкуренты", st_alt_api: "есть аналог",
+
       st_active: "актуально", st_outranked: "вытеснен",
+               hint_stdlib: "современный stdlib", hint_eco: "экосистема PyPI", hint_ctx: "контекст / ловушка",
+        apiModeFold: "Выкл.: сворачивать", apiModeHide: "Выкл.: скрывать",
+    expandAll: "▾ Развернуть всё", resetFold: "▸ По умолчанию",
+        statusHelp: "Что означают статусы",
+    footerHint: "ⓘ Справка и дисклеймер",
+
+    stDesc_deprecated: "Официально устарел в документации Python (вызывает DeprecationWarning и может быть удалён). Не используйте в новом коде.",
+    stDesc_soft: "Мягко устарел (PEP 387): предупреждений при запуске нет и удаление не планируется, но для нового кода рекомендован более современный способ.",
+    stDesc_outranked: "Вытеснен: в экосистеме есть более популярная и не более сложная полная замена или надмножество.",
+    stDesc_alt_lib: "Есть конкуренты: у модуля есть востребованные альтернативы или дополнения на PyPI.",
+    stDesc_alt_api: "Есть аналог: функция живая, но в современном Python или на PyPI есть более удобный, быстрый или безопасный способ.",
+    stDesc_active_lib: "Актуально: основной рабочий инструмент в своей задаче.",
+    stDesc_active_api: "Актуально: современный и рекомендуемый API без прямой замены.",
+
+
+
+
       self: "текущий модуль", noAlt: "Сторонних альтернатив нет",
       hidden: (n, min, m) => `Скрыто (ниже ${min}% от доли ${m}): ${n}`,
       linked: (n, l) => `Связан со stdlib (${n}): ${l}`,
@@ -2032,7 +2052,11 @@
       lvlAny: "Любая сложность", lvl1: "Только просто (●○○)", lvl2: "До средней (≤ ●●○)",
       stats: (t, e, d) => `${t} тем · ${e} записей · ${d} подробных карточек`,
       results: (a, b) => `Показано тем: ${a}, записей: ${b}`,
-      empty: "Ничего не найдено", close: "Закрыть",
+      empty: "Ничего не найдено",
+              matchedTerms: (n) => `Справочные термины и зависимости (${n})`,
+      symKindCls: "класс", symKindFn: "функция", depKind: "пакет PyPI",
+
+        close: "Закрыть",
       exportJson: "Экспорт JSON", exportMd: "Экспорт Markdown",
       themeAuto: "Тема: авто", themeDark: "Тема: тёмная", themeLight: "Тема: светлая",
       langTip: "Язык интерфейса", collapse: "Свернуть / развернуть", catalogTip: "Открыть каталог (Alt+K)",
@@ -2053,8 +2077,26 @@
       sortOut: "Categories: full replacements first",
       share: (v) => (v > 0 ? `≥ ${v}% of std` : "Rel.: all"),
       shareTip: "Minimum share relative to the stdlib module itself (0% — show all)",
-      st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "has alternatives",
+            st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "has alternatives", st_alt_api: "better alternative",
+
       st_active: "current", st_outranked: "outranked",
+               hint_stdlib: "modern stdlib", hint_eco: "PyPI ecosystem", hint_ctx: "context / caveat",
+        apiModeFold: "Off: collapse", apiModeHide: "Off: hide",
+    expandAll: "▾ Expand all", resetFold: "▸ Reset fold",
+        statusHelp: "What statuses mean",
+    footerHint: "ⓘ Help & disclaimer",
+
+    stDesc_deprecated: "Officially deprecated in Python docs (emits DeprecationWarning and may be removed). Avoid in new code.",
+    stDesc_soft: "Soft deprecated (PEP 387): emits no runtime warning and won't be removed soon, but a newer approach is preferred for new code.",
+    stDesc_outranked: "Outranked: the ecosystem has a more popular, no-harder full replacement or superset.",
+    stDesc_alt_lib: "Has alternatives: popular PyPI replacements or companions exist for this module.",
+    stDesc_alt_api: "Better alternative: still supported, but modern Python or PyPI offers a cleaner, faster or safer API.",
+    stDesc_active_lib: "Current: the primary go-to tool for its domain.",
+    stDesc_active_api: "Current: modern, recommended API with no direct replacement.",
+
+
+
+
       self: "current module", noAlt: "No third-party alternatives",
       hidden: (n, min, m) => `Hidden (below ${min}% of ${m}'s share): ${n}`,
       linked: (n, l) => `Linked to stdlib (${n}): ${l}`,
@@ -2075,7 +2117,11 @@
       lvlAny: "Any difficulty", lvl1: "Easy only (●○○)", lvl2: "Up to medium (≤ ●●○)",
       stats: (t, e, d) => `${t} topics · ${e} entries · ${d} detailed cards`,
       results: (a, b) => `Showing topics: ${a}, entries: ${b}`,
-      empty: "Nothing found", close: "Close",
+      empty: "Nothing found",
+              matchedTerms: (n) => `Reference symbols & dependencies (${n})`,
+      symKindCls: "class", symKindFn: "function", depKind: "PyPI package",
+
+        close: "Close",
       exportJson: "Export JSON", exportMd: "Export Markdown",
       themeAuto: "Theme: auto", themeDark: "Theme: dark", themeLight: "Theme: light",
       langTip: "Interface language", collapse: "Collapse / expand", catalogTip: "Open catalog (Alt+K)",
@@ -2093,10 +2139,14 @@
    * ==================================================================== */
 
   const LS_KEY = "pdn:settings:v3";
-  const DEFAULTS = {
-    lang: (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en",
-    minShare: 20, maxLevel: 3, sort: "topic", collapsed: false, theme: "auto", pos: null, height: null,
-  };
+    const DEFAULTS = {
+        lang: (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en",
+        minShare: 20, maxLevel: 3, sort: "topic", collapsed: false, theme: "auto", pos: null, height: null,
+        libStatuses: ["outranked", "alt", "active"],
+        apiStatuses: ["deprecated", "soft", "alt", "active"],
+        offMode: "fold",
+    };
+
 
   const S = (() => {
     try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(LS_KEY) || "{}") }; }
@@ -2226,8 +2276,251 @@
     Path: ["pathlib", "Объектно-ориентированный путь к файлу или каталогу", "Object-oriented filesystem path"],
   };
 
+    // Сторонние пакеты/инструменты, упомянутые в описаниях, но не имеющие отдельной карточки в TOPICS:
+  // "имя": ["slug_на_PyPI", "пояснение_RU", "пояснение_EN"]
+  const DEP_REFS = {
+    fsspec: ["fsspec", "Единый интерфейс файловых систем (S3, GCS, HTTP, ZIP) для Python", "Unified filesystem interface (S3, GCS, HTTP, ZIP) for Python"],
+    maturin: ["maturin", "Инструмент сборки и публикации Python-пакетов на Rust (PyO3)", "Build and publish tool for Rust-based Python extensions (PyO3)"],
+    s3fs: ["s3fs", "Файловый интерфейс к хранилищам Amazon S3 поверх fsspec", "Pythonic filesystem interface to Amazon S3 built on fsspec"],
+    gcsfs: ["gcsfs", "Файловый интерфейс к Google Cloud Storage поверх fsspec", "Pythonic filesystem interface to Google Cloud Storage built on fsspec"],
+    Starlette: ["starlette", "Лёгкий ASGI-фреймворк, на котором построен FastAPI", "Lightweight ASGI framework powering FastAPI"],
+    FastAPI: ["fastapi", "Современный асинхронный веб-фреймворк на базе Starlette и Pydantic", "Modern async web framework built on Starlette and Pydantic"],
+    Jupyter: ["jupyterlab", "Интерактивные блокноты и среда для анализа данных и вычислений", "Interactive notebooks and computing environment for data science"],
+    Celery: ["celery", "Классическая распределённая очередь фоновых задач для Python", "Classic distributed task queue for Python"],
+  };
 
-  const ALL_LINKABLE = new Set([...ALL_INDEX.keys(), ...Object.keys(SYMBOL_REFS)]);
+
+    // Точечные замены и современные аналоги для конкретных функций/классов stdlib (по dt.id):
+  // "dt.id": [категория, "замена", "пояснение_RU", "пояснение_EN", "цель"]
+  // - категория: "stdlib" | "экосистема" | "контекст"
+  // - цель: "#id_на_странице" | "имя_пакета_в_каталоге" | null
+  const API_HINTS = {
+    // os & os.path -> pathlib / subprocess / shutil
+    "os.system": ["stdlib", "subprocess.run()", "Запускает оболочку shell (риск инъекций) и не перехватывает вывод", "Invokes a shell (injection risk) and cannot capture output", "subprocess"],
+    "os.popen": ["stdlib", "subprocess.run()", "Устаревший стиль запуска процессов через текстовый пайп; используйте subprocess.run()", "Legacy pipe-based process spawning; prefer subprocess.run()", "subprocess"],
+    "os.makedirs": ["stdlib", "Path.mkdir(parents=True, exist_ok=True)", "Объектный метод pathlib.Path читается чище и не требует строковых путей", "Object-oriented pathlib.Path.mkdir() is cleaner than string paths", "pathlib"],
+    "os.mkdir": ["stdlib", "Path.mkdir()", "Объектный метод pathlib.Path вместо работы со строковыми путями", "Object-oriented pathlib.Path.mkdir() instead of string paths", "pathlib"],
+    "os.remove": ["stdlib", "Path.unlink(missing_ok=True)", "Path.unlink() поддерживает флаг missing_ok=True без блока try/except FileNotFoundError", "Path.unlink() supports missing_ok=True without try/except FileNotFoundError", "pathlib"],
+    "os.unlink": ["stdlib", "Path.unlink()", "Объектный метод pathlib.Path вместо низкоуровневого os.unlink()", "Object-oriented pathlib.Path.unlink() instead of low-level os.unlink()", "pathlib"],
+    "os.rmdir": ["stdlib", "Path.rmdir()", "Объектный метод pathlib.Path (для непустых папок берите shutil.rmtree)", "Object-oriented pathlib.Path.rmdir() (use shutil.rmtree for non-empty trees)", "pathlib"],
+    "os.rename": ["stdlib", "Path.rename()", "Объектный метод pathlib.Path вместо строковых путей", "Object-oriented pathlib.Path.rename() instead of string paths", "pathlib"],
+    "os.replace": ["stdlib", "Path.replace()", "Атомарная замена файла через объектный API pathlib.Path", "Atomic file replacement via object-oriented pathlib.Path", "pathlib"],
+    "os.listdir": ["stdlib", "Path.iterdir()", "Возвращает готовые объекты Path вместо списка имён строк (для больших папок — os.scandir)", "Yields Path objects directly instead of bare name strings (use os.scandir for huge dirs)", "pathlib"],
+    "os.walk": ["stdlib", "Path.walk() / Path.rglob()", "В Python 3.12+ появился Path.walk(), а для поиска по маске удобнее Path.rglob()", "Python 3.12+ added Path.walk(), and Path.rglob() is cleaner for pattern matching", "pathlib"],
+    "os.getcwd": ["stdlib", "Path.cwd()", "Возвращает сразу объект Path вместо строки", "Returns a Path object directly instead of a raw string", "pathlib"],
+    "os.chmod": ["stdlib", "Path.chmod()", "Объектный метод смены прав доступа на экземпляре Path", "Object-oriented permission change directly on a Path instance", "pathlib"],
+    "os.stat": ["stdlib", "Path.stat()", "Объектный метод получения метаданных файла через pathlib.Path", "Object-oriented file metadata lookup via pathlib.Path", "pathlib"],
+    "os.path.join": ["stdlib", "Path / 'sub' / 'file'", "Оператор / в pathlib.Path избавляет от вложенных вызовов os.path.join()", "The / operator on pathlib.Path avoids nested os.path.join() calls", "pathlib"],
+    "os.path.exists": ["stdlib", "Path.exists()", "Метод объекта Path вместо передачи строкового пути", "Method on a Path instance instead of passing string paths", "pathlib"],
+    "os.path.isfile": ["stdlib", "Path.is_file()", "Метод объекта Path вместо строкового пути", "Method on a Path instance instead of passing string paths", "pathlib"],
+    "os.path.isdir": ["stdlib", "Path.is_dir()", "Метод объекта Path вместо строкового пути", "Method on a Path instance instead of passing string paths", "pathlib"],
+    "os.path.abspath": ["stdlib", "Path.resolve()", "Path.resolve() заодно раскрывает симлинки и нормализует путь", "Path.resolve() also resolves symlinks and normalizes the path", "pathlib"],
+    "os.path.realpath": ["stdlib", "Path.resolve()", "Канонический путь с раскрытием символических ссылок через pathlib.Path", "Canonical symlink-resolved path via pathlib.Path", "pathlib"],
+    "os.path.dirname": ["stdlib", "Path.parent", "Свойство .parent у объекта Path вместо вызова функции над строкой", "The .parent property on Path instead of wrapping strings in function calls", "pathlib"],
+    "os.path.basename": ["stdlib", "Path.name", "Свойство .name у объекта Path вместо строковых функций", "The .name property on Path instead of string helpers", "pathlib"],
+    "os.path.splitext": ["stdlib", "Path.suffix / Path.stem", "Свойства .suffix и .stem у Path избавляют от распаковки кортежа [0]/[1]", "Path.suffix and Path.stem avoid error-prone tuple indexing [0]/[1]", "pathlib"],
+    "os.path.expanduser": ["stdlib", "Path.expanduser() / Path.home()", "Удобнее и нагляднее через методы объекта Path", "Cleaner and more readable via Path instance methods", "pathlib"],
+          // os (запуск команд и файловые операции)
+    "os.system": ["stdlib", "subprocess.run()", "Запускает системную оболочку (риск инъекций) и не перехватывает stdout/stderr", "Invokes a system shell (injection risk) and cannot capture stdout/stderr", "subprocess.html#subprocess.run"],
+    "os.popen": ["stdlib", "subprocess.run(..., capture_output=True)", "Устаревший стиль запуска команд через оболочку; используйте subprocess.run()", "Legacy shell-based command wrapper; prefer subprocess.run()", "subprocess.html#subprocess.run"],
+    "os.makedirs": ["stdlib", "Path.mkdir(parents=True, exist_ok=True)", "В современном коде создание вложенных каталогов удобнее через объект pathlib.Path", "In modern Python, creating nested directories is cleaner via pathlib.Path", "pathlib.html#pathlib.Path.mkdir"],
+    "os.mkdir": ["stdlib", "Path.mkdir()", "Объектный метод pathlib.Path.mkdir() читается чище при работе с путями", "Object-oriented pathlib.Path.mkdir() reads cleaner when working with paths", "pathlib.html#pathlib.Path.mkdir"],
+    "os.remove": ["stdlib", "Path.unlink(missing_ok=True)", "Path.unlink(missing_ok=True) удаляет файл без лишнего try/except FileNotFoundError", "Path.unlink(missing_ok=True) deletes a file without try/except FileNotFoundError boilerplate", "pathlib.html#pathlib.Path.unlink"],
+    "os.unlink": ["stdlib", "Path.unlink(missing_ok=True)", "Объектный аналог для pathlib.Path с поддержкой флага missing_ok=True", "Object-oriented equivalent on pathlib.Path with built-in missing_ok=True support", "pathlib.html#pathlib.Path.unlink"],
+    "os.rename": ["stdlib", "Path.rename() / Path.replace()", "Для атомарной перезаписи существующего файла кроссплатформенно используйте Path.replace()", "For cross-platform atomic overwrite of an existing file, prefer Path.replace()", "pathlib.html#pathlib.Path.replace"],
+    "os.replace": ["stdlib", "Path.replace()", "Объектный метод pathlib.Path.replace() для атомарной замены файла", "Object-oriented pathlib.Path.replace() for atomic file replacement", "pathlib.html#pathlib.Path.replace"],
+    "os.listdir": ["stdlib", "Path.iterdir()", "Возвращает готовые объекты Path вместо голых строк имён файлов", "Yields ready-to-use Path objects instead of raw filename strings", "pathlib.html#pathlib.Path.iterdir"],
+    "os.walk": ["stdlib", "Path.walk() / Path.rglob()", "С Python 3.12 у pathlib.Path появился встроенный метод Path.walk(), а для поиска по маске проще Path.rglob()", "Since Python 3.12 pathlib.Path includes Path.walk(), and Path.rglob() is simpler for pattern matching", "pathlib.html#pathlib.Path.walk"],
+    "os.stat": ["stdlib", "Path.stat()", "Доступно прямо как метод объекта pathlib.Path", "Available directly as a method on pathlib.Path objects", "pathlib.html#pathlib.Path.stat"],
+    "os.chmod": ["stdlib", "Path.chmod()", "Доступно прямо как метод объекта pathlib.Path", "Available directly as a method on pathlib.Path objects", "pathlib.html#pathlib.Path.chmod"],
+
+    // os.path (процедурная работа с путями -> pathlib.Path)
+    "os.path.join": ["stdlib", "Path / 'sub' / 'file'", "Оператор / у pathlib.Path заменяет вложенные вызовы os.path.join()", "The / operator on pathlib.Path replaces nested os.path.join() calls", "pathlib.html#pathlib.Path"],
+    "os.path.exists": ["stdlib", "Path.exists()", "Объектный метод проверки существования пути на pathlib.Path", "Object-oriented existence check on pathlib.Path", "pathlib.html#pathlib.Path.exists"],
+    "os.path.isfile": ["stdlib", "Path.is_file()", "Объектный метод проверки файла на pathlib.Path", "Object-oriented regular-file check on pathlib.Path", "pathlib.html#pathlib.Path.is_file"],
+    "os.path.isdir": ["stdlib", "Path.is_dir()", "Объектный метод проверки каталога на pathlib.Path", "Object-oriented directory check on pathlib.Path", "pathlib.html#pathlib.Path.is_dir"],
+    "os.path.splitext": ["stdlib", "Path.suffix / Path.with_suffix()", "Вместо распаковки кортежа (root, ext) берите p.suffix или меняйте расширение через p.with_suffix()", "Instead of unpacking (root, ext), read p.suffix or change extensions via p.with_suffix()", "pathlib.html#pathlib.Path.suffix"],
+    "os.path.basename": ["stdlib", "Path.name / Path.stem", "p.name даёт имя с расширением, а p.stem — имя файла без расширения", "p.name gives the filename with extension, and p.stem gives the name without extension", "pathlib.html#pathlib.Path.name"],
+    "os.path.dirname": ["stdlib", "Path.parent", "Свойство p.parent (и p.parents) нагляднее вложенных вызовов os.path.dirname()", "The p.parent (and p.parents) property is cleaner than nested os.path.dirname() calls", "pathlib.html#pathlib.Path.parent"],
+    "os.path.abspath": ["stdlib", "Path.resolve()", "Path.resolve() возвращает канонический абсолютный путь и раскрывает символические ссылки", "Path.resolve() returns a canonical absolute path and resolves symlinks", "pathlib.html#pathlib.Path.resolve"],
+    // datetime и time
+    "datetime.datetime.today": ["stdlib", "datetime.now()", "Не принимает часовой пояс tz; в современном коде используйте datetime.now(timezone.utc) или ZoneInfo", "Accepts no tz argument; prefer datetime.now(timezone.utc) or ZoneInfo in modern code", "#datetime.datetime.now"],
+    "datetime.datetime.utcnow": ["stdlib", "datetime.now(timezone.utc)", "Возвращает naive UTC и помечен deprecated в Python 3.12 — передавайте timezone.utc в datetime.now()", "Returns naive UTC and is deprecated since 3.12 — pass timezone.utc to datetime.now()", "#datetime.datetime.now"],
+    "datetime.datetime.utcfromtimestamp": ["stdlib", "datetime.fromtimestamp(ts, timezone.utc)", "Возвращает naive UTC и помечен deprecated в 3.12 — передавайте tz=timezone.utc в fromtimestamp()", "Returns naive UTC and is deprecated since 3.12 — pass tz=timezone.utc to fromtimestamp()", "#datetime.datetime.fromtimestamp"],
+    "datetime.datetime.utctimetuple": ["stdlib", "dt.astimezone(timezone.utc).timetuple()", "На naive-объектах даёт неверный сдвиг, если системный пояс не UTC; лучше привести к aware UTC", "Produces misleading results on naive objects when system timezone is not UTC; normalize to aware UTC first", "#datetime.datetime.astimezone"],
+    "time.time": ["контекст", "time.perf_counter() / time.monotonic()", "Для замеров длительности и таймаутов не используйте time.time() (системные часы могут переводиться) — берите perf_counter() или monotonic()", "Never use time.time() to measure durations or timeouts (wall clocks can jump) — use perf_counter() or monotonic()", "#time.perf_counter"],
+
+    // urllib -> httpx / requests / yarl
+    "urllib.request.urlopen": ["полная замена", "httpx.get() / requests.get()", "Нет пулов соединений, сессий, HTTP/2 и удобного разбора JSON — в прикладном коде берите httpx или requests", "No connection pooling, sessions, HTTP/2 or .json() helper — use httpx or requests in application code", "httpx"],
+    "urllib.request.urlretrieve": ["полная замена", "httpx.stream() / requests", "В самой документации помечен как унаследованный интерфейс (legacy) — для скачивания файлов используйте потоковый httpx.stream()", "Documented as a legacy interface — use streaming httpx.stream() for reliable file downloads", "httpx"],
+    "urllib.parse.urlparse": ["полная замена", "yarl.URL", "Возвращает громоздкий именованный кортеж строк; для удобной сборки и правки URL и query-параметров берите yarl.URL", "Returns a clunky string namedtuple; use yarl.URL for immutable URL building and query manipulation", "yarl"],
+    "urllib.parse.urljoin": ["полная замена", "yarl.URL / 'path'", "Легко теряет последний сегмент базового URL без завершающего слэша; в yarl.URL пути соединяются безопасно через /", "Easily drops the last base path segment without a trailing slash; yarl.URL joins paths safely with /", "yarl"],
+
+    // random и hashlib (безопасность и контекст)
+    "random.random": ["контекст", "secrets.token_bytes() / SystemRandom", "Предсказуемый генератор Mersenne Twister — если нужны токены, ключи или сессии, используйте модуль secrets", "Predictable Mersenne Twister PRNG — if you need tokens, keys or session IDs, use the secrets module", "secrets"],
+    "random.randint": ["контекст", "secrets.randbelow()", "Не подходит для генерации PIN-кодов и одноразовых кодов подтверждения — используйте secrets.randbelow()", "Unsuitable for PINs and one-time verification codes — use secrets.randbelow() instead", "secrets"],
+    "random.choice": ["контекст", "secrets.choice()", "Для генерации паролей и случайных токенов из алфавита берите исключительно secrets.choice()", "For generating passwords and random tokens from an alphabet, always use secrets.choice()", "secrets"],
+    "random.choices": ["контекст", "secrets.choice() в цикле", "Предсказуем — для случайных паролей или секретных строк собирайте символы через secrets.choice()", "Predictable — assemble secret strings or passwords using secrets.choice() instead", "secrets"],
+    "hashlib.md5": ["контекст", "hashlib.sha256() / blake3", "Криптографически взломан (возможны коллизии) — годится только для некриптографических контрольных сумм, но не для подписей и паролей", "Cryptographically broken (collision attacks) — use only for non-security checksums, never for integrity or passwords", "#hashlib.sha256"],
+    "hashlib.sha1": ["контекст", "hashlib.sha256() / blake3", "Уязвим к коллизиям — для проверки целостности и подписей используйте SHA-256, BLAKE2 или blake3", "Vulnerable to collision attacks — use SHA-256, BLAKE2 or blake3 for integrity and signatures", "#hashlib.sha256"],
+    "hashlib.pbkdf2_hmac": ["расширение задачи", "argon2-cffi (Argon2id)", "Уступает современному алгоритму Argon2id, устойчивому к перебору на GPU/ASIC — для новых систем хранения паролей берите argon2-cffi", "Superseded by modern GPU/ASIC-resistant Argon2id — prefer argon2-cffi for new password storage", "argon2-cffi"],
+
+    // tempfile
+    "tempfile.mktemp": ["stdlib", "NamedTemporaryFile / mkstemp()", "Уязвим к состоянию гонки (TOCTOU) и помечен deprecated — используйте NamedTemporaryFile или TemporaryDirectory", "Vulnerable to race conditions (TOCTOU) and deprecated — use NamedTemporaryFile or TemporaryDirectory", "#tempfile.NamedTemporaryFile"],
+    "tempfile.mkstemp": ["stdlib", "NamedTemporaryFile()", "Возвращает сырой числовой дескриптор ОС, который нужно закрывать и удалять вручную; в обычном коде удобнее NamedTemporaryFile", "Returns a raw OS file descriptor that you must close and unlink manually; NamedTemporaryFile is cleaner", "#tempfile.NamedTemporaryFile"],
+    // xml и html
+    "xml.etree.ElementTree.parse": ["компаньон", "defusedxml.ElementTree.parse()", "Уязвим к XXE и XML-бомбам при чтении файлов из недоверенных источников — берите defusedxml", "Vulnerable to XXE and XML bombs when parsing untrusted files — use defusedxml instead", "defusedxml"],
+    "xml.etree.ElementTree.fromstring": ["компаньон", "defusedxml.ElementTree.fromstring()", "Небезопасно на внешних XML-строках без защиты от расширения сущностей — используйте defusedxml", "Unsafe on untrusted XML strings without entity-expansion limits — use defusedxml", "defusedxml"],
+    "html.parser.HTMLParser": ["полная замена", "beautifulsoup4 / selectolax", "Низкоуровневый событийный парсер без построения дерева и CSS-селекторов", "Low-level event-driven parser with no DOM tree or CSS selector queries", "beautifulsoup4"],
+
+    // pickle и json
+    "pickle.loads": ["полная замена", "msgspec / pydantic / json", "Никогда не вызывайте на недоверенных данных — формат pickle допускает выполнение произвольного кода (RCE)", "Never call on untrusted bytes — pickle allows arbitrary code execution (RCE)", "msgspec"],
+    "pickle.load": ["полная замена", "msgspec / pydantic / json", "Небезопасно загружать pickle-файлы из внешних источников (риск RCE); используйте json или msgspec", "Unsafe to load pickle files from untrusted sources (RCE risk); prefer json or msgspec", "msgspec"],
+    "json.dumps": ["ускоритель / drop-in", "orjson.dumps() / msgspec", "На горячих API-путях медленнее orjson/msgspec и не умеет сериализовать datetime, UUID и dataclass без default=", "On hot API paths, slower than orjson/msgspec and lacks native datetime/UUID/dataclass support", "orjson"],
+
+    // re и difflib
+    "re.match": ["stdlib", "re.search() / re.fullmatch()", "Проверяет совпадение только с самого начала строки (частая причина багов) — в Python 3.15 помечен soft deprecated", "Matches only at the very start of the string (a frequent bug source) — soft deprecated in Python 3.15", "#re.search"],
+    "re.Pattern.match": ["stdlib", "Pattern.search() / fullmatch()", "Совпадает только с начала позиции pos; для всей строки берите fullmatch(), для поиска — search()", "Matches only at pos; use fullmatch() for whole-string checks or search() to find anywhere", "#re.Pattern.search"],
+    "difflib.get_close_matches": ["полная замена", "rapidfuzz.process.extract()", "Квадратичная сложность на больших списках строк — rapidfuzz на C++ работает в десятки раз быстрее", "Quadratic scaling on large string lists — C++-backed rapidfuzz is orders of magnitude faster", "rapidfuzz"],
+
+    // functools и itertools
+    "functools.lru_cache": ["компаньон", "cachetools.TTLCache", "Хранит записи бесконечно (пока не вытеснятся по размеру) и не поддерживает время жизни (TTL)", "Retains entries indefinitely until evicted by size and supports no time-to-live (TTL)", "cachetools"],
+    "functools.reduce": ["stdlib", "sum() / any() / all() / цикл for", "Для сложения, поиска и проверок встроенные sum(), any(), all() или явный цикл читаются гораздо понятнее", "For sums, reductions and predicates, built-in sum(), any(), all() or an explicit loop are far clearer", "functions.html#sum"],
+
+    // asyncio и threading
+    "asyncio.gather": ["stdlib", "asyncio.TaskGroup() (3.11+)", "При ошибке в одной задаче gather() по умолчанию не отменяет остальные; TaskGroup надёжнее управляет временем жизни", "On failure in one task, gather() does not cancel siblings by default; TaskGroup manages lifetimes safely", "asyncio-task.html#asyncio.TaskGroup"],
+    "asyncio.wait_for": ["stdlib", "asyncio.timeout() (3.11+)", "Контекстный менеджер `async with asyncio.timeout(5):` удобнее для ограничения целого блока из нескольких await", "The `async with asyncio.timeout(5):` context manager cleanly bounds an entire block of awaits", "asyncio-task.html#asyncio.timeout"],
+    "asyncio.get_event_loop": ["stdlib", "asyncio.run() / get_running_loop()", "В современном asyncio для запуска верхнего уровня берите asyncio.run(), а внутри корутин — get_running_loop()", "In modern asyncio use asyncio.run() as entry point and get_running_loop() inside coroutines", "asyncio-eventloop.html#asyncio.get_running_loop"],
+    "threading.Thread": ["stdlib", "ThreadPoolExecutor / asyncio", "Для пула I/O-задач со сбором результатов и исключений удобнее concurrent.futures.ThreadPoolExecutor", "For I/O worker pools collecting results and exceptions, concurrent.futures.ThreadPoolExecutor is cleaner", "concurrent.futures.html#concurrent.futures.ThreadPoolExecutor"],
+
+    // sqlite3 и subprocess
+    "sqlite3.connect": ["компаньон", "aiosqlite.connect() (в async)", "Синхронное соединение блокирует event loop в asyncio-приложениях — для async используйте aiosqlite", "Synchronous connections block the event loop in asyncio apps — use aiosqlite in async code", "aiosqlite"],
+    "subprocess.call": ["stdlib", "subprocess.run(..., check=True)", "Устаревший высокоуровневый вызов из Python 2; используйте универсальный subprocess.run()", "Legacy Python 2 era helper; use the unified subprocess.run() API instead", "#subprocess.run"],
+    "subprocess.check_output": ["stdlib", "subprocess.run(..., capture_output=True, check=True)", "Все возможности check_output покрывает единый subprocess.run() с более гибким управлением потоками", "All check_output capabilities are covered by unified subprocess.run() with richer stream control", "#subprocess.run"],
+
+          // shutil, glob, pathlib
+    "shutil.copyfile": ["stdlib", "shutil.copy2() / Path.copy() (3.14+)", "copyfile() не копирует права доступа и метаданные; в Python 3.14+ есть объектный метод Path.copy()", "copyfile() drops permissions and metadata; Python 3.14+ adds object-oriented Path.copy()", "pathlib.html#pathlib.Path.copy"],
+    "shutil.move": ["stdlib", "Path.move() (3.14+) / Path.replace()", "В Python 3.14+ перемещение путей доступно прямо как метод объекта Path.move()", "In Python 3.14+, moving paths is built directly into Path.move()", "pathlib.html#pathlib.Path.move"],
+    "glob.glob": ["stdlib", "Path.glob() / wcmatch", "Возвращает список строк вместо итератора объектов Path; для исключений (!pattern) берите wcmatch", "Returns a list of strings instead of Path objects; reach for wcmatch when you need !pattern negations", "pathlib.html#pathlib.Path.glob"],
+
+    // csv, json, logging
+    "csv.reader": ["полная замена", "polars.read_csv() / duckdb", "Читает всё как строки без типов и фильтрации; для аналитики и больших таблиц в разы быстрее polars или duckdb", "Reads everything as untyped strings; polars or duckdb are vastly faster for tabular analytics", "polars"],
+    "logging.basicConfig": ["полная замена", "structlog / loguru", "Подходит только для простых скриптов; для JSON-логов с контекстом берите structlog, а для быстрого старта — loguru", "Fine for quick scripts; use structlog for structured JSON logs or loguru for batteries-included setup", "structlog"],
+
+    // collections, itertools, typing
+    "collections.namedtuple": ["stdlib", "typing.NamedTuple / @dataclass(frozen=True)", "Не поддерживает аннотации типов и значения по умолчанию так удобно, как typing.NamedTuple или @dataclass(slots=True)", "Lacks clean type annotations and defaults compared to typing.NamedTuple or @dataclass(slots=True)", "dataclasses.html#dataclasses.dataclass"],
+    "collections.OrderedDict": ["stdlib", "встроенный dict (3.7+)", "Обычный dict сохраняет порядок вставки с Python 3.7+; OrderedDict нужен только ради move_to_end() или сравнения с учётом порядка", "Plain dict preserves insertion order since Python 3.7+; OrderedDict is only needed for move_to_end() or order-sensitive equality", "stdtypes.html#dict"],
+    "itertools.islice": ["stdlib", "itertools.batched() (3.12+)", "Если вы нарезаете поток на равные куски (чанки), в Python 3.12+ есть готовый itertools.batched()", "If you are chunking an iterable into fixed-size batches, Python 3.12+ provides itertools.batched()", "#itertools.batched"],
+    "typing.Union": ["stdlib", "X | Y (3.10+)", "В Python 3.10+ оператор | читается короче и не требует импорта из typing", "In Python 3.10+, the | operator is cleaner and requires no import from typing", "stdtypes.html#types-union"],
+    "typing.Optional": ["stdlib", "X | None (3.10+)", "В Python 3.10+ запись `str | None` короче и нагляднее, чем `Optional[str]`", "In Python 3.10+, `str | None` is shorter and clearer than `Optional[str]`", "stdtypes.html#types-union"],
+    "typing.TypedDict": ["полная замена", "pydantic.BaseModel / msgspec.Struct", "TypedDict проверяется только статически линтером и не валидирует реальные данные во время выполнения", "TypedDict is checked statically only and performs zero runtime validation on incoming data", "pydantic"],
+
+    // ssl, socket, tarfile, zipfile
+    "ssl._create_unverified_context": ["контекст", "ssl.create_default_context() / truststore", "Отключает проверку TLS-сертификатов (уязвимость MITM); для корпоративных сертификатов используйте truststore", "Disables TLS certificate verification (MITM vulnerability); use truststore for corporate CAs", "truststore"],
+    "socket.create_connection": ["полная замена", "anyio.connect_tcp() / httpx", "Блокирует поток и требует ручного управления буферами; для HTTP берите httpx, для async-потоков — anyio", "Blocks the thread and requires manual framing; use httpx for HTTP or anyio for async streams", "anyio"],
+    "tarfile.TarFile.extractall": ["контекст", "extractall(..., filter='data') (3.12+)", "Без параметра filter='data' распаковка архивов из ненадёжных источников уязвима к перезаписи файлов (Path Traversal)", "Without filter='data', extracting untrusted archives is vulnerable to arbitrary file overwrite (path traversal)", "#tarfile.data_filter"],
+    "zipfile.ZipFile.extractall": ["контекст", "проверка путей (Zip Slip)", "Не проверяет выход путей за пределы целевого каталога (`..`) на архивах от пользователей — валидируйте пути перед распаковкой", "Does not guard against `..` path traversal on untrusted archives — validate member paths before extracting", "#zipfile.ZipFile.open"],
+
+    // pprint, copy, unittest, sys, importlib
+    "pprint.pprint": ["расширение задачи", "rich.pretty.pprint()", "Не подсвечивает синтаксис и типы цветами — для наглядного вывода в терминале гораздо удобнее rich", "Lacks syntax coloring and type styling — rich.pretty.pprint is much nicer for terminal debugging", "rich"],
+    "copy.deepcopy": ["stdlib", "dataclasses.replace() / model_copy()", "Медленно обходит весь граф объектов; для структур данных быстрее и безопаснее создавать обновлённую копию через replace()", "Slowly traverses the entire object graph; for structured records, dataclasses.replace() or model_copy() is faster", "dataclasses.html#dataclasses.replace"],
+    "unittest.TestCase": ["полная замена", "pytest (обычные функции + assert)", "Требует наследования классов и методов self.assert*; в современных проектах стандартом стал pytest", "Requires class inheritance and self.assert* methods; pytest functions with plain assert are the modern default", "pytest"],
+    "sys.exit": ["stdlib", "raise SystemExit() / click / typer", "В библиотечном коде лучше выбрасывать исключения, а для CLI-приложений использовать typer или click", "Avoid calling sys.exit() inside libraries; raise exceptions or use typer / click for CLIs", "typer"],
+    "importlib.resources.read_text": ["stdlib", "importlib.resources.files() (3.9+)", "Функции верхнего уровня read_text/open_text устарели в пользу объектного API `files(pkg).joinpath(...).read_text()`", "Top-level read_text/open_text helpers are superseded by `files(pkg).joinpath(...).read_text()`", "#importlib.resources.files"],
+    "importlib.resources.path": ["stdlib", "importlib.resources.as_file(files(...))", "Используйте связку `as_file(files(pkg) / 'file')` для безопасного доступа к файлам внутри zip-пакетов", "Use `as_file(files(pkg) / 'file')` to safely access package data files inside zipped wheels", "#importlib.resources.as_file"],
+    "base64.b64encode": ["ускоритель / drop-in", "pybase64.b64encode()", "На многомегабайтных буферах SIMD-реализация в pybase64 работает в несколько раз быстрее стандартного base64", "On multi-megabyte buffers, pybase64's SIMD implementation runs several times faster than stdlib base64", "pybase64"],
+    "dataclasses.dataclass": ["полная замена", "pydantic.BaseModel / msgspec.Struct", "Не проверяет типы данных при создании объекта — если данные приходят из JSON/API, используйте pydantic или msgspec", "Performs no runtime type validation — use pydantic or msgspec when parsing external JSON or API payloads", "pydantic"],
+    "__future__.annotations": ["stdlib", "PEP 649 / 749 (встроено в 3.14+)", "В Python 3.14+ отложенное вычисление аннотаций работает из коробки без `from __future__ import annotations`", "In Python 3.14+, deferred annotation evaluation works out of the box without `from __future__ import annotations`", "annotationlib.html"],
+
+          // pathlib и shutil
+    "pathlib.Path.open": ["stdlib", "Path.read_text() / write_text()", "Для чтения или записи всего файла целиком однострочники read_text(encoding='utf-8') и write_text() короче блока with", "For reading or writing an entire file at once, read_text(encoding='utf-8') and write_text() are shorter than a with block", "#pathlib.Path.read_text"],
+    "shutil.copy": ["stdlib", "shutil.copy2() / Path.copy() (3.14+)", "copy() не сохраняет время модификации и метаданные файла — обычно лучше copy2() или Path.copy()", "copy() drops file timestamps and metadata — prefer copy2() or Path.copy() in most cases", "#shutil.copy2"],
+    "shutil.rmtree": ["контекст", "rmtree(..., onexc=...)", "Уничтожает дерево каталогов без корзины; с Python 3.12 используйте обработчик ошибок onexc= вместо устаревшего onerror=", "Permanently deletes directory trees; since Python 3.12 use onexc= instead of deprecated onerror=", "#shutil.rmtree"],
+
+    // inspect и warnings
+    "inspect.getargspec": ["stdlib", "inspect.signature()", "Удалена в Python 3.11; для разбора параметров с поддержкой keyword-only и аннотаций используйте inspect.signature()", "Removed in Python 3.11; use inspect.signature() for keyword-only parameters and annotations", "#inspect.signature"],
+    "inspect.getfullargspec": ["stdlib", "inspect.signature()", "Сохранена только для совместимости со старым кодом; для нового кода всегда берите inspect.signature()", "Kept for backwards compatibility only; always use inspect.signature() in new code", "#inspect.signature"],
+    "inspect.stack": ["контекст", "sys._getframe() / traceback.extract_stack()", "inspect.stack() читает и парсит строки исходника для каждого кадра — не вызывайте его на горячем пути", "inspect.stack() reads and parses source lines for every frame — avoid calling it on hot paths", "traceback.html#traceback.extract_stack"],
+    "warnings.warn": ["stdlib", "warnings.warn(..., stacklevel=2)", "Без stacklevel=2 предупреждение указывает на строку внутри вашей библиотеки, а не на место вызова в коде пользователя", "Without stacklevel=2, the warning points inside your library instead of the caller's line", "#warnings.warn"],
+
+    // string, email, smtplib, imaplib, http
+    "string.Template": ["расширение задачи", "Jinja2 (для сложных шаблонов)", "Template подходит только для простой подстановки $var; для циклов, условий и HTML с автоэкранированием берите Jinja2", "Template only handles basic $var substitution; use Jinja2 for loops, conditionals and auto-escaped HTML", "Jinja2"],
+    "email.mime.text.MIMEText": ["stdlib", "email.message.EmailMessage", "Устаревший legacy-API из Python 2; современный класс EmailMessage проще обрабатывает вложения, UTF-8 и HTML", "Legacy Python 2 era API; modern EmailMessage handles attachments, UTF-8 and HTML much cleaner", "#email.message.EmailMessage"],
+    "email.mime.multipart.MIMEMultipart": ["stdlib", "email.message.EmailMessage", "Вместо ручной сборки MIMEMultipart используйте EmailMessage с методами set_content() и add_attachment()", "Instead of assembling MIMEMultipart by hand, use EmailMessage.set_content() and add_attachment()", "#email.message.EmailMessage"],
+    "smtplib.SMTP": ["полная замена", "aiosmtplib.SMTP (в async)", "Блокирует поток на время сетевого обмена; в asyncio-сервисах используйте неблокирующий aiosmtplib", "Blocks the thread during network I/O; use non-blocking aiosmtplib inside asyncio services", "aiosmtplib"],
+    "imaplib.IMAP4_SSL": ["полная замена", "imap-tools (MailBox)", "Возвращает сырые кортежи протокола IMAP; для поиска писем и скачивания вложений гораздо удобнее imap-tools", "Returns raw IMAP protocol tuples; imap-tools is far cleaner for searching messages and downloading attachments", "imap-tools"],
+    "http.client.HTTPSConnection": ["полная замена", "httpx.Client / requests.Session", "Низкоуровневый клиент без автоматических редиректов, кук, повторов и удобного декодирования JSON", "Low-level HTTP client lacking automatic redirects, cookies, retries and JSON decoding", "httpx"],
+
+    // enum, ast, decimal, types
+    "enum.Enum": ["stdlib", "enum.StrEnum (3.11+) / IntEnum", "Если значения перечисления — строки для JSON, конфигов или логов, удобнее наследовать от StrEnum", "When enum members represent strings for JSON, configs or logs, subclass StrEnum directly", "#enum.StrEnum"],
+    "ast.parse": ["контекст", "ast.literal_eval() (для данных)", "Если нужно безопасно распарсить строку со словарём/списком/числом от пользователя, берите literal_eval() без компиляции кода", "If you only need to safely parse a literal dict/list/number string, use literal_eval() instead", "#ast.literal_eval"],
+    "decimal.Decimal": ["контекст", "Decimal('0.10') из строки", "Никогда не передавайте двоичный float вроде Decimal(0.1) — создавайте Decimal только из строки или целого числа", "Never construct from a binary float like Decimal(0.1) — always pass a string or integer", "#decimal.Decimal"],
+    "types.SimpleNamespace": ["stdlib", "@dataclass(slots=True)", "SimpleNamespace не проверяет имена полей при опечатках; для фиксированной схемы объекта лучше @dataclass(slots=True)", "SimpleNamespace does not catch typos in attribute names; prefer @dataclass(slots=True) for fixed schemas", "dataclasses.html#dataclasses.dataclass"],
+    "functools.partial": ["stdlib", "lambda / замыкание (для простых случаев)", "partial удобен для сериализации и интроспекции сигнатуры, но при фиксации ключевых аргументов проверяйте имена параметров", "partial shines for pickling and signature inspection, though keyword binding still checks names at call time", "#functools.partial"],
+
+          // threading и multiprocessing
+    "threading.Lock": ["контекст", "with lock: (контекстный менеджер)", "Всегда захватывайте блокировку через `with lock:`, а не ручные acquire()/release(), иначе исключение оставит её заблокированной навсегда", "Always use `with lock:` rather than manual acquire()/release() so exceptions never leave the lock stuck", "#threading.Lock"],
+    "multiprocessing.Pool": ["stdlib", "concurrent.futures.ProcessPoolExecutor", "ProcessPoolExecutor даёт современный унифицированный API Future, as_completed() и одинаковый интерфейс с потоками", "ProcessPoolExecutor provides a modern unified Future API, as_completed() and symmetry with threads", "concurrent.futures.html#concurrent.futures.ProcessPoolExecutor"],
+    "multiprocessing.Process": ["контекст", "if __name__ == '__main__':", "На Windows и macOS (режим spawn) запуск без защиты `if __name__ == '__main__':` приводит к бесконечному порождению процессов", "On Windows and macOS (spawn mode), omitting the `if __name__ == '__main__':` guard causes recursive process spawning", "#multiprocessing.Process"],
+
+    // logging и hmac
+    "logging.debug": ["контекст", "logging.getLogger(__name__)", "Вызовы корневого логгера logging.info()/debug() неявно запускают basicConfig() — в модулях и библиотеках всегда создавайте именованный getLogger(__name__)", "Root logging.info()/debug() calls implicitly trigger basicConfig() — always use named getLogger(__name__) in modules", "#logging.getLogger"],
+    "hmac.new": ["контекст", "hmac.compare_digest()", "При проверке полученной подписи HMAC никогда не сравнивайте строки через `==` — используйте compare_digest() против атак по времени", "When verifying an incoming HMAC signature, never compare strings with `==` — always use compare_digest()", "#hmac.compare_digest"],
+
+    // statistics и binascii
+    "statistics.mean": ["stdlib", "statistics.fmean() (3.8+)", "fmean() конвертирует числа во float на C и работает заметно быстрее обычного mean() на больших выборках", "fmean() converts inputs to float in C and runs significantly faster than mean() on larger datasets", "#statistics.fmean"],
+    "binascii.hexlify": ["stdlib", "bytes.hex() / bytes.fromhex()", "В современном Python перевод байтов в hex и обратно встроен прямо в методы `data.hex()` и `bytes.fromhex(s)`", "In modern Python, hex encoding and decoding are built directly into `data.hex()` and `bytes.fromhex(s)`", "stdtypes.html#bytes.hex"],
+    "binascii.unhexlify": ["stdlib", "bytes.fromhex()", "Метод `bytes.fromhex()` читается проще, игнорирует пробелы и не требует импорта binascii", "The `bytes.fromhex()` classmethod reads cleaner, ignores whitespace and needs no binascii import", "stdtypes.html#bytes.fromhex"],
+
+    // pkgutil, sysconfig, zipapp
+    "pkgutil.get_data": ["stdlib", "importlib.resources.files()", "В современном Python доступ к файлам данных внутри установленного пакета делают через `importlib.resources.files(pkg).joinpath(...)`", "In modern Python, reading package data files is done via `importlib.resources.files(pkg).joinpath(...)`", "importlib.resources.html#importlib.resources.files"],
+    "zipapp.create_archive": ["полная замена", "shiv / pex (если нужны пакеты PyPI)", "zipapp упаковывает только чистый Python без зависимостей с PyPI и C-расширений — для самодостаточных архивов берите shiv или pex", "zipapp bundles pure-Python code without PyPI dependencies or C extensions — use shiv or pex for full bundles", "shiv"],
+
+    // signal, ipaddress, weakref, webbrowser, tempfile
+    "signal.signal": ["stdlib", "loop.add_signal_handler() (в asyncio)", "Внутри asyncio-приложений вместо обычного signal.signal() используйте loop.add_signal_handler(), чтобы безопасно планировать корутины", "Inside asyncio applications, prefer loop.add_signal_handler() over signal.signal() to safely schedule coroutines", "asyncio-eventloop.html#asyncio.loop.add_signal_handler"],
+    "ipaddress.ip_network": ["контекст", "ip_network(..., strict=False)", "По умолчанию ip_network('192.168.1.5/24') выбрасывает ValueError из-за установленных битов хоста — передавайте strict=False для парсинга адреса с маской", "By default ip_network('192.168.1.5/24') raises ValueError if host bits are set — pass strict=False for interface CIDR strings", "#ipaddress.ip_network"],
+    "weakref.ref": ["stdlib", "weakref.finalize() / WeakValueDictionary", "Для очистки ресурсов при удалении объекта weakref.finalize() надёжнее колбэка в weakref.ref(), а для кэшей удобнее WeakValueDictionary", "For resource cleanup on garbage collection, weakref.finalize() is safer than weakref.ref() callbacks, and WeakValueDictionary fits caches", "#weakref.finalize"],
+    "webbrowser.open": ["контекст", "webbrowser.open_new_tab()", "На headless-серверах без графической среды webbrowser.open() может запустить консольный браузер (lynx/w3m) — проверяйте окружение в серверных утилитах", "On headless servers without a GUI, webbrowser.open() may launch a terminal browser (lynx/w3m) — guard against headless environments", "#webbrowser.open_new_tab"],
+    "tempfile.TemporaryFile": ["stdlib", "NamedTemporaryFile / SpooledTemporaryFile", "TemporaryFile на Unix не имеет имени в файловой системе — если путь нужно передать внешней CLI-утилите, используйте NamedTemporaryFile", "TemporaryFile has no filesystem path on Unix — use NamedTemporaryFile when passing a filename to external tools", "#tempfile.NamedTemporaryFile"],
+    "json.loads": ["ускоритель / drop-in", "orjson.loads() / msgspec.json.decode()", "Для разбора больших JSON-ответов или валидации входных данных по схеме заметно быстрее orjson и msgspec", "For decoding large JSON payloads or validating schemas on the fly, orjson and msgspec are much faster", "msgspec"],
+    "re.compile": ["контекст", "re2.compile() (для шаблонов от пользователей)", "На сложных пользовательских регулярках стандартный re подвержен зависаниям (ReDoS) — для недоверенных шаблонов берите google-re2", "On untrusted user regexes, stdlib re can suffer from catastrophic backtracking (ReDoS) — use google-re2 for user patterns", "re2"],
+    "pathlib.Path.glob": ["надмножество", "wcmatch.glob (для исключений !pattern)", "Встроенный Path.glob() не поддерживает исключающие маски `!*.tmp` и расширенные скобки — для сложных фильтров берите wcmatch", "Built-in Path.glob() lacks negation patterns like `!*.tmp` and brace expansion — reach for wcmatch for complex filters", "wcmatch"],
+
+          // subprocess и sqlite3
+    "subprocess.Popen": ["stdlib", "subprocess.run() (для простых задач)", "Popen нужен только для потокового чтения stdout на лету; если достаточно дождаться завершения команды, берите subprocess.run()", "Popen is only needed for live stdout streaming; when waiting for completion, subprocess.run() is safer and simpler", "#subprocess.run"],
+    "sqlite3.Connection.execute": ["контекст", "параметры (?, ?) вместо f-строк", "Никогда не подставляйте пользовательские данные в SQL через f-строки — передавайте кортеж или словарь параметров `(val,)` против SQL-инъекций", "Never interpolate user input into SQL via f-strings — always pass parameter placeholders `(val,)` to prevent SQL injection", "#sqlite3.Cursor.execute"],
+
+    // tarfile и zipfile
+    "tarfile.open": ["контекст", "extractall(..., filter='data') (3.12+)", "При распаковке внешних tar-архивов всегда передавайте `filter='data'`, чтобы заблокировать перезапись системных файлов и опасные ссылки", "When extracting external tar archives, always pass `filter='data'` to block path traversal and unsafe links", "#tarfile.data_filter"],
+    "zipfile.ZipFile": ["контекст", "проверка имён файлов перед extract", "В отличие от tarfile, ZipFile не имеет встроенного filter='data' — проверяйте, что целевой путь лежит внутри каталога распаковки", "Unlike tarfile, ZipFile lacks a built-in filter='data' — verify resolved member paths stay inside the target directory", "#zipfile.ZipFile.open"],
+
+    // терминал и REPL: curses, readline, cmd, doctest
+    "curses.wrapper": ["полная замена", "textual / rich", "Низкоуровневое управление терминалом на базе ncurses не работает на Windows без windows-curses — для современных TUI берите textual", "Low-level ncurses terminal control lacks out-of-the-box Windows support — use textual for modern TUIs", "textual"],
+    "readline.parse_and_bind": ["полная замена", "prompt_toolkit", "Работает только в Unix-терминалах с GNU Readline/libedit; для кроссплатформенного автодополнения и меню используйте prompt_toolkit", "Limited to Unix terminals with GNU Readline/libedit; use prompt_toolkit for cross-platform completion and menus", "prompt_toolkit"],
+    "cmd.Cmd": ["полная замена", "prompt_toolkit / typer", "Подходит только для простых построчных оболочек без подсветки и выпадающих подсказок; для богатого CLI/REPL берите prompt_toolkit", "Suited only for basic line-oriented shells without syntax highlighting or completion menus — use prompt_toolkit", "prompt_toolkit"],
+    "doctest.testmod": ["полная замена", "pytest --doctest-modules", "В реальных проектах удобнее запускать doctest через pytest, чтобы объединить их с обычными тестами, фикстурами и отчётом покрытия", "In real projects, run doctests via pytest to unify them with fixtures, unit tests and coverage reports", "pytest"],
+
+    // GUI, звук, справка: tkinter, wave, pydoc
+    "tkinter.Tk": ["полная замена", "PySide6 / flet", "Подходит для простых внутренних утилит без установок, но для современных десктоп-приложений с таблицами и стилями берите PySide6 или flet", "Great for quick zero-dependency utilities, while modern desktop apps with rich widgets favor PySide6 or flet", "PySide6"],
+    "wave.open": ["расширение задачи", "soundfile.read() / write()", "Читает только несжатый PCM WAV и возвращает сырые байты; для FLAC, OGG и прямой работы с массивами NumPy берите soundfile", "Supports uncompressed PCM WAV bytes only; use soundfile for FLAC, OGG and direct NumPy array I/O", "soundfile"],
+    "pydoc.writedoc": ["полная замена", "sphinx / mkdocs", "Генерирует плоские HTML-страницы без навигации и руководств; для полноценной документации проекта используйте mkdocs или sphinx", "Generates flat HTML pages without guides or navigation; use mkdocs or sphinx for full project documentation", "mkdocs"],
+
+    // sys, contextlib, zoneinfo, pathlib
+    "sys.path": ["stdlib", "настройка venv / pyproject.toml", "Изменение sys.path.append(...) в коде затрудняет отладку и ломает статический анализ — настраивайте пакеты через editable-установку (`uv pip install -e .`)", "Mutating sys.path.append(...) at runtime hurts static analysis and portability — use editable installs (`uv pip install -e .`)", "uv"],
+    "contextlib.suppress": ["контекст", "не глушите широкий Exception", "Передавайте в suppress() только узкие ожидаемые исключения (например, FileNotFoundError), а не общий Exception", "Only pass narrow, expected exceptions (such as FileNotFoundError) to suppress(), never broad Exception", "#contextlib.suppress"],
+    "zoneinfo.ZoneInfo": ["компаньон", "пакет tzdata (для Windows / Docker)", "На Windows и в урезанных контейнерах системной базы часовых поясов IANA нет — добавьте tzdata в зависимости проекта", "Windows and minimal containers lack the system IANA timezone database — include tzdata in project dependencies", "tzdata"],
+    "pathlib.Path.read_bytes": ["контекст", "потоковое Path.open('rb')", "Читает весь файл целиком в память — для многогигабайтных файлов открывайте поток через `with path.open('rb') as f:`", "Loads the entire file into RAM at once — stream multi-gigabyte files via `with path.open('rb') as f:`", "#pathlib.Path.open"],
+    "urllib.parse.urlencode": ["полная замена", "httpx.Client(params=...) / yarl", "При выполнении HTTP-запросов не собирайте query-строку вручную через urlencode — передавайте словарь params= напрямую в httpx или requests", "When making HTTP requests, avoid manual query building via urlencode — pass a params= dict directly to httpx or requests", "httpx"],
+    "http.server.HTTPServer": ["полная замена", "uvicorn / granian / gunicorn", "В самой документации отмечен как не предназначенный для продакшена (нет защиты от медленных клиентов и многопоточности) — берите uvicorn или granian", "Explicitly documented as unsuitable for production (no hardening or concurrency) — use uvicorn or granian instead", "uvicorn"],
+    "asyncio.create_task": ["контекст", "сохраняйте ссылку или TaskGroup", "Event loop хранит только слабую ссылку на фоновую задачу — сохраняйте её в множество set или используйте asyncio.TaskGroup()", "The event loop only keeps a weak reference to background tasks — store references in a set or use asyncio.TaskGroup()", "asyncio-task.html#asyncio.TaskGroup"],
+
+  };
+
+
+
+
+  const ALL_LINKABLE = new Set([...ALL_INDEX.keys(), ...Object.keys(SYMBOL_REFS), ...Object.keys(DEP_REFS)]);
+
   const REF_NAMES = [...ALL_LINKABLE].sort((a, b) => b.length - a.length);
     const REF_RE = new RegExp(`(?<![A-Za-z0-9_.-])(${REF_NAMES.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9_-])`, "g");
 
@@ -2237,21 +2530,24 @@
     symTipEl?.remove();
     symTipEl = null;
   }
-  function showSymTip(anchorEl, modName, symName, desc) {
-    hideSymTip();
-    symTipEl = h("div", { class: "pdn pdn-sym-tip" },
-      h("b", { text: `${modName}.${symName}` }),
-      h("span", { text: ` — ${desc}` })
-    );
-    paintVars(symTipEl, getPalette(isDarkTheme()));
-    document.body.append(symTipEl);
-    const r = anchorEl.getBoundingClientRect();
-    const tr = symTipEl.getBoundingClientRect();
-    const left = Math.min(Math.max(8, r.left), window.innerWidth - tr.width - 8);
-    const top = r.top - tr.height - 6 >= 8 ? r.top - tr.height - 6 : r.bottom + 6;
-    symTipEl.style.left = `${left}px`;
-    symTipEl.style.top = `${top}px`;
-  }
+function showSymTip(anchorEl, titleText, desc, kindLabel) {
+  hideSymTip();
+  symTipEl = h("div", { class: "pdn pdn-sym-tip" },
+    h("i", { text: `${kindLabel} ·` }),
+    h("b", { text: titleText }),
+    h("span", { text: ` — ${desc}` })
+  );
+  paintVars(symTipEl, getPalette(isDarkTheme()));
+  document.body.append(symTipEl);
+  const r = anchorEl.getBoundingClientRect();
+  const tr = symTipEl.getBoundingClientRect();
+  const left = Math.min(Math.max(8, r.left), window.innerWidth - tr.width - 8);
+  const top = r.top - tr.height - 6 >= 8 ? r.top - tr.height - 6 : r.bottom + 6;
+  symTipEl.style.left = `${left}px`;
+  symTipEl.style.top = `${top}px`;
+}
+
+
 
   function renderLinkedText(text, selfName) {
     const frag = document.createDocumentFragment();
@@ -2262,23 +2558,37 @@
       if (m.index > last) frag.append(text.slice(last, m.index));
 
       const sym = SYMBOL_REFS[name];
+      const dep = !sym ? DEP_REFS[name] : null;
       const targetPkg = sym ? sym[0] : name;
-      if (targetPkg === selfName && !sym) continue;
+      if (!sym && !dep && targetPkg === selfName) continue;
 
-      const link = h("span", {
-        class: "pdn-ref" + (sym ? " pdn-sym" : ""),
-        role: "button",
-        tabindex: "0",
-        text: name,
-        title: sym ? null : (S.lang === "en" ? `Jump to ${name}` : `Перейти к ${name}`),
-        onClick: (e) => { e.stopPropagation(); hideSymTip(); jumpToPackage(targetPkg, e.currentTarget); },
-      });
-      if (sym) {
-        link.addEventListener("mouseenter", () => showSymTip(link, sym[0], name, S.lang === "en" ? sym[2] : sym[1]));
-        link.addEventListener("mouseleave", hideSymTip);
+      if (dep) {
+        const span = h("span", { class: "pdn-ref pdn-dep", text: name });
+        const kindLabel = S.lang === "en" ? "PyPI package" : "пакет PyPI";
+        span.addEventListener("mouseenter", () => showSymTip(span, dep[0], S.lang === "en" ? dep[2] : dep[1], kindLabel));
+        span.addEventListener("mouseleave", hideSymTip);
+        frag.append(span);
+      } else {
+        const isClass = sym && (/^[A-Z]/.test(name) || name === "deque" || name === "defaultdict");
+        const link = h("span", {
+          class: "pdn-ref" + (sym ? " pdn-sym" : ""),
+          "data-kind": sym ? (isClass ? "C" : "ƒ") : null,
+          role: "button",
+          tabindex: "0",
+          text: name,
+          title: sym ? null : (S.lang === "en" ? `Jump to ${name}` : `Перейти к ${name}`),
+          onClick: (e) => { e.stopPropagation(); hideSymTip(); jumpToPackage(targetPkg, e.currentTarget); },
+        });
+        if (sym) {
+          const kindLabel = S.lang === "en" ? (isClass ? "class" : "function") : (isClass ? "класс" : "функция");
+          link.addEventListener("mouseenter", () => showSymTip(link, `${sym[0]}.${name}`, S.lang === "en" ? sym[2] : sym[1], kindLabel));
+          link.addEventListener("mouseleave", hideSymTip);
+        }
+        frag.append(link);
       }
-      frag.append(link);
       last = m.index + name.length;
+
+
     }
     if (last < text.length) frag.append(text.slice(last));
     return frag;
@@ -2457,8 +2767,25 @@
         issues.push(`RECOMMENDED ${key}: пустое обоснование RU или EN`);
       }
     }
+
+    const validHintKinds = new Set(["stdlib", "контекст", ...Object.keys(ROLE_I18N)]);
+    for (const [apiId, tuple] of Object.entries(API_HINTS)) {
+      if (!Array.isArray(tuple) || tuple.length < 4) {
+        issues.push(`API_HINTS ${apiId}: некорректный формат кортежа`);
+        continue;
+      }
+      const [kind, repl, ruDesc, enDesc, target] = tuple;
+      if (!validHintKinds.has(kind)) issues.push(`API_HINTS ${apiId}: неизвестная категория «${kind}»`);
+      if (!repl) issues.push(`API_HINTS ${apiId}: пустая подпись замены`);
+      if (!ruDesc || !enDesc) issues.push(`API_HINTS ${apiId}: пустой текст RU или EN`);
+      if (target && !target.startsWith("#") && !/\.html(?:#|$)/.test(target) && !ALL_INDEX.has(target)) {
+        issues.push(`API_HINTS ${apiId}: целевой пакет «${target}» не найден в ALL_INDEX`);
+      }
+    }
+
     if (issues.length) console.warn(`[Python Docs Navigator] ${t("dataIssues")} (${issues.length}):\n` + issues.join("\n"));
   })();
+
 
   /* ====================================================================
    *  ТЕМА / ПАЛИТРА
@@ -2615,7 +2942,11 @@
 #${PANEL_ID}.pdn-collapsed:not(.pdn-snapped) .pdn-hdr{border-radius:10px;border-bottom:0}
 #${PANEL_ID}.pdn-collapsed.pdn-snapped .pdn-hdr{border-bottom:0}
 #${PANEL_ID} .pdn-hdr .pdn-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#${PANEL_ID} .pdn-body{display:flex;flex-direction:column;min-height:0;flex:1}
+#${PANEL_ID} .pdn-body{position:relative;display:flex;flex-direction:column;min-height:0;flex:1}
+.pdn-ftr-wrap{position:relative;border-top:1px solid $bd;background:$hbg;flex-shrink:0}
+.pdn-ftr-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;font-size:10.5px;color:$mut;cursor:help;user-select:none}
+.pdn-ftr-pop{position:absolute;left:0;right:0;bottom:100%;max-height:52vh;overflow-y:auto;padding:8px 10px;background:$bg;border-top:1px solid $bd;box-shadow:0 -8px 20px rgba(0,0,0,.18);font-size:10.5px;color:$mut;display:none;flex-direction:column;gap:5px;z-index:3}
+.pdn-ftr-wrap:hover .pdn-ftr-pop,.pdn-ftr-wrap:focus-within .pdn-ftr-pop{display:flex}
 .pdn-seg{display:inline-flex}
 .pdn-seg .pdn-btn{border-radius:0;padding:1px 6px}
 .pdn-seg .pdn-btn:first-child{border-radius:6px 0 0 6px}
@@ -2642,8 +2973,9 @@
 .pdn-mark{position:absolute;top:-1px;right:12px;width:12px;height:15px;background:$lnk;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);cursor:help}
 .pdn-ref{color:$lnk;border-bottom:1px dashed $lnk;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.94em}
 .pdn-ref:hover{border-bottom-style:solid}
-.pdn-ref.pdn-sym{border-bottom:0;cursor:help}
-.pdn-ref.pdn-sym::before{content:"ƒ";display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin-right:2px;border-radius:3px;border:1px solid $bd;background:$inp;color:$mut;font:italic 700 10px/1 Georgia,serif;vertical-align:1px}
+.pdn-ref.pdn-sym::before{content:attr(data-kind);display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin-right:2px;border-radius:3px;border:1px solid $bd;background:$inp;color:$mut;font:700 9.5px/1 ui-monospace,Menlo,Consolas,monospace;vertical-align:1px}
+.pdn-ref.pdn-dep{color:$dsc;border-bottom:1px dotted $mut;cursor:help}
+.pdn-ref.pdn-dep:hover{color:$lnk;border-bottom-color:$lnk}
 .pdn-sym-tip{position:fixed;z-index:2147483647;max-width:340px;padding:6px 10px;border-radius:8px;background:$bg;border:1px solid $lnk;box-shadow:$sh;font-size:12px;line-height:1.35;color:$fg;pointer-events:none}
 .pdn-sym-tip b{font-family:ui-monospace,Menlo,Consolas,monospace;color:$lnk}
 .pdn-card.pdn-flash{outline:2px solid $lnk;background:$hl}
@@ -3227,6 +3559,7 @@
   const items = [];
   const counts = { deprecated: 0, soft: 0, outranked: 0, alt: 0, active: 0 };
   const sigBadgeRefs = [];
+  const dlRefs = [];
 
   if (isLibraryIndexPage) {
     const seenModules = new Set();
@@ -3261,52 +3594,107 @@
         items.push({ id: modName, el: anchor, status, records, outranked });
       }
     });
-  } else {
+    } else {
+    const partialDepRe = /\b(?:argument|arguments|parameter|parameters)\s+(?:is|are)\s+deprecated\b|\bpassing\b.+\bas\s+positional\b|\bthe\s+loop\s+parameter\b/i;
+
     document.querySelectorAll("dl.py").forEach((dl) => {
       const dts = [...dl.querySelectorAll(":scope > dt.sig")];
       const dd = dl.querySelector(":scope > dd");
       if (dts.length === 0 || !dd) return;
       const depBlocks = [...dd.querySelectorAll(".deprecated, .deprecated-removed, .versionmodified.deprecated")]
-        .filter((el) => el.closest("dd") === dd);
+        .filter((el) => el.closest("dd") === dd && !partialDepRe.test(el.textContent));
       const ownText = [...dd.children].filter((el) => el.tagName !== "DL").map((el) => el.textContent).join(" ");
 
-      let status = "active";
+      let baseStatus = "active";
       let noteText = "";
       if (depBlocks.length > 0) {
         const txt = depBlocks.map((el) => el.textContent).join(" ");
-        status = /soft[\s-]+deprecated/i.test(txt) ? "soft" : "deprecated";
+        baseStatus = /soft[\s-]+deprecated/i.test(txt) ? "soft" : "deprecated";
         noteText = txt.replace(/\s+/g, " ").trim().slice(0, 140);
       } else if (/\bsoft[\s-]+deprecated\b/i.test(ownText)) {
-        status = "soft"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
-      } else if (/\bdeprecated\s+since\b/i.test(ownText)) {
-        status = "deprecated"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
+        baseStatus = "soft"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
+      } else if (/\bdeprecated\s+since\b/i.test(ownText) && !partialDepRe.test(ownText)) {
+        baseStatus = "deprecated"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
       }
 
       dts.forEach((dt) => {
         const id = dt.id || dt.textContent.trim().split("(")[0].trim();
         if (!id) return;
+        const hint = API_HINTS[id];
+        const status = baseStatus !== "active" ? baseStatus : (hint ? "alt" : "active");
+
         counts[status] += 1;
         items.push({ id, el: dt, status, noteText, outranked: false });
-        if (status === "active" || dt.dataset.modernized) return;
+        if (dt.dataset.modernized) return;
         dt.dataset.modernized = "1";
-        dl.style.opacity = status === "soft" ? "0.75" : "0.55";
-        dd.style.display = "none";
+
+        const setFolded = (folded) => {
+          dd.style.display = folded ? "none" : "";
+          dl.style.opacity = folded ? (status === "soft" ? "0.75" : status === "deprecated" ? "0.55" : "0.7") : "1";
+          toggle.textContent = folded ? "▸" : "▾";
+        };
 
         const badge = h("span", { class: "pdn", style: "margin-left:8px;display:inline-flex;align-items:center;gap:4px;font-size:0.8em;vertical-align:middle;" });
-        const tag = h("span", { style: "padding:1px 6px;border-radius:999px;font-weight:600;" });
-        const toggle = h("button", { type: "button", text: "▸", style: "padding:1px 5px;border-radius:4px;cursor:pointer;line-height:1.2;" });
-        toggle.addEventListener("click", () => {
-          const hidden = dd.style.display === "none";
-          dd.style.display = hidden ? "" : "none";
-          dl.style.opacity = hidden ? "1" : status === "soft" ? "0.75" : "0.55";
-          toggle.textContent = hidden ? "▾" : "▸";
-        });
-        sigBadgeRefs.push({ tag, toggle, status });
-        badge.append(tag, toggle);
+        const toggle = h("button", { type: "button", text: "▾", style: "padding:1px 5px;border-radius:4px;cursor:pointer;line-height:1.2;" });
+        toggle.addEventListener("click", () => setFolded(dd.style.display !== "none"));
+
+        if (baseStatus !== "active") {
+          const tag = h("span", { style: "padding:1px 6px;border-radius:999px;font-weight:600;" });
+          sigBadgeRefs.push({ tag, toggle, status: baseStatus });
+          badge.append(tag, toggle);
+          setFolded(true);
+        } else {
+          sigBadgeRefs.push({ toggle, status: null });
+          badge.append(toggle);
+        }
         dt.appendChild(badge);
+        dlRefs.push({ dl, status, setFolded });
+
+
+        if (hint) {
+          const [kind, repl, ruDesc, enDesc, target] = hint;
+          const pill = h("span", {
+            class: "pdn",
+            role: target ? "button" : null,
+            tabindex: target ? "0" : null,
+            text: `→ ${repl}`,
+            style: `margin-left:8px;display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font:600 11px/1.3 ui-monospace,Menlo,Consolas,monospace;vertical-align:middle;cursor:${target ? "pointer" : "help"};`,
+          });
+          const getKindLabel = () => kind === "stdlib"
+            ? t("hint_stdlib")
+            : kind === "контекст"
+              ? t("hint_ctx")
+              : (ROLE_I18N[kind] ? roleLabel(kind) : t("hint_eco"));
+          pill.addEventListener("mouseenter", () => showSymTip(pill, repl, S.lang === "en" ? enDesc : ruDesc, getKindLabel()));
+          pill.addEventListener("mouseleave", hideSymTip);
+          if (target) {
+            pill.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              hideSymTip();
+              if (target.startsWith("#")) {
+                const elTarget = document.getElementById(target.slice(1));
+                if (elTarget) {
+                  elTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+                  const prev = elTarget.style.backgroundColor;
+                  elTarget.style.backgroundColor = getPalette(isDarkTheme()).highlight;
+                  setTimeout(() => { elTarget.style.backgroundColor = prev; }, 1600);
+                }
+              } else if (/\.html(?:#|$)/.test(target)) {
+                location.href = `${base}${target}`;
+              } else {
+                catalog.openCatalog();
+                catalog.focusPackage(target);
+              }
+            });
+          }
+          sigBadgeRefs.push({ pill, kind });
+          dt.appendChild(pill);
+        }
       });
     });
   }
+
 
   /* ---------- встроенный блок «модуль в контексте» на странице модуля ---------- */
   const inlineRefresh = [];
@@ -3335,8 +3723,13 @@
    *  ПАНЕЛЬ
    * ==================================================================== */
 
-  const enabled = new Set(isLibraryIndexPage ? ["outranked", "alt", "active"] : ["deprecated", "soft", "active"]);
-  const visibleStatuses = [...enabled];
+    const visibleStatuses = isLibraryIndexPage ? ["outranked", "alt", "active"] : ["deprecated", "soft", "alt", "active"];
+    const savedStatuses = isLibraryIndexPage ? S.libStatuses : S.apiStatuses;
+    const enabled = new Set(
+        Array.isArray(savedStatuses)
+        ? savedStatuses.filter((k) => visibleStatuses.includes(k))
+        : visibleStatuses
+    );
 
   const panel = h("aside", { id: PANEL_ID, class: "pdn" });
   const header = h("div", { class: "pdn-hdr" });
@@ -3394,13 +3787,26 @@ panel.appendChild(resizer);
   coverageBanner.append(coverageText, coverageClear);
 
   const list = h("div", { style: "overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px;" });
-  const footer = h("div", { class: "pdn-muted", style: "padding:6px 10px 8px;border-top:1px solid var(--pdn-bd);font-size:10.5px" });
+    const footer = h("div", { class: "pdn-ftr-wrap" });
+  const footerBar = h("div", { class: "pdn-ftr-bar", tabindex: "0" });
+  const footerBarLabel = h("span");
+  footerBar.append(footerBarLabel, h("span", { text: "▲", style: "font-size:8px;opacity:.7" }));
+
+  const footerPop = h("div", { class: "pdn-ftr-pop" });
   const footerText = h("div");
-  const keysDet = h("details", { style: "margin-top:3px" });
-  const keysSum = h("summary", { style: "cursor:pointer" });
+  const stDet = h("details", { open: true });
+  const stSum = h("summary", { style: "cursor:pointer;font-weight:600" });
+  const stBox = h("div", { style: "display:flex;flex-direction:column;gap:4px;margin-top:4px;" });
+  stDet.append(stSum, stBox);
+
+  const keysDet = h("details");
+  const keysSum = h("summary", { style: "cursor:pointer;font-weight:600" });
   const keysBox = h("div");
   keysDet.append(keysSum, keysBox);
-  footer.append(footerText, keysDet);
+  footerPop.append(footerText, stDet, keysDet);
+  footer.append(footerBar, footerPop);
+
+
 
   function setPillStyles(pal) {
     pillRefs.forEach(({ el, status }) => {
@@ -3492,18 +3898,81 @@ panel.appendChild(resizer);
     }
   }
 
+  function syncStatusFold(key) {
+    if (isLibraryIndexPage) return;
+    const active = enabled.has(key);
+    const hideMode = S.offMode === "hide";
+    for (const item of dlRefs) {
+      if (item.status !== key) continue;
+      if (active) {
+        item.dl.style.display = "";
+        item.setFolded(key === "deprecated" || key === "soft");
+      } else if (hideMode) {
+        item.dl.style.display = "none";
+      } else {
+        item.dl.style.display = "";
+        item.setFolded(true);
+      }
+    }
+  }
+
+  let allExpanded = false;
+  const offModeBtn = h("button", {
+    type: "button",
+    class: "pdn-btn",
+    style: "flex:1;padding:2px 6px;font-size:11px;text-align:center;",
+    onClick: () => {
+      S.offMode = S.offMode === "hide" ? "fold" : "hide";
+      saveSettings();
+      offModeBtn.textContent = t(S.offMode === "hide" ? "apiModeHide" : "apiModeFold");
+      allExpanded = false;
+      expandAllBtn.textContent = t("expandAll");
+      visibleStatuses.forEach(syncStatusFold);
+    },
+  });
+  const expandAllBtn = h("button", {
+    type: "button",
+    class: "pdn-btn",
+    style: "padding:2px 6px;font-size:11px;white-space:nowrap;",
+    onClick: () => {
+      allExpanded = !allExpanded;
+      expandAllBtn.textContent = t(allExpanded ? "resetFold" : "expandAll");
+      if (allExpanded) {
+        for (const item of dlRefs) {
+          if (!enabled.has(item.status) && S.offMode === "hide") continue;
+          item.dl.style.display = "";
+          item.setFolded(false);
+        }
+      } else {
+        visibleStatuses.forEach(syncStatusFold);
+      }
+    },
+  });
+  const apiCtrlBar = h("div", { style: "display:flex;align-items:center;gap:4px;margin:2px 8px 4px;" }, offModeBtn, expandAllBtn);
+  if (isLibraryIndexPage) apiCtrlBar.style.display = "none";
+
+
   const chipRefs = visibleStatuses.map((key) => {
+
     const dot = h("span", { style: "width:7px;height:7px;border-radius:50%;display:inline-block;" });
     const label = document.createTextNode("");
     const chip = h("button", { type: "button", style: "display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;font-size:10.5px;cursor:pointer;" }, dot, label);
+    chip.style.opacity = enabled.has(key) ? "1" : "0.4";
     chip.addEventListener("click", () => {
       if (enabled.has(key)) { enabled.delete(key); chip.style.opacity = "0.4"; }
       else { enabled.add(key); chip.style.opacity = "1"; }
+      if (isLibraryIndexPage) S.libStatuses = [...enabled];
+      else S.apiStatuses = [...enabled];
+      saveSettings();
       renderList();
+      syncStatusFold(key);
     });
     legend.appendChild(chip);
+    syncStatusFold(key);
     return { key, chip, dot, label };
   });
+
+
 
   function applyCoverageHighlight() {
     const activePkg = hoverExtPkg || pinnedExtPkg;
@@ -3546,12 +4015,20 @@ panel.appendChild(resizer);
     shareLabel.textContent = t("share", Number(S.minShare) || 0);
     minShareSlider.title = t("shareTip");
     langSeg.title = t("langTip");
-    langBtns.forEach(({ l, b }) => b.setAttribute("aria-pressed", String(S.lang === l)));
+        langBtns.forEach(({ l, b }) => b.setAttribute("aria-pressed", String(S.lang === l)));
+        offModeBtn.textContent = t(S.offMode === "hide" ? "apiModeHide" : "apiModeFold");
+    expandAllBtn.textContent = t(allExpanded ? "resetFold" : "expandAll");
+
+
     catBtn.title = t("catalogTip");
     themeBtn.title = t(S.theme === "auto" ? "themeAuto" : S.theme === "dark" ? "themeDark" : "themeLight");
     collapseBtn.title = t("collapse");
+        footerBarLabel.textContent = t("footerHint");
     footerText.textContent = t("src");
+
+    stSum.textContent = t("statusHelp");
     keysSum.textContent = t("keys");
+
     keysBox.textContent = "";
     t("keysList").forEach((k) => keysBox.append(h("div", { text: k })));
   }
@@ -3560,24 +4037,54 @@ panel.appendChild(resizer);
     const pal = getPalette(isDarkTheme());
     paintVars(panel, pal);
     paintVars(tooltip, pal);
+    const stNameKey = (k) => (k === "alt" && !isLibraryIndexPage) ? "st_alt_api" : `st_${k}`;
+    const stDescKey = (k) => (k === "alt" || k === "active") ? `stDesc_${k}_${isLibraryIndexPage ? "lib" : "api"}` : `stDesc_${k}`;
+    stBox.textContent = "";
     chipRefs.forEach(({ key, chip, dot, label }) => {
       const st = pal.statuses[key];
+      const nameTxt = t(stNameKey(key));
+      const descTxt = t(stDescKey(key));
       chip.style.background = st.rowBg; chip.style.border = `1px solid ${st.border}`; chip.style.color = pal.fg;
+      chip.title = descTxt;
       dot.style.background = st.dot;
-      label.nodeValue = `${t("st_" + key)} (${counts[key] ?? 0})`;
+      label.nodeValue = `${nameTxt} (${counts[key] ?? 0})`;
+
+      stBox.append(h("div", { style: "display:flex;align-items:baseline;gap:5px;line-height:1.35;" },
+        h("span", { style: `width:7px;height:7px;border-radius:50%;background:${st.dot};flex-shrink:0;transform:translateY(-1px);` }),
+        h("span", {},
+          h("b", { style: `color:${pal.fg};`, text: `${nameTxt}: ` }),
+          document.createTextNode(descTxt)
+        )
+      ));
     });
+
+
     rows.forEach(({ status, row, jump }) => {
       const st = pal.statuses[status];
       row.style.background = st.rowBg; row.style.border = `1px solid ${st.border}`; row.style.borderLeft = `3px solid ${st.dot}`;
       jump.style.color = pal.fg;
     });
     setPillStyles(pal);
-    sigBadgeRefs.forEach(({ tag, toggle, status }) => {
-      const st = pal.statuses[status];
-      tag.textContent = t("st_" + status);
-      tag.style.background = st.rowBg; tag.style.border = `1px solid ${st.border}`; tag.style.color = st.dot;
+    sigBadgeRefs.forEach((ref) => {
+      if (ref.pill) {
+        const rs = ref.kind === "контекст"
+          ? { bg: pal.statuses.alt.rowBg, border: pal.statuses.alt.border, fg: pal.statuses.alt.dot }
+          : (pal.roles[ref.kind] || pal.roles.stdlib);
+        ref.pill.style.background = rs.bg;
+        ref.pill.style.border = `1px solid ${rs.border}`;
+        ref.pill.style.color = rs.fg;
+        return;
+      }
+      const { tag, toggle, status } = ref;
+      if (tag && status) {
+        const st = pal.statuses[status];
+        tag.textContent = t("st_" + status);
+        tag.style.background = st.rowBg; tag.style.border = `1px solid ${st.border}`; tag.style.color = st.dot;
+      }
       toggle.style.background = pal.btnBg; toggle.style.color = pal.fg; toggle.style.border = `1px solid ${pal.border}`;
     });
+
+
     applyI18n();
     renderList();
     refreshPills();
@@ -3627,7 +4134,9 @@ const setCollapsed = (c) => {
 
   collapseBtn.addEventListener("click", () => setCollapsed(!S.collapsed));
 
-  body.append(legend, shareBar, levelSelect, search, sortSelect, coverageBanner, list, footer);
+      body.append(legend, apiCtrlBar, shareBar, levelSelect, search, sortSelect, coverageBanner, list, footer);
+
+
 
   panel.appendChild(body);
   document.body.appendChild(panel);
@@ -3812,6 +4321,39 @@ const setCollapsed = (c) => {
       return out;
     }
 
+        function matchedRefEntries() {
+      const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return [];
+      const hits = [];
+
+      for (const [name, [mod, ru, en]] of Object.entries(SYMBOL_REFS)) {
+        const hay = `${name} ${mod}.${name}`.toLowerCase();
+        if (tokens.every((tk) => hay.includes(tk))) {
+          const isClass = /^[A-Z]/.test(name) || name === "deque" || name === "defaultdict";
+          hits.push({
+            title: `${mod}.${name}`,
+            kind: isClass ? t("symKindCls") : t("symKindFn"),
+            desc: S.lang === "en" ? en : ru,
+            targetMod: mod,
+          });
+        }
+      }
+
+      for (const [name, [slug, ru, en]] of Object.entries(DEP_REFS)) {
+        const hay = `${name} ${slug}`.toLowerCase();
+        if (tokens.every((tk) => hay.includes(tk))) {
+          hits.push({
+            title: name,
+            kind: t("depKind"),
+            desc: S.lang === "en" ? en : ru,
+            targetMod: null,
+          });
+        }
+      }
+      return hits;
+    }
+
+
     function exportFile(filename, mime, text) {
       const url = URL.createObjectURL(new Blob([text], { type: mime }));
       const a = h("a", { href: url, download: filename });
@@ -3918,6 +4460,35 @@ if (td) lines.push(`> ${td}`, "");
 
       const groups = filtered();
       nav.textContent = ""; content.textContent = "";
+
+            const refHits = matchedRefEntries();
+      if (refHits.length) {
+        const refSec = h("section");
+        refSec.append(h("h3", { class: "pdn-topic-h", text: t("matchedTerms", refHits.length) }));
+        const refGrid = h("div", { class: "pdn-grid" });
+        for (const item of refHits) {
+          const top = h("div", { class: "pdn-top" },
+            h("span", { class: "pdn-name", style: "color:var(--pdn-fg)", text: item.title }),
+            h("span", { class: "pdn-chip", text: item.kind })
+          );
+          if (item.targetMod) {
+            top.append(h("button", {
+              type: "button",
+              class: "pdn-btn",
+              text: `→ ${item.targetMod}`,
+              onClick: () => focusPackage(item.targetMod),
+            }));
+          }
+          refGrid.append(h("div", { class: "pdn-card", style: "background:var(--pdn-self)" },
+            top,
+            h("div", { class: "pdn-desc" }, renderLinkedText(item.desc, item.title))
+          ));
+        }
+        refSec.append(refGrid);
+        content.append(refSec);
+      }
+
+
       let entryCount = 0;
       const sections = new Map();
       for (const grp of groups) {
@@ -3938,7 +4509,7 @@ if (td) lines.push(`> ${td}`, "");
         content.append(sec);
         nav.append(h("button", { type: "button", text: `#${grp.num} ${topicName(grp.num, grp.topic)}`, onClick: () => sec.scrollIntoView({ block: "start", behavior: "smooth" }) }));
       }
-      if (!groups.length) content.append(h("div", { class: "pdn-muted", style: "font-size:14px", text: t("empty") }));
+      if (!groups.length && !refHits.length) content.append(h("div", { class: "pdn-muted", style: "font-size:14px", text: t("empty") }));
       resultsInfo.textContent = t("results", groups.length, entryCount);
     }
 
