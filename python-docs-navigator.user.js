@@ -2,7 +2,7 @@
 // @name         Python Docs Navigator: stdlib vs modern ecosystem
 // @name:ru      Python Docs Navigator: stdlib и современная экосистема
 // @namespace    https://github.com/ktyz1992/python-docs-navigator
-// @version      3.1.0
+// @version      3.2.0
 // @description  Turns docs.python.org into a bilingual (RU/EN) guide to stdlib modules and their modern alternatives: roles, shares, difficulty, problems solved, install commands, catalog, export.
 // @description:ru Превращает docs.python.org в двуязычный (RU/EN) навигатор по stdlib и современным альтернативам: роли, доли, сложность, решаемые проблемы, команды установки, каталог, экспорт.
 // @author       Leonid Antonov (ktyz1992), Claude (Anthropic), Gemini (Google)
@@ -41,8 +41,8 @@
       ["rich", "компаньон", "9%", "RichHandler для цветного вывода стандартного logging"],
     ]],
     [10, "Регулярные выражения", [["re", "stdlib", "85%", "встроенные регулярки"], ["regex", "надмножество", "11%", "расширенный синтаксис и Unicode"], ["re2", "ускоритель / drop-in", "4%", "линейное время без ReDoS"]]],
-    [11, "Функциональные обёртки и кэш", [["functools", "stdlib", "76%", "lru_cache, partial, wraps"], ["cachetools", "компаньон", "16%", "TTL/LFU-кэши"], ["toolz", "компаньон", "5%", "композиция и каррирование"], ["cytoolz", "ускоритель / drop-in", "3%", "быстрая Cython-версия toolz"]]],
-    [12, "Комбинаторика и итераторы", [["itertools", "stdlib", "82%", "встроенные ленивые генераторы"], ["more-itertools", "компаньон", "18%", "расширенные рецепты над итераторами"]]],
+        [11, "Функциональные обёртки и кэш", [["functools", "stdlib", "76%", "lru_cache, partial, wraps"], ["cachetools", "компаньон", "16%", "TTL/LFU-кэши"], ["toolz", "компаньон", "5%", "композиция и каррирование"], ["cytoolz", "компаньон", "3%", "быстрая Cython-версия toolz"]]],
+[12, "Комбинаторика и итераторы", [["itertools", "stdlib", "82%", "встроенные ленивые генераторы"], ["more-itertools", "компаньон", "18%", "расширенные рецепты над итераторами"]]],
     [13, "Модульное тестирование", [["pytest", "полная замена", "72%", "фикстуры, параметризация и плагины"], ["unittest", "stdlib", "20%", "встроенный раннер без зависимостей"], ["hypothesis", "расширение задачи", "8%", "property-based тестирование с генерацией граничных случаев"]]],
     [14, "HTTP-клиенты, серверы и URL", [["requests", "полная замена", "28%", "синхронный HTTP-клиент де-факто"], ["httpx", "полная замена", "24%", "единый sync/async клиент с HTTP/2"], ["urllib", "stdlib", "14%", "встроенный разбор URL и простые запросы"], ["uvicorn", "расширение задачи", "12%", "ASGI-сервер"], ["aiohttp", "полная замена", "9%", "асинхронный HTTP-клиент и сервер"], ["yarl", "полная замена", "5%", "неизменяемые URL"], ["http", "stdlib", "3%", "протокольные примитивы"], ["tenacity", "компаньон", "3%", "повторы запросов с задержкой и джиттером"], ["granian", "расширение задачи", "2%", "ASGI/WSGI-сервер на Rust"]]],
     [15, "Асинхронный цикл событий", [["asyncio", "stdlib", "64%", "встроенный async-рантайм"], ["anyio", "компаньон", "18%", "структурная конкурентность поверх бэкендов"], ["uvloop", "ускоритель / drop-in", "12%", "быстрый цикл событий на libuv"], ["trio", "полная замена", "6%", "строгие nursery и отмена задач"]]],
@@ -86,8 +86,8 @@
     [48, "Обработка сигналов ОС", [["signal", "stdlib", "78%", "стандартные обработчики сигналов"], ["anyio", "компаньон", "22%", "асинхронный приём сигналов"]]],
     [49, "Коды ошибок ОС", [["errno", "stdlib", "100%", "числовые константы ошибок вроде ENOENT и ENOSPC; замены нет"]]],
     [50, "IP-адреса и подсети", [["ipaddress", "stdlib", "80%", "встроенные IPv4/IPv6-объекты"], ["netaddr", "расширение задачи", "20%", "диапазоны IP и MAC-адреса"]]],
-    [51, "Функции над операторами", [["operator", "stdlib", "84%", "itemgetter, attrgetter и операторы"], ["toolz", "компаньон", "11%", "функциональные комбинаторы"], ["cytoolz", "ускоритель / drop-in", "5%", "ускоренная версия toolz"]]],
-    [52, "Слабые ссылки", [["weakref", "stdlib", "100%", "WeakKeyDictionary, WeakValueDictionary и finalize; замены нет"]]],
+        [51, "Функции над операторами", [["operator", "stdlib", "84%", "itemgetter, attrgetter и операторы"], ["toolz", "компаньон", "11%", "функциональные комбинаторы"], ["cytoolz", "компаньон", "5%", "ускоренная версия toolz"]]],
+[52, "Слабые ссылки", [["weakref", "stdlib", "100%", "WeakKeyDictionary, WeakValueDictionary и finalize; замены нет"]]],
     [53, "Пространство встроенных имён", [["builtins", "stdlib", "100%", "базовые функции и исключения языка; замены нет"]]],
     [54, "Переключатели поведения компилятора", [["__future__", "stdlib", "100%", "директивы совместимости синтаксиса и аннотаций; замены нет"]]],
     [55, "Метаданные точки входа", [["__main__", "stdlib", "100%", "область видимости запускаемого сценария; замены нет"]]],
@@ -308,27 +308,35 @@
   };
 
 
+  const EDGE_KINDS = {
+    accel: { ru: "ускоритель", en: "accelerator", role: "ускоритель / drop-in" },
+    layer: { ru: "надстройка", en: "built on top", role: "надмножество" },
+    backend: { ru: "бэкенд", en: "backend", role: "компаньон" },
+    alt: { ru: "альтернатива", en: "alternative", role: "полная замена" },
+  };
+
   // Направленные связи, которые НЕ дублируют пилюлю роли «пакет ↔ stdlib»:
-  // 1) реальные связки, общий API и вложенность между сторонними пакетами;
-  // 2) внутренние зависимости между двумя модулями внутри самого stdlib.
+  // [num, from, to, ru, en, kind]
   const FAMILY_EDGES = [
     // Сторонние пакеты между собой
-    [6, "msgspec", "pydantic", "у pydantic богаче валидаторы и JSON Schema, но выше вес, чем у msgspec", "pydantic has richer validators and JSON Schema, but more overhead than msgspec"],
-    [11, "toolz", "cytoolz", "cytoolz повторяет API toolz в скомпилированной Cython-реализации", "cytoolz mirrors the toolz API in a compiled Cython implementation"],
-    [15, "trio", "anyio", "anyio переносит модель TaskGroup и CancelScope из trio на asyncio и trio", "anyio brings trio's TaskGroup and CancelScope model to both asyncio and trio"],
-    [18, "click", "typer", "typer использует click как зависимость и работает поверх него", "typer depends on click and runs on top of it"],
-    [46, "lxml", "beautifulsoup4", "beautifulsoup4 умеет использовать lxml как быстрый парсер под капотом", "beautifulsoup4 can use lxml as its underlying parser backend"],
-    [103, "click", "typer", "typer использует click как зависимость и работает поверх него", "typer depends on click and runs on top of it"],
+    [6, "msgspec", "pydantic", "у pydantic богаче валидаторы и JSON Schema, но выше вес, чем у msgspec", "pydantic has richer validators and JSON Schema, but more overhead than msgspec", "alt"],
+    [11, "toolz", "cytoolz", "cytoolz повторяет API toolz в скомпилированной Cython-реализации", "cytoolz mirrors the toolz API in a compiled Cython implementation", "accel"],
+    [14, "requests", "httpx", "httpx сохраняет привычный стиль API requests, добавляя async и HTTP/2", "httpx keeps a requests-like API while adding async and HTTP/2", "alt"],
+    [14, "yarl", "aiohttp", "aiohttp использует yarl для представления и сборки URL", "aiohttp uses yarl to represent and build URLs", "backend"],
+    [15, "trio", "anyio", "anyio переносит модель TaskGroup и CancelScope из trio на asyncio и trio", "anyio brings trio's TaskGroup and CancelScope model to both asyncio and trio", "alt"],
+    [18, "click", "typer", "typer использует click как зависимость и работает поверх него", "typer depends on click and runs on top of it", "layer"],
+    [22, "SQLAlchemy", "alembic", "alembic строит миграции схемы поверх моделей SQLAlchemy", "alembic manages schema migrations on top of SQLAlchemy models", "layer"],
+    [36, "pandas", "polars", "polars решает ту же задачу DataFrame, что и pandas, но на Rust и с ленивыми запросами", "polars solves the same DataFrame problem as pandas, built in Rust with lazy queries", "alt"],
+    [46, "lxml", "beautifulsoup4", "beautifulsoup4 умеет использовать lxml как быстрый парсер под капотом", "beautifulsoup4 can use lxml as its underlying parser backend", "backend"],
+    [51, "toolz", "cytoolz", "cytoolz повторяет API toolz в скомпилированной Cython-реализации", "cytoolz mirrors the toolz API in a compiled Cython implementation", "accel"],
+    [103, "click", "typer", "typer использует click как зависимость и работает поверх него", "typer depends on click and runs on top of it", "layer"],
 
     // Внутренние зависимости внутри самого stdlib
-    [64, "bdb", "pdb", "pdb построен поверх базового движка точек останова bdb", "pdb is built on top of the bdb breakpoint framework"],
-    [76, "token", "tokenize", "tokenize возвращает числовые коды токенов из token", "tokenize emits token type constants defined in token"],
-    [89, "codeop", "code", "code компилирует неполный многострочный ввод через codeop", "code compiles incomplete multi-line input via codeop"],
-          [14, "requests", "httpx", "httpx сохраняет привычный стиль API requests, добавляя async и HTTP/2", "httpx keeps a requests-like API while adding async and HTTP/2"],
-    [14, "yarl", "aiohttp", "aiohttp использует yarl для представления и сборки URL", "aiohttp uses yarl to represent and build URLs"],
-    [22, "SQLAlchemy", "alembic", "alembic строит миграции схемы поверх моделей SQLAlchemy", "alembic manages schema migrations on top of SQLAlchemy models"],
-    [36, "pandas", "polars", "polars решает ту же задачу DataFrame, что и pandas, но на Rust и с ленивыми запросами", "polars solves the same DataFrame problem as pandas, built in Rust with lazy queries"],
+    [64, "bdb", "pdb", "pdb построен поверх базового движка точек останова bdb", "pdb is built on top of the bdb breakpoint framework", "layer"],
+    [76, "token", "tokenize", "tokenize возвращает числовые коды токенов из token", "tokenize emits token type constants defined in token", "backend"],
+    [89, "codeop", "code", "code компилирует неполный многострочный ввод через codeop", "code compiles incomplete multi-line input via codeop", "backend"],
   ];
+
 
 
   // Только бесспорные стандарты де-факто для новых проектов (уровень uv и ruff):
@@ -400,6 +408,119 @@
     "Educational 2D graphics", "CPython internal test package", "Built-in easter eggs",
     "UUID identifiers and misc stdlib modules",
   ];
+
+    const TOPIC_DESC = {
+            1: ["Переменные окружения, права файлов, системные вызовы и контроль процессов. В базе хватает os, но для метрик CPU/RAM и списка процессов нужен psutil.", "Environment variables, file permissions, OS syscalls and process control. stdlib os covers basics, while psutil adds CPU/RAM and process metrics."],
+    2: ["Доступ к аргументам запуска, путям поиска модулей, потокам ввода-вывода и выходу из интерпретатора. Это внутренний интерфейс самого Python, поэтому сторонних замен здесь нет.", "Access to startup arguments, module search paths, stdio streams and interpreter exit. This is Python's own runtime interface, so there are no third-party replacements."],
+    3: ["Подсказки типов для редакторов и статических анализаторов (mypy, basedpyright). В новых версиях хватает typing, а typing_extensions приносит свежие конструкции на старые Python.", "Type hints for editors and static checkers (mypy, basedpyright). stdlib typing covers modern releases, while typing_extensions backports new constructs to older Pythons."],
+    4: ["Работа с путями, файлами и деревьями папок без склейки строк вручную. Для локального диска берите pathlib + shutil, а для облачных бакетов (S3, GCS) через тот же API — universal-pathlib.", "Working with paths, files and directory trees without manual string concatenation. Use pathlib + shutil locally, or universal-pathlib for S3/GCS with the same Path API."],
+    5: ["Хранение дат, расчёт интервалов, часовые пояса и таймеры. В современном коде используют связку datetime + zoneinfo (плюс tzdata на Windows), а whenever избавляет от путаницы naive и aware.", "Storing dates, computing intervals, time zones and timers. Modern stdlib relies on datetime + zoneinfo (with tzdata on Windows), while whenever eliminates naive/aware pitfalls."],
+    6: ["Чтение и запись самого популярного текстового формата обмена данными. Стандартный json не требует зависимостей, orjson ускоряет сериализацию на Rust, а msgspec и pydantic сразу проверяют схему.", "Reading and writing the web's most common text interchange format. Built-in json has zero dependencies, orjson accelerates serialization in Rust, and msgspec/pydantic validate schemas."],
+    7: ["Описание структур данных приложения и проверка данных из внешних источников. Для простых внутренних структур хватает dataclasses, а для валидации входного JSON и генерации схем берут pydantic или msgspec.", "Defining application data structures and validating external inputs. Use dataclasses for lightweight internal records, and pydantic or msgspec when validating untrusted data."],
+    8: ["Специализированные структуры данных сверх обычных list, dict и set. Встроенный collections закрывает очереди с двух концов и счётчики, а sortedcontainers добавляет быстрые сортированные списки и словари.", "Specialized data structures beyond plain list, dict and set. Built-in collections covers deques and counters, while sortedcontainers adds fast sorted lists and dicts."],
+    9: ["Запись диагностических событий сервиса с уровнями важности и ротацией. В библиотеках опираются на стандартный logging, для быстрых скриптов берут loguru, а для JSON-логов в продакшене — structlog.", "Recording service diagnostics with severity levels and rotation. Libraries target stdlib logging, scripts often use loguru, and production JSON pipelines favor structlog."],
+    10: ["Поиск, проверка и замена текста по шаблонам. Встроенный re подходит для простых задач, regex добавляет продвинутый Unicode, а re2 защищает от зависаний (ReDoS) на шаблонах от пользователей.", "Pattern-based text search, validation and replacement. Built-in re handles everyday patterns, regex adds rich Unicode features, and re2 prevents ReDoS on user-supplied patterns."],
+    11: ["Декораторы, частичное применение аргументов и кэширование результатов функций в памяти. Базу даёт functools, cachetools добавляет кэши с временем жизни (TTL), а toolz/cytoolz — функциональные комбинаторы.", "Decorators, partial application and in-memory function memoization. functools provides the core tools, cachetools adds TTL caches, and toolz/cytoolz bring functional combinators."],
+    12: ["Ленивая обработка последовательностей, комбинации и группировка потоков без лишнего расхода памяти. Встроенный itertools дополняется богатой библиотекой готовых рецептов more-itertools.", "Lazy sequence processing, combinatorics and stream grouping without extra memory overhead. Built-in itertools pairs with more-itertools for dozens of extra recipes."],
+    13: ["Автоматическая проверка корректности кода: от простых модульных тестов до поиска редких краевых случаев. В прикладных проектах стандартом стал pytest, а hypothesis помогает находить скрытые баги генерацией входов.", "Automated code verification from unit tests to edge-case discovery. pytest is the ecosystem standard for application tests, while hypothesis uncovers subtle bugs via generated inputs."],
+    14: ["Отправка HTTP-запросов, разбор URL и запуск веб-серверов. Для клиентов обычно выбирают httpx (sync/async + HTTP/2) или классический requests, для повторов — tenacity, а для запуска ASGI — uvicorn или granian.", "Making HTTP requests, parsing URLs and running web servers. Clients typically choose httpx (sync/async + HTTP/2) or classic requests, tenacity handles retries, and uvicorn/granian serve ASGI apps."],
+    15: ["Конкурентное выполнение тысяч сетевых операций в одном потоке без блокировок. Основой служит встроенный asyncio, uvloop ускоряет его движок на Unix, а anyio и trio дают строгую структурную конкурентность.", "Running thousands of concurrent network I/O operations in a single thread. Built-in asyncio is the foundation, uvloop accelerates its loop on Unix, and anyio/trio provide structured concurrency."],
+    16: ["Запуск внешних консольных программ и чтение их вывода. В стандартной библиотеке всегда используйте subprocess.run() без shell=True, в async-коде — anyio, а для лаконичных скриптов — sh или plumbum.", "Spawning external CLI programs and capturing their output. In the stdlib always use subprocess.run() without shell=True, use anyio in async code, and sh or plumbum for concise scripts."],
+    17: ["Единый файловый интерфейс (read/write/seek) для файлов, буферов и потоков байтов или текста в памяти. Классы BytesIO и StringIO из встроенного io незаменимы при работе с библиотеками, требующими файловый объект.", "Unified file-like interface (read/write/seek) for files and in-memory byte/text buffers. BytesIO and StringIO from stdlib io are essential when APIs expect a file object."],
+    18: ["Создание консольных утилит с флагами, подкомандами и автосправкой --help. В простых скриптах без зависимостей хватает argparse, а для удобных CLI-приложений выбирают click, typer или cyclopts.", "Building command-line tools with flags, subcommands and --help output. Zero-dependency scripts use argparse, while full CLI apps favor click, typer or cyclopts."],
+    19: ["Строгие перечисления именованных констант и битовых флагов вместо разбросанных по коду строк и чисел. Встроенный enum (особенно StrEnum в Python 3.11+) полностью закрывает эту задачу.", "Type-safe named constants and bit flags instead of scattered magic strings and numbers. Built-in enum (especially StrEnum in Python 3.11+) covers this completely."],
+    20: ["Гарантированное освобождение ресурсов (файлов, соединений, блокировок) через блок with даже при исключениях. Встроенный contextlib дополняется асинхронными группами задач и отменой в anyio.", "Guaranteed resource cleanup (files, connections, locks) via with blocks even on exceptions. Built-in contextlib pairs with async task groups and cancellation scopes in anyio."],
+    21: ["Проектирование интерфейсов и базовых классов с обязательными методами для наследников. Встроенный модуль abc задаёт явную иерархию наследования, когда структурного typing.Protocol недостаточно.", "Defining interfaces and base classes with required methods for subclasses. Built-in abc enforces explicit inheritance contracts when structural typing.Protocol is not enough."],
+    22: ["Хранение данных в таблицах и выполнение SQL-запросов. Для встроенной файловой БД берут sqlite3 (или aiosqlite в async), для аналитики — duckdb, а для крупных приложений с ORM и миграциями — SQLAlchemy + alembic.", "Storing structured records and running SQL queries. Use sqlite3 (or aiosqlite) for embedded files, duckdb for analytics, and SQLAlchemy + alembic for full application ORMs."],
+    23: ["Создание временных файлов и каталогов с уникальными именами и автоматическим удалением после работы. Встроенный tempfile избавляет от коллизий и небезопасной ручной работы с /tmp.", "Creating temporary files and directories with unique names and automatic cleanup. Built-in tempfile avoids name collisions and insecure manual /tmp handling."],
+    24: ["Создание независимых копий списков, словарей и пользовательских объектов. Встроенный модуль copy закрывает как поверхностное (copy), так и рекурсивное глубокое копирование (deepcopy).", "Duplicating lists, dicts and custom objects without shared references. Built-in copy provides both shallow copy() and recursive deepcopy()."],
+    25: ["Превращение стека вызовов при ошибке в читаемый текст или наглядный отчёт. Модуль traceback даёт базовое форматирование для логов, а rich подсвечивает код и значения локальных переменных в терминале.", "Turning exception call stacks into readable text or visual reports. traceback extracts stack frames for logs, while rich highlights source lines and local variables in the terminal."],
+    26: ["Изучение устройства функций, классов, сигнатур параметров и кадров стека прямо во время выполнения программы. Встроенный inspect — главный инструмент для декораторов, DI-контейнеров и генераторов документации.", "Examining functions, classes, parameter signatures and call frames at runtime. Built-in inspect powers decorators, dependency injection containers and doc generators."],
+    27: ["Доступ к внутренним типам интерпретатора (функциям, модулям, корутинам) и вспомогательным обёрткам вроде SimpleNamespace и неизменяемого словаря MappingProxyType.", "Access to internal interpreter types (functions, modules, coroutines) and helpers like SimpleNamespace and read-only MappingProxyType."],
+    28: ["Мягкое предупреждение разработчиков об устаревших функциях или опасных настройках без остановки программы. Встроенный warnings управляет выпуском, фильтрацией и перехватом предупреждений в тестах.", "Softly alerting developers about deprecated APIs or risky settings without crashing the program. Built-in warnings controls emitting, filtering and asserting warnings in tests."],
+    29: ["Параллельное выполнение задач в нескольких потоках, процессах или на кластере. Для простого старта в одном процессе берите concurrent.futures, для async — anyio, а для масштабирования вычислений — joblib или ray.", "Running tasks concurrently across threads, processes or a cluster. Start with concurrent.futures on one machine, anyio in async apps, and joblib or ray for scaling workloads."],
+    30: ["Защита сетевых соединений по TLS и работа с криптографическими сертификатами и ключами. Базовый TLS обеспечивает ssl, truststore подключает системные сертификаты ОС, а cryptography закрывает X.509 и шифрование.", "Securing network traffic over TLS and working with certificates and keys. ssl handles socket TLS, truststore loads OS root certificates, and cryptography covers X.509 and ciphers."],
+    31: ["Вычисление контрольных сумм файлов, цифровых отпечатков и безопасное хранение паролей. Для файлов и целостности берите hashlib или быстрый blake3, а для паролей пользователей — только argon2-cffi.", "Computing file checksums, digests and secure password hashes. Use hashlib or fast blake3 for integrity checks, and always use argon2-cffi for user passwords."],
+    32: ["Генерация случайных чисел для игр и симуляций, а также криптостойких токенов и паролей. Для моделирования берите random или быстрый numpy, а для безопасности и ключей — исключительно secrets.", "Generating random numbers for simulations and games, or cryptographic tokens for security. Use random or numpy for modeling, and exclusively secrets for passwords and keys."],
+    33: ["Математические расчёты: от тригонометрии и логарифмов над отдельными числами до векторизованных матричных вычислений. Для скаляров в коде берите math, а для массивов данных — numpy.", "Mathematical computations from scalar trigonometry to vectorized matrix algebra. Use math for single numbers in app logic, and numpy for arrays and matrices."],
+    34: ["Поиск файлов и каталогов по шаблонам имён вроде '*.py' или '**/*.json'. Для простых масок хватает встроенного glob, а wcmatch добавляет отрицания (!pattern) и расширенный синтаксис оболочки.", "Finding files and directories matching wildcard patterns like '*.py' or '**/*.json'. Built-in glob handles standard patterns, while wcmatch adds negations (!pattern) and extended syntax."],
+    35: ["Чтение и запись файлов настроек приложения в форматах TOML и INI. В Python 3.11+ читать TOML умеет встроенный tomllib, записывать — tomli-w или tomlkit, а pydantic-settings собирает типизированный конфиг из env и файлов.", "Reading and writing application config files in TOML and INI formats. Built-in tomllib reads TOML (3.11+), tomli-w or tomlkit write it, and pydantic-settings loads typed configs from env and files."],
+    36: ["Чтение, фильтрация и выгрузка табличных данных в формате CSV. Для построчной потоковой обработки без зависимостей берите csv, а для быстрой аналитики и трансформации таблиц — polars, pandas или duckdb.", "Reading, filtering and exporting tabular CSV files. Use stdlib csv for zero-dependency row streaming, and polars, pandas or duckdb for fast table analytics."],
+    37: ["Кодирование произвольных байтов в безопасный текст (Base64, Base32, Base16) для передачи в JSON, заголовках или URL. Встроенный base64 закрывает все базовые задачи, а pybase64 ускоряет работу на больших объёмах.", "Encoding raw bytes into safe ASCII text (Base64, Base32, Base16) for JSON, headers or URLs. Built-in base64 handles standard needs, while pybase64 speeds up large buffers."],
+    38: ["Готовые наборы символов (буквы, цифры, пунктуация) и подстановка значений в текстовые шаблоны. Для простой замены переменных без логики хватит string.Template, а для HTML и генерации кода берут Jinja2.", "Ready-made character sets (letters, digits, punctuation) and text template rendering. Use string.Template for simple variable substitution, and Jinja2 for HTML or code generation."],
+    39: ["Прямой обмен данными по сети через TCP, UDP и Unix-сокеты. Модуль socket даёт низкоуровневый доступ к протоколам, а anyio и trio оборачивают потоки в безопасный асинхронный интерфейс.", "Direct network communication over TCP, UDP and Unix domain sockets. socket provides low-level protocol access, while anyio and trio wrap streams in safe async APIs."],
+    40: ["Передача задач между потоками, процессами или отдельными воркерами через очереди. Внутри одного процесса хватает queue или janus (мост sync/async), а между сервисами берут redis или taskiq.", "Passing jobs between threads, processes or distributed workers via queues. Within one process use queue or janus (sync/async bridge), and across services use redis or taskiq."],
+    41: ["Проверка подлинности и целостности сообщений с помощью общего секретного ключа (например, подписи вебхуков). Встроенный hmac обязателен к проверке через compare_digest(), а cryptography добавляет современные MAC.", "Verifying message authenticity and integrity using a shared secret key (such as webhook signatures). Built-in hmac must use compare_digest(), while cryptography adds modern MAC algorithms."],
+    42: ["Вычисления без ошибок округления двоичного float — критично для денег, бухгалтерии и точных дробей. В коде используйте decimal.Decimal (создавая его из строк), в таблицах — polars, а для высоких скоростей — gmpy2.", "Arithmetic without binary float rounding errors—essential for money and exact ratios. Use decimal.Decimal (from strings) in code, polars in tables, and gmpy2 for high-speed math."],
+    43: ["Динамическая загрузка модулей, доступ к файлам данных внутри пакетов и чтение версий или плагинов (entry points). В современном Python всё это закрывает встроенный importlib (resources и metadata).", "Dynamic module loading, reading package data files and inspecting versions or entry points. Modern Python handles all of this via built-in importlib (resources and metadata)."],
+    44: ["Определение операционной системы, архитектуры процессора и версии интерпретатора. Базовые сведения даёт platform, точное имя дистрибутива Linux определяет distro, а метрики железа собирает psutil.", "Detecting the operating system, CPU architecture and Python version. platform gives core info, distro identifies exact Linux distributions, and psutil collects hardware metrics."],
+    45: ["Упаковка файлов в архивы и сжатие потоков данных. Для ZIP/TAR/GZ/XZ есть встроенные модули, в Python 3.14+ появился быстрый Zstandard в compression (для старых версий — zstandard), а для .7z нужен py7zr.", "Packing archives and compressing data streams. Stdlib covers ZIP/TAR/GZ/XZ, Python 3.14+ adds fast Zstandard in compression (use zstandard on older versions), and py7zr handles .7z."],
+    46: ["Извлечение данных из веб-страниц и XML-документов. Для простого HTML берут beautifulsoup4 или быстрый selectolax, для XML и XPath — lxml, а недоверенный XML всегда разбирают через defusedxml.", "Extracting data from web pages and XML documents. Use beautifulsoup4 or fast selectolax for HTML, lxml for XML and XPath, and always wrap untrusted XML with defusedxml."],
+    47: ["Хранение данных в рамках текущей задачи asyncio или потока без ручной передачи через все функции (например, request_id или текущий пользователь). Встроенный contextvars заменяет небезопасные глобальные переменные.", "Storing state scoped to the current asyncio task or thread without passing it through every function (such as request_id). Built-in contextvars replaces unsafe globals."],
+    48: ["Реакция программы на сигналы операционной системы вроде Ctrl+C (SIGINT) или остановки контейнера (SIGTERM) для корректного завершения. Базовый уровень даёт signal, а асинхронный приём — anyio.", "Responding to OS signals like Ctrl+C (SIGINT) or container stop (SIGTERM) for graceful shutdown. stdlib signal handles low-level hooks, while anyio provides async signal streams."],
+    49: ["Справочник стандартных числовых кодов ошибок ОС (ENOENT, EACCES, ENOSPC) для кроссплатформенной диагностики низкоуровневых исключений OSError без привязки к «магическим числам».", "Reference table of standard OS error numbers (ENOENT, EACCES, ENOSPC) for portable inspection of low-level OSError exceptions without magic numbers."],
+    50: ["Разбор, валидация и расчёт сетевых масок для адресов IPv4 и IPv6. Встроенный ipaddress покрывает одиночные адреса и подсети CIDR, а netaddr добавляет MAC-адреса и произвольные диапазоны IP.", "Parsing, validating and subnetting IPv4 and IPv6 addresses. Built-in ipaddress handles single addresses and CIDR networks, while netaddr adds MAC addresses and arbitrary IP ranges."],
+    51: ["Готовые функции-эквиваленты операторов языка и быстрые извлекатели элементов (itemgetter, attrgetter) для key-функций сортировки и функционального стиля. Базу даёт operator, а комбинаторы добавляет toolz.", "Function equivalents of language operators and fast extractors (itemgetter, attrgetter) for sort keys and functional pipelines. operator covers the core, while toolz adds combinators."],
+    52: ["Ссылки на объекты, которые не мешают сборщику мусора удалять их из памяти, когда других ссылок не осталось. Модуль weakref незаменим для кэшей, реестров подписчиков и графов с обратными ссылками.", "References to objects that do not prevent the garbage collector from reclaiming them. weakref is essential for caches, observer registries and graphs with back-references."],
+    53: ["Прямой доступ к встроенным функциям и исключениям Python (len, open, ValueError). Модуль builtins нужен редко — обычно когда локальная переменная перекрыла встроенное имя или при настройке окружения.", "Direct access to Python's built-in functions and exceptions (len, open, ValueError). Rarely needed unless a local variable shadows a built-in name or when inspecting the runtime namespace."],
+    54: ["Специальные директивы `from __future__ import ...`, включающие поведение будущих версий Python в текущем файле (главным образом `annotations` для отложенных аннотаций типов).", "Special `from __future__ import ...` directives that enable syntax or semantics from newer Python versions in the current module (most notably `annotations`)."],
+    55: ["Механизм определения, запущен ли файл напрямую как программа (`__name__ == '__main__'`) или импортирован как библиотека, а также точка входа пакета для запуска через `python -m`.", "Mechanism for detecting whether a script was run directly (`__name__ == '__main__'`) or imported as a module, plus package entry points via `__main__.py`."],
+    56: ["Создание изолированных виртуальных окружений, чтобы зависимости одного проекта не ломали другой. В стандартной библиотеке есть venv, но в современной разработке стандартом стал быстрый менеджер uv.", "Creating isolated virtual environments so project dependencies never conflict. Stdlib provides venv, while modern workflows overwhelmingly standardize on the fast Rust-based uv."],
+    57: ["Определение типа файла (картинка, архив, PDF, видео) перед обработкой или загрузкой. Встроенный mimetypes смотрит только на расширение имени, а filetype и python-magic проверяют реальные байты заголовка.", "Identifying file formats (images, archives, PDFs, video) before processing or upload. Built-in mimetypes checks only the filename extension, while filetype and python-magic inspect header bytes."],
+    58: ["Работа с кодировками текста, нормализацией символов Unicode и очисткой строк. Базу дают unicodedata и codecs, charset-normalizer угадывает кодировку, ftfy чинит «кракозябры», а python-slugify делает URL-слаги.", "Text encodings, Unicode normalization and string cleanup. unicodedata and codecs cover core tables, charset-normalizer detects encodings, ftfy fixes mojibake, and python-slugify builds URL slugs."],
+    59: ["Сохранение и передача сложных объектов в двоичном виде. Встроенный pickle опасен на недоверенных данных (риск RCE), поэтому для обмена между сервисами берут msgspec или pydantic, а cloudpickle — для лямбд.", "Serializing and transferring complex objects in binary form. Built-in pickle is unsafe on untrusted data (RCE risk), so prefer msgspec or pydantic for interchange, and cloudpickle for lambdas."],
+    60: ["Упаковка чисел и байтов в компактные бинарные заголовки и разбор сетевых пакетов или форматов файлов. Для простых структур хватает struct, а для сложных вложенных протоколов удобнее construct.", "Packing numbers and bytes into compact binary headers and parsing network packets or file formats. Use struct for simple layouts, and declarative construct for complex nested protocols."],
+    61: ["Расчёт статистических показателей, распределений и проверка гипотез. Для простых средних и медиан в обычном коде хватит statistics, а для научных расчётов и тестов берут scipy.", "Computing summary statistics, probability distributions and hypothesis tests. Built-in statistics covers basic means and medians, while scipy handles full scientific statistics."],
+    62: ["Хранение однотипных числовых последовательностей в плотном непрерывном буфере памяти без накладных расходов обычного list. В stdlib есть одномерный array, но для вычислений и матриц всегда берут numpy.", "Storing homogeneous numbers in a compact contiguous buffer without Python list overhead. Stdlib offers 1D array, while numpy is the universal choice for multi-dimensional arrays and math."],
+    63: ["Безопасный запрос паролей в терминале без вывода символов на экран (getpass) и надёжное сохранение токенов или учётных данных в системном хранилище ключей ОС (keyring).", "Prompting for passwords in the terminal without echoing characters (getpass) and persisting secrets securely in the OS credential vault (keyring)."],
+    64: ["Пошаговая остановка программы, просмотр значений переменных и поиск причин сбоев. В терминале выручают pdb или более удобный ipdb, а при работе в редакторе (VS Code, PyCharm) подключают debugpy.", "Stepping through code, inspecting variables and tracking down bugs. Use pdb or enhanced ipdb in the terminal, and debugpy when debugging inside an IDE like VS Code."],
+    65: ["Поиск «узких мест» по времени процессора, расходу оперативной памяти и скорости импорта модулей. В Python 3.15 появился единый пакет profiling, а для живых процессов и утечек C-кода берут py-spy и memray.", "Pinpointing CPU hotspots, memory leaks and slow module imports. Python 3.15 unifies stdlib tools in profiling, while py-spy and memray attach to live processes and native C memory."],
+    66: ["Аккуратное оформление вывода в терминале: от переноса абзацев (textwrap) и форматирования словарей (pprint) до цветных таблиц (rich) и индикаторов прогресса циклов (tqdm).", "Clean terminal output formatting from paragraph wrapping (textwrap) and dict printing (pprint) to styled tables (rich) and loop progress bars (tqdm)."],
+    67: ["Корректное разбиение командной строки на аргументы с учётом кавычек и пробелов, а также безопасное экранирование параметров при передаче в оболочку. Встроенный shlex полностью закрывает задачу.", "Splitting shell-style command strings with quotes and spaces, and safely escaping arguments. Built-in shlex handles this completely with zero dependencies."],
+    68: ["Проверка, соответствует ли строка имени файла маске вроде '*.log' или 'data_??.csv' без обращения к диску. Встроенный fnmatch закрывает простые шаблоны, а wcmatch добавляет отрицания и расширенный синтаксис.", "Checking whether a filename string matches wildcards like '*.log' or 'data_??.csv' in memory. Built-in fnmatch covers basic patterns, while wcmatch adds negations and extended globs."],
+    69: ["Сравнение двух текстов с построением построчного diff-патча и нечёткий поиск похожих строк (при опечатках). Для патчей подойдёт встроенный difflib, а для быстрого нечёткого поиска — rapidfuzz.", "Comparing two texts to generate line-by-line diffs and fuzzy string matching for typos. Use built-in difflib for diffs, and C++-backed rapidfuzz for fast fuzzy search."],
+    70: ["Поддержание элементов в отсортированном порядке и быстрый выбор наименьшего элемента без полной пересортировки списка. Базу дают heapq и bisect, а для крупных коллекций удобнее sortedcontainers.", "Keeping items ordered and popping minimum elements without re-sorting lists. Built-in heapq and bisect cover core algorithms, while sortedcontainers scales better on large collections."],
+    71: ["Вызов функций из библиотек на C, C++ и Rust из Python для ускорения критичных участков или доступа к системным API. Из коробки работает ctypes, cffi упрощает работу с C-заголовками, а PyO3 и nanobind связывают Rust и C++.", "Calling C, C++ and Rust libraries from Python for native speed or OS APIs. ctypes works out of the box, cffi simplifies C headers, and PyO3/nanobind bind Rust and C++."],
+    72: ["Отображение файла с диска напрямую в оперативную память процесса как обычного массива байтов. Встроенный mmap позволяет быстро искать и читать фрагменты многогигабайтных файлов без лишнего копирования.", "Mapping a disk file directly into process memory as a byte buffer. Built-in mmap enables fast slicing and searching across multi-gigabyte files without extra buffer copies."],
+    73: ["Регистрация функций очистки (сброс буферов, закрытие соединений, удаление временных данных), которые выполняются автоматически при нормальном завершении интерпретатора Python через встроенный atexit.", "Registering cleanup callbacks (flushing buffers, closing handles, removing temp state) that run automatically when Python exits normally via built-in atexit."],
+    74: ["Управление сборщиком циклических ссылок (gc), который освобождает память от объектов, ссылающихся друг на друга, а также диагностика утечек и просмотр удерживающих ссылок.", "Controlling Python's cyclic garbage collector (gc) to reclaim reference cycles, tune collection thresholds and debug retained object graphs."],
+    75: ["Получение аварийного стека вызовов всех потоков при фатальных сбоях в C-расширениях (Segmentation fault) или зависаниях. Встроенный faulthandler помогает поймать баги, при которых обычный Python-трейсбек не печатается.", "Dumping stack traces of all threads when native C extensions crash (segfault) or deadlock. Built-in faulthandler captures failures where normal Python tracebacks never print."],
+    76: ["Разбор исходного кода Python в синтаксическое дерево, поток токенов или дизассемблированный байткод для линтеров, авторефакторинга и IDE. Базу дают ast и tokenize, а для правки кода с сохранением комментариев берут libcst.", "Parsing Python source into syntax trees, token streams or bytecode for linters, codemods and IDEs. ast and tokenize cover basics, while libcst preserves comments during rewrites."],
+    77: ["Формирование, отправка и чтение электронной почты по протоколам SMTP, IMAP и POP3. Письма удобно собирать через встроенный email, отправлять в async через aiosmtplib, а читать ящик по IMAP — через imap-tools.", "Composing, sending and fetching email over SMTP, IMAP and POP3. Build messages with stdlib email, send asynchronously with aiosmtplib, and read mailboxes via imap-tools."],
+    78: ["Перевод интерфейса приложения на разные языки и форматирование дат, чисел и валют под правила конкретной страны. Для каталогов .po/.mo есть gettext, для чисел и дат — Babel, а для сложных склонений — fluent.runtime.", "Translating application UIs and formatting dates, numbers and currencies per locale. Use gettext for .po/.mo catalogs, Babel for CLDR formatting, and fluent.runtime for complex grammar."],
+    79: ["Одновременное ожидание событий на множестве сетевых сокетов без создания отдельного потока на каждое соединение. Низкий уровень дают selectors и select, а в прикладном коде используют asyncio или anyio.", "Waiting for I/O readiness across many sockets simultaneously without spawning a thread per connection. selectors and select expose OS polling, while apps use asyncio or anyio."],
+    80: ["Работа с узлами и направленными связями: от построения порядка сборки зависимостей до поиска кратчайших путей. Для простой топологической сортировки хватает встроенного graphlib, а для сложных алгоритмов берут networkx или rustworkx.", "Working with nodes and directed edges, from dependency ordering to shortest paths. Built-in graphlib handles topological sorting, while networkx and rustworkx cover full graph algorithms."],
+    81: ["Быстрый перевод сырых байтов в шестнадцатеричные строки (hex), Base64 и подсчёт контрольных сумм CRC32 на уровне C через встроенный binascii.", "Fast C-backed conversion between raw bytes and hex/Base64 strings plus CRC32 checksums via built-in binascii."],
+    82: ["Внутренние инструменты интерпретатора для поиска путей установки пакетов (sysconfig), настройки sys.path (site), программного запуска `python -m` (runpy) и компиляции байткода .pyc (compileall).", "Internal interpreter utilities for install paths (sysconfig), sys.path setup (site), programmatic `python -m` execution (runpy) and .pyc compilation (compileall)."],
+    83: ["Низкоуровневая работа с правами доступа файлов (stat), быстрое побайтовое сравнение файлов и папок (filecmp), потоковое чтение списка файлов из аргументов CLI (fileinput) и кэш строк исходника (linecache).", "Low-level file permission flags (stat), byte-level file/dir comparison (filecmp), CLI multi-file streaming (fileinput) and cached source line lookup (linecache)."],
+    84: ["Передача файлов по сети через протоколы FTP, FTPS и защищённый SFTP поверх SSH. Стандартный ftplib поддерживает только классический FTP/FTPS, поэтому для современного SFTP используют paramiko или asyncssh.", "Transferring files over FTP, FTPS and SSH-based SFTP. Built-in ftplib covers classic FTP/FTPS only, so modern SFTP workflows rely on paramiko or asyncssh."],
+    85: ["Каркасы для создания синхронных TCP/UDP-серверов (socketserver) и эталонный тестовый WSGI-сервер (wsgiref). В реальном продакшене вместо wsgiref запускают gunicorn, uvicorn или granian.", "Frameworks for synchronous TCP/UDP servers (socketserver) and the reference test WSGI server (wsgiref). In production, replace wsgiref with gunicorn, uvicorn or granian."],
+    86: ["Запуск функций по расписанию: через заданный интервал, в конкретное время или по cron-выражению. Встроенный sched годится лишь для простейшей очереди в одном потоке, а для полноценного планировщика берут APScheduler.", "Running functions on a schedule: at intervals, fixed timestamps or cron expressions. Built-in sched handles basic single-threaded queues, while APScheduler covers full job scheduling."],
+    87: ["Простое постоянное хранилище данных на диске по принципу «ключ — значение» без поднятия отдельной СУБД. В stdlib есть shelve и dbm, а для высокой нагрузки и безопасности берут diskcache или lmdb.", "Simple persistent on-disk key-value storage without running a separate database server. Stdlib provides shelve and dbm, while diskcache and lmdb offer concurrency and speed."],
+    88: ["Автоматическая проверка интерактивных примеров кода `>>>`, написанных прямо внутри docstring функций и модулей. Запускать их можно встроенным doctest или через `pytest --doctest-modules`.", "Automatically verifying interactive `>>>` code examples embedded inside docstrings. Run them via built-in doctest or through `pytest --doctest-modules`."],
+    89: ["Интерактивные оболочки Python (REPL), командные интерпретаторы и умное автодополнение ввода. Для исследовательской работы берут ipython или ptpython, а для создания своих CLI с меню и подсказками — prompt_toolkit.", "Interactive Python shells (REPLs), command loops and smart tab completion. Use ipython or ptpython for interactive exploration, and prompt_toolkit to build rich CLI prompts."],
+    90: ["Создание интерактивных консольных интерфейсов (TUI) с виджетами и мышью, а также управление псевдотерминалами (PTY). На смену низкоуровневым curses и termios пришли современные textual, prompt_toolkit и pexpect.", "Building interactive terminal UIs (TUIs) with widgets and mouse support, plus pseudo-terminal (PTY) automation. Modern textual, prompt_toolkit and pexpect replace low-level curses and termios."],
+    91: ["Платформенно-зависимые системные модули для Linux/macOS (fcntl, resource, pwd, grp) и Windows (winreg, msvcrt). Для переносимого кода многие их задачи закрывают единые кроссплатформенные filelock и psutil.", "Platform-specific OS modules for Unix (fcntl, resource, pwd, grp) and Windows (winreg, msvcrt). Cross-platform packages like filelock and psutil unify common tasks across OSes."],
+    92: ["Отправка диагностических событий приложения в системный журнал Unix (syslogd / journald). Встроенный syslog пишет плоские строки на POSIX, а structlog позволяет формировать структурированные логи.", "Sending diagnostic events to the Unix system logger (syslogd / journald). Built-in syslog writes plain strings on POSIX, while structlog produces structured logs."],
+    93: ["Вызов функций на удалённом сервере по сети (RPC). Устаревший встроенный xmlrpc сегодня заменяют быстрым бинарным gRPC (grpcio) со строгими контрактами или REST/JSON-RPC поверх httpx.", "Calling procedures on a remote server over the network (RPC). Legacy built-in xmlrpc is superseded by fast binary gRPC (grpcio) with strict schemas or REST/JSON-RPC via httpx."],
+    94: ["Открытие веб-страниц и локальных HTML-отчётов в браузере пользователя по умолчанию одной строкой через встроенный модуль webbrowser (часто используется в CLI при OAuth-авторизации).", "Opening web URLs and local HTML reports in the user's default browser with a single call via built-in webbrowser (commonly used in CLI OAuth login flows)."],
+    95: ["Упаковка многофайлового приложения в один исполняемый архив .pyz для удобного распространения и статический поиск импортов. В stdlib есть zipapp (только для чистого stdlib), а pex и shiv умеют упаковывать и зависимости с PyPI.", "Packaging multi-file apps into a single executable .pyz archive and tracing static imports. Stdlib zipapp bundles pure-stdlib code, while pex and shiv include PyPI dependencies."],
+    96: ["Абстрактные базовые классы числовой башни (Number, Real, Integral) для проверки типов через isinstance() и скалярная математика комплексных чисел (cmath). Для массивов комплексных чисел используют numpy.", "Abstract numeric tower base classes (Number, Real, Integral) for isinstance() checks and scalar complex math (cmath). Use numpy for vectorized complex arrays."],
+    97: ["Перевод цветов между разными цветовыми моделями и расчёт палитр. Встроенный colorsys ограничивается базовыми RGB, HSV и HLS, тогда как coloraide поддерживает современные перцептивные пространства OKLCH и Lab.", "Converting colors across color spaces and computing palettes. Built-in colorsys covers basic RGB/HSV/HLS, while coloraide adds modern perceptual spaces like OKLCH and Lab."],
+    98: ["Внутренний двоичный формат сериализации CPython (marshal), используемый для записи скомпилированного байткода в файлы .pyc. Для прикладного хранения и обмена данными всегда используйте msgspec или json.", "CPython's internal binary serialization format (marshal) used for .pyc bytecode caches. Always use msgspec or json for application data storage and interchange."],
+    99: ["Чтение сохранённых логинов, учётных записей и паролей для удалённых хостов из стандартного файла конфигурации ~/.netrc через встроенный модуль netrc.", "Reading saved host logins, accounts and passwords from the standard ~/.netrc credentials file via built-in netrc."],
+    100: ["Создание оконных десктоп-приложений с кнопками, формами и графикой. Встроенный tkinter работает сразу без установок, но для современных интерфейсов выбирают PySide6 (Qt 6) или кроссплатформенный flet.", "Building windowed desktop applications with widgets, forms and graphics. Built-in tkinter needs zero installs, while modern apps choose PySide6 (Qt 6) or cross-platform flet."],
+    101: ["Чтение, запись и воспроизведение звуковых файлов. В stdlib есть только базовый wave для несжатых WAV и winsound для звуков Windows, поэтому для реальной работы со звуком берут soundfile и sounddevice.", "Reading, writing and playing audio files. Stdlib only offers basic PCM WAV via wave and Windows alerts via winsound, so real audio pipelines use soundfile and sounddevice."],
+    102: ["Автоматическая сборка документации проекта из комментариев docstring и текстовых файлов. Встроенный pydoc годится для быстрой справки в консоли, а полноценные сайты строят на sphinx или mkdocs.", "Generating project documentation from docstrings and markup files. Built-in pydoc serves quick terminal help, while full documentation sites are built with sphinx or mkdocs."],
+    103: ["Устаревшие парсеры аргументов командной строки (optparse и getopt), сохранённые в стандартной библиотеке только для совместимости со старым кодом. В новых проектах берите click, typer, cyclopts или argparse.", "Legacy command-line parsers (optparse and getopt) kept in the stdlib strictly for backwards compatibility. In new projects choose click, typer, cyclopts or argparse."],
+    104: ["Проверка стиля кода, поиск ошибок, автоформатирование и статический анализ типов перед запуском. Вместо встроенного редактора IDLE в современной разработке используют ruff вместе с mypy или basedpyright.", "Code linting, formatting and static type checking before runtime. Instead of the bundled IDLE editor, modern workflows pair ruff with mypy or basedpyright."],
+    105: ["Учебная визуальная графика и создание простых 2D-игр. Встроенный модуль turtle подходит для первых шагов и рисования фигур, а для полноценных спрайтов, звука и 60 FPS берут pygame-ce.", "Educational graphics and 2D game development. Built-in turtle is great for learning and geometric drawing, while pygame-ce provides sprites, audio and 60 FPS game loops."],
+    106: ["Внутренний набор регрессионных тестов самого интерпретатора CPython (`python -m test`). Для тестирования собственных приложений и библиотек всегда используйте pytest или unittest.", "CPython's internal regression test suite (`python -m test`) for validating the interpreter build itself. Always use pytest or unittest for your own applications and libraries."],
+    107: ["Встроенные модули-пасхалки стандартной библиотеки Python: `import this` выводит философский манифест «Дзен Python» (PEP 20), а `import antigravity` открывает классический комикс xkcd о возможностях языка.", "Built-in easter egg modules in the Python standard library: `import this` prints 'The Zen of Python' (PEP 20), and `import antigravity` opens the classic xkcd comic."],
+    108: ["Генерация уникальных идентификаторов UUID (включая сортируемый по времени UUIDv7 в новых версиях Python или ulid-py для компактных ID), а также набор узкоспециализированных служебных модулей stdlib.", "Generating globally unique UUIDs (including time-ordered UUIDv7 in recent Python releases or ulid-py for compact IDs), alongside miscellaneous specialized stdlib utilities."],
+
+  };
+
 
   const DESC_EN = {
     "os": "Core OS calls and environment variables", "psutil": "CPU, memory, disk and process monitoring",
@@ -886,6 +1007,957 @@
       ["Аннотации типов в Python не проверяются во время выполнения без отдельного статического анализатора.", "Проверка типов в существующих проектах с большой базой плагинов (Django, SQLAlchemy, pydantic).", "На крупных проектах медленнее pyright/basedpyright и мягче по умолчанию без флага --strict."],
       ["Python type annotations are not checked at runtime without a static analyzer.", "Type checking in codebases relying on mature plugins (Django, SQLAlchemy, pydantic).", "Slower than pyright/basedpyright on large repos and looser by default without --strict."],
       { lic: "MIT" }],
+    ["granian",
+      ["Связка gunicorn + uvicorn требует отдельного менеджера процессов и лишней прослойки на Python.", "Запуск ASGI- и WSGI-приложений одним высокопроизводительным сервером на Rust (Tokio + Hyper).", "Меньше специфических флагов тюнинга, чем у связки gunicorn + uvicorn."],
+      ["Pairing gunicorn + uvicorn requires a separate process manager and an extra Python layer.", "Serving ASGI and WSGI apps with a single high-throughput Rust server (Tokio + Hyper).", "Fewer niche tuning flags than the gunicorn + uvicorn stack."],
+      { lic: "BSD-3-Clause" }],
+    ["grpcio",
+      ["Текстовый JSON поверх HTTP/1.1 и устаревший xmlrpc не дают строгих контрактов и двунаправленного стриминга.", "Межсервисное взаимодействие со строгими .proto-схемами, HTTP/2 и потоковой передачей.", "Сложнее отлаживать вручную, чем REST/JSON, и требуется кодогенерация из .proto-файлов."],
+      ["Text JSON over HTTP/1.1 and legacy xmlrpc lack strict contracts and bidirectional streaming.", "Service-to-service communication with strict .proto schemas, HTTP/2 and streaming.", "Harder to inspect manually than REST/JSON and requires code generation from .proto files."],
+      { lic: "Apache-2.0" }],
+    ["selectolax",
+      ["beautifulsoup4 заметно тормозит при массовом парсинге тысяч HTML-страниц.", "Быстрый разбор HTML с CSS-селекторами на базе C-движка Lexbor.", "Нет XPath и меньше терпимости к экзотической вёрстке — для XML и XPath берите lxml."],
+      ["beautifulsoup4 becomes noticeably slow when parsing thousands of HTML pages.", "Fast HTML parsing with CSS selectors powered by the C-based Lexbor engine.", "No XPath and less forgiving on exotic markup — use lxml for XML and XPath."],
+      { lic: "MIT" }],
+    ["defusedxml",
+      ["Стандартные XML-парсеры Python уязвимы к XXE и XML-бомбам на недоверенном входе.", "Безопасный разбор внешних XML-файлов и фидов без смены привычного API ElementTree.", "Защищает от атак на парсер, но не заменяет проверку бизнес-схемы документа."],
+      ["Python's built-in XML parsers are vulnerable to XXE and XML bombs on untrusted input.", "Safely parsing external XML files and feeds while keeping the familiar ElementTree API.", "Protects against parser attacks, but does not replace business-schema validation."],
+      { lic: "PSF-2.0" }],
+    ["Babel",
+      ["Модуль locale зависит от настроек ОС и плохо подходит для многоязычных веб-сервисов.", "Форматирование дат, чисел и валют по стандартам CLDR, извлечение строк и сборка .po/.mo.", "Имя пакета на PyPI пишется с заглавной буквы — Babel; для сложной грамматики склонений смотрите fluent.runtime."],
+      ["The locale module depends on OS settings and fits poorly in multilingual web services.", "CLDR-based date, number and currency formatting, string extraction and .po/.mo compilation.", "The PyPI package name is capitalized (Babel); for complex grammar rules consider fluent.runtime."],
+      { lic: "BSD-3-Clause" }],
+    ["basedpyright",
+      ["Pylance закрыт для сторонних редакторов, а базовый pyright требует ручной настройки строгих правил.", "Быстрая и строгая статическая проверка типов с подсветкой неиспользуемого кода и улучшенными подсказками.", "Строгие проверки по умолчанию могут выдать много ошибок на старой кодовой базе без аннотаций."],
+      ["Pylance is proprietary to VS Code, while upstream pyright requires manual strictness tuning.", "Fast, strict static type checking with unused-code diagnostics and improved hints.", "Strict defaults can surface many errors on legacy untyped codebases."],
+      { lic: "MIT" }],
+    ["cyclopts",
+      ["typer завязан на click и сложнее ведёт себя с вложенными dataclass и объединениями типов.", "Современные CLI на аннотациях типов, dataclass и docstring с оформлением справки через rich.", "Меньше сторонних плагинов и готовых рецептов, чем у click и typer."],
+      ["typer is tied to click and gets awkward with nested dataclasses and union types.", "Modern CLIs driven by type hints, dataclasses and docstrings with rich help output.", "Fewer third-party plugins and tutorials than click and typer."],
+      { lic: "Apache-2.0" }],
+    ["cffi",
+      ["ctypes требует вручную переписывать C-структуры и соглашения вызова, легко допустить ошибку в памяти.", "Подключение готовых C-библиотек и компиляция небольших C-обёрток по обычным C-заголовкам.", "Для новых расширений с нуля на Rust или C++ обычно удобнее PyO3 или nanobind."],
+      ["ctypes requires hand-translating C structs and calling conventions, making memory bugs easy.", "Calling existing C libraries and compiling small C wrappers from standard C headers.", "For brand-new native extensions in Rust or C++, PyO3 or nanobind are usually nicer."],
+      { lic: "MIT" }],
+    ["PyO3",
+      ["Писать быстрые C-расширения через Python C API сложно и опасно из-за ручного подсчёта ссылок.", "Создание высокопроизводительных модулей на Rust с безопасной работой с GIL и типами Python.", "Для сборки и публикации колёс используется в связке со сборочным инструментом maturin."],
+      ["Writing fast extensions with the Python C API is error-prone due to manual reference counting.", "Building high-performance Rust extension modules with safe GIL and Python type bindings.", "Typically paired with the maturin build tool to compile and package wheels."],
+      { lic: "Apache-2.0 / MIT" }],
+    ["nanobind",
+      ["pybind11 даёт крупные бинарники и медленную компиляцию на современных C++-шаблонах.", "Компактные и быстрые привязки к C++17 с минимальными накладными расходами при вызове.", "Требует компилятора с поддержкой C++17 и сборочного бэкенда вроде scikit-build-core."],
+      ["pybind11 produces large binaries and slow compile times on modern C++ templates.", "Compact, low-overhead C++17 bindings with fast call dispatch.", "Requires a C++17 compiler and a build backend such as scikit-build-core."],
+      { lic: "BSD-3-Clause" }],
+    ["aiosqlite",
+      ["Обычный sqlite3 блокирует event loop при тяжёлых запросах и записи на диск.", "Небольшие async-приложения и локальные кэши, где нужен привычный SQL поверх SQLite.", "Под капотом всё равно работает фоновый поток на соединение — для высокой конкурентной записи берите серверную СУБД."],
+      ["Plain sqlite3 blocks the event loop on heavy queries and disk writes.", "Small async apps and local caches that need plain SQL on top of SQLite.", "Under the hood each connection runs in a background thread — use a client-server DB for heavy concurrent writes."],
+      { lic: "MIT" }],
+    ["charset-normalizer",
+      ["Входящие байты без заголовка кодировки падают с UnicodeDecodeError при слепом decode('utf-8').", "Автоопределение кодировки текстовых файлов и HTTP-ответов на чистом Python (замена chardet).", "На очень коротких строках эвристика может ошибаться — если кодировка известна из протокола, передавайте её явно."],
+      ["Incoming bytes without an encoding header fail with UnicodeDecodeError on blind decode('utf-8').", "Pure-Python encoding detection for text files and HTTP responses (a modern replacement for chardet).", "Heuristics can guess wrong on very short strings — pass the encoding explicitly when known."],
+      { lic: "MIT" }],
+    ["ftfy",
+      ["Тексты из внешних источников часто приходят с «кракозябрами» (mojibake) из-за двойного перекодирования.", "Автоматическая починка битого Unicode, HTML-сущностей и кривых кавычек в одном вызове fix_text().", "Не запускайте на уже валидном тексте без нужды — редкие символы могут нормализоваться."],
+      ["External text often arrives with mojibake caused by double-encoding.", "Automatically fixing broken Unicode, HTML entities and mangled quotes in a single fix_text() call.", "Avoid running it blindly on already clean text — rare symbols may be normalized."],
+      { lic: "Apache-2.0" }],
+    ["construct",
+      ["Форматные строки struct плохо читаются на вложенных заголовках, битовых полях и массивах переменной длины.", "Декларативное описание бинарных протоколов и форматов файлов с разбором и сборкой в обе стороны.", "На очень горячих циклах медленнее ручного struct.unpack_from."],
+      ["struct format strings become unreadable on nested headers, bitfields and variable-length arrays.", "Declarative binary protocol and file format definitions supporting both parsing and building.", "Slower than manual struct.unpack_from inside tight hot loops."],
+      { lic: "MIT" }],
+    ["joblib",
+      ["multiprocessing требует много шаблонного кода для параллельных циклов и кэширования вычислений.", "Локальное распараллеливание независимых CPU-задач через Parallel/delayed и дисковый кэш Memory.", "Не заменяет распределённый кластер (для него — ray) и добавляет накладные расходы на мелких быстрых вызовах."],
+      ["multiprocessing requires lots of boilerplate for parallel loops and result caching.", "Local CPU parallel loops via Parallel/delayed and disk-backed memoization with Memory.", "Not a distributed cluster runner (use ray for that) and adds overhead on tiny fast calls."],
+      { lic: "BSD-3-Clause" }],
+
+          ["asyncssh",
+      ["paramiko рассчитан на синхронный код и потоки, что блокирует event loop в asyncio-приложениях.", "Асинхронные SSH-сессии, SFTP, проброс портов и параллельная работа с десятками хостов.", "Выше порог входа, чем у простого линейного сценария на paramiko."],
+      ["paramiko is built around synchronous code and threads, blocking the event loop in asyncio apps.", "Async SSH sessions, SFTP, port forwarding and managing dozens of hosts concurrently.", "Steeper learning curve than a simple linear script with paramiko."],
+      { lic: "EPL-2.0" }],
+    ["aiosmtplib",
+      ["Встроенный smtplib полностью блокирующий и останавливает цикл событий при отправке писем.", "Асинхронная отправка email (SMTP, STARTTLS, TLS) из asyncio-сервисов и фоновых воркеров.", "Сборку самого MIME-письма всё равно удобно делать через стандартный модуль email.message."],
+      ["Built-in smtplib is blocking and stalls the event loop while sending mail.", "Async email delivery (SMTP, STARTTLS, TLS) from asyncio services and background workers.", "Building the MIME message itself is still best done with the stdlib email.message module."],
+      { lic: "MIT" }],
+    ["imap-tools",
+      ["Стандартный imaplib оперирует сырыми байтами и строками протокола IMAP, требуя много ручного разбора.", "Высокоуровневая работа с почтовым ящиком: поиск, фильтрация, вложения, флаги и папки.", "Синхронный клиент; для специфических расширений IMAP4 может не хватать тонкого контроля."],
+      ["Stdlib imaplib operates on raw bytes and protocol strings, requiring lots of manual parsing.", "High-level mailbox operations: search, filtering, attachments, flags and folders.", "Synchronous client; niche IMAP4 extensions may require lower-level control."],
+      { lic: "Apache-2.0" }],
+    ["IMAPClient",
+      ["imaplib возвращает неразобранные кортежи ответов сервера и не помогает с кодировками и датами.", "Зрелый и предсказуемый IMAP-клиент с разбором ответов в словари Python и поддержкой IDLE.", "Синхронный API; ниже по уровню абстракции, чем imap-tools, но гибче для нестандартных команд."],
+      ["imaplib returns raw response tuples and leaves encoding and date parsing to you.", "Mature, predictable IMAP client returning parsed Python dicts with IDLE support.", "Synchronous API; lower-level than imap-tools, but more flexible for custom commands."],
+      { lic: "BSD-3-Clause" }],
+    ["tree-sitter",
+      ["Модуль ast разбирает только валидный Python и перестраивает дерево с нуля при каждой правке.", "Быстрый инкрементальный парсинг десятков языков даже с синтаксическими ошибками (IDE, линтеры, индексация).", "Поставляется как ядро парсера — грамматики конкретных языков ставятся отдельными пакетами (tree-sitter-python и др.)."],
+      ["The ast module only parses valid Python and rebuilds the tree from scratch on every edit.", "Fast incremental parsing for dozens of languages even with syntax errors (IDEs, linters, indexing).", "Ships as the core runtime — language grammars are installed as separate packages (such as tree-sitter-python)."],
+      { lic: "MIT" }],
+    ["libcst",
+      ["Стандартный ast отбрасывает комментарии, пустые строки и исходное форматирование при генерации кода.", "Автоматический рефакторинг и codemod-скрипты с полным сохранением пробелов и комментариев.", "Медленнее и сложнее ast из-за подробного дерева синтаксиса с учётом форматирования."],
+      ["Stdlib ast discards comments, blank lines and original formatting when unparsing code.", "Automated refactoring and codemod scripts that preserve whitespace and comments verbatim.", "Slower and heavier than ast due to its lossless concrete syntax tree."],
+      { lic: "MIT" }],
+    ["fluent.runtime",
+      ["gettext плохо справляется со сложными правилами склонений, родов и падежей в разных языках.", "Локализация на базе Project Fluent с естественной грамматикой склонений и контекстных вариантов.", "Свой синтаксис .ftl-файлов вместо привычных .po/.mo и меньшая экосистема редакторов."],
+      ["gettext struggles with complex pluralization, gender and case rules across languages.", "Localization powered by Project Fluent with natural grammar rules and contextual variants.", "Uses .ftl files instead of traditional .po/.mo catalogs, with fewer third-party editors."],
+      { lic: "Apache-2.0" }],
+    ["taskiq",
+      ["queue.Queue живёт в памяти одного процесса, а классический Celery тяжёл и плохо дружит с async/type hints.", "Распределённая очередь фоновых задач с нативной поддержкой asyncio, аннотаций типов и DI.", "Нужен внешний брокер и бэкенд результатов (Redis, RabbitMQ, NATS и др.)."],
+      ["queue.Queue lives in a single process, while classic Celery is heavy and awkward with async and type hints.", "Distributed background task queue with native asyncio, type hints and dependency injection.", "Requires an external broker and result backend (Redis, RabbitMQ, NATS, etc.)."],
+      { lic: "MIT" }],
+    ["janus",
+      ["queue.Queue блокирует event loop, а asyncio.Queue не потокобезопасна для обычных потоков.", "Общая очередь с двумя интерфейсами (.sync_q и .async_q) для обмена между потоками и asyncio.", "Нужен только на стыке sync-потоков и async-кода; внутри чистого asyncio достаточно asyncio.Queue."],
+      ["queue.Queue blocks the event loop, while asyncio.Queue is not thread-safe across OS threads.", "A single queue exposing both .sync_q and .async_q views to bridge threads and asyncio.", "Only needed at the boundary between threads and asyncio; plain asyncio.Queue suffices inside async code."],
+      { lic: "Apache-2.0" }],
+    ["ray",
+      ["multiprocessing и concurrent.futures ограничены ядрами одной машины и плохо масштабируют состояние.", "Распределённые задачи и акторы на кластере машин с общей объектной памятью.", "Тяжёлый рантайм с фоновыми процессами — избыточен для простых локальных скриптов."],
+      ["multiprocessing and concurrent.futures are bound to one machine and awkward for stateful scaling.", "Distributed tasks and stateful actors across a cluster with a shared object store.", "Heavy runtime with background daemons — overkill for simple single-machine scripts."],
+      { lic: "Apache-2.0" }],
+    ["lmdb",
+      ["shelve и dbm медленные, не рассчитаны на конкурентное чтение и чувствительны к сбоям записи.", "Сверхбыстрое встраиваемое key-value хранилище поверх memory-mapped B+tree с ACID-транзакциями.", "Требует заранее задать максимальный размер базы (map_size) и аккуратно работать в многопроцессной среде."],
+      ["shelve and dbm are slow, weak on concurrent reads and fragile on crashes.", "Ultra-fast embedded key-value store backed by a memory-mapped B+tree with ACID transactions.", "Requires pre-sizing map_size and careful handling across multiple processes."],
+      { lic: "OLDAP-2.8" }],
+    ["blake3",
+      ["SHA-256 из hashlib заметно медленнее на гигабайтах файлов и потоках данных.", "Сверхбыстрое криптографическое хеширование с SIMD и многопоточным деревом Меркла.", "Не используйте для хранения паролей (для паролей берите argon2-cffi) и проверяйте требования совместимости стандартов."],
+      ["SHA-256 from hashlib is noticeably slower on multi-gigabyte files and streams.", "Ultra-fast cryptographic hashing using SIMD and a parallelizable Merkle tree.", "Do not use for password hashing (use argon2-cffi instead) and check compliance requirements."],
+      { lic: "CC0-1.0 / Apache-2.0" }],
+    ["scalene",
+      ["Обычные профайлеры показывают время только по функциям и не разделяют Python, C-код, GPU и память.", "Построчный профайлер CPU, GPU и утечек памяти с низкими накладными расходами.", "Работает как CLI-обёртка запуска (`scalene script.py`), а не как встраиваемая библиотека."],
+      ["Traditional profilers aggregate by function and fail to separate Python, C time, GPU and memory.", "Line-level CPU, GPU and memory-leak profiler with low overhead.", "Runs as a CLI launcher (`scalene script.py`) rather than an importable library."],
+      { lic: "Apache-2.0" }],
+    ["pyperf",
+      ["timeit в одном процессе искажается фоновым шумом ОС, сборкой мусора и турбобустом CPU.", "Статистически строгие бенчмарки с прогревом, изоляцией воркеров и сравнением прогонов.", "Занимает заметно больше времени, чем быстрый прогон timeit в консоли."],
+      ["Single-process timeit runs are skewed by OS noise, GC pauses and CPU frequency scaling.", "Statistically sound benchmarks with warmup, worker isolation and run comparisons.", "Takes noticeably longer to run than a quick timeit one-liner."],
+      { lic: "MIT" }],
+    ["pexpect",
+      ["subprocess.communicate() не справляется с интерактивными консольными программами, ждущими ввод по ходу работы.", "Автоматизация интерактивных CLI-утилит (ssh, passwd, ftp) через псевдотерминал (PTY).", "Полноценный режим PTY поддерживается только на Unix-подобных системах (Linux, macOS)."],
+      ["subprocess.communicate() cannot drive interactive terminal programs that prompt mid-execution.", "Automating interactive CLI tools (ssh, passwd, ftp) over a pseudo-terminal (PTY).", "Full PTY support is limited to Unix-like systems (Linux and macOS)."],
+      { lic: "ISC" }],
+
+          ["snakeviz",
+      ["Табличный вывод pstats в консоли трудно читать, когда стек вызовов глубокий и ветвистый.", "Интерактивные sunburst- и icicle-диаграммы для файлов .prof в браузере.", "Визуализирует только готовые дампы cProfile/profile, не умеет подключаться к живому процессу как py-spy."],
+      ["Tabular pstats output in the terminal is hard to read on deep, branching call stacks.", "Interactive sunburst and icicle flame charts for .prof dumps in the browser.", "Only visualizes saved cProfile/profile dumps; cannot attach to a live process like py-spy."],
+      { lic: "BSD-3-Clause" }],
+    ["tuna",
+      ["Медленный старт CLI-утилиты или сервиса трудно разобрать по голому выводу python -X importtime.", "Наглядный просмотр времени импорта модулей (importtime) и профилей выполнения в браузере.", "Заточен именно под быструю диагностику старта и .prof-файлов без сложных фильтров."],
+      ["Slow CLI or service startup is hard to untangle from raw python -X importtime logs.", "Visualizing module import time (importtime) and execution profiles in the browser.", "Focused specifically on startup diagnostics and .prof files without heavy filtering."],
+      { lic: "GPL-3.0" }],
+    ["rustworkx",
+      ["networkx написан на чистом Python и становится узким местом на графах из сотен тысяч вершин.", "Быстрые графовые структуры и алгоритмы поиска путей, центральностей и изоморфизма на Rust.", "API отличается от networkx (индексы узлов целочисленные), поэтому перенос кода требует правки."],
+      ["networkx is pure Python and becomes a bottleneck on graphs with hundreds of thousands of nodes.", "Fast graph data structures and algorithms for paths, centrality and isomorphism written in Rust.", "API differs from networkx (integer node indices), so migrating code requires changes."],
+      { lic: "Apache-2.0" }],
+    ["wcmatch",
+      ["Встроенные glob и fnmatch не поддерживают исключения (!pattern), расширенные скобки и гибкие флаги.", "Мощный поиск файлов и фильтрация путей в стиле Bash/zsh с исключениями и globstar.", "На простых масках вроде '*.py' достаточно стандартного pathlib.Path.glob()."],
+      ["Built-in glob and fnmatch lack negation (!pattern), brace expansion and flexible flags.", "Powerful Bash/zsh-style file matching and path filtering with negations and globstar.", "For simple patterns like '*.py', standard pathlib.Path.glob() is enough."],
+      { lic: "MIT" }],
+    ["re2",
+      ["Стандартный модуль re использует backtracking и уязвим к ReDoS на шаблонах от пользователей.", "Безопасный разбор недоверенных регулярных выражений с гарантированным линейным временем.", "Не поддерживает обратные ссылки (backreferences) и lookaround; на PyPI ставится как google-re2."],
+      ["Stdlib re uses backtracking and is vulnerable to ReDoS on user-supplied patterns.", "Safe matching of untrusted regular expressions with guaranteed linear runtime.", "Does not support backreferences or lookarounds; installed from PyPI as google-re2."],
+      { lic: "BSD-3-Clause" }],
+    ["gmpy2",
+      ["Длинная целая арифметика Python и модуль fractions замедляются на миллионах операций и высокой точности.", "Сверхбыстрая арифметика произвольной точности поверх C-библиотек GMP, MPFR и MPC.", "Требует нативных колёс или системных библиотек GMP/MPFR при сборке из исходников."],
+      ["Python bigints and stdlib fractions slow down over millions of high-precision operations.", "Ultra-fast arbitrary-precision arithmetic backed by C libraries GMP, MPFR and MPC.", "Requires prebuilt wheels or system GMP/MPFR headers when building from source."],
+      { lic: "LGPL-3.0" }],
+    ["pybase64",
+      ["Стандартный base64 заметно тормозит при кодировании мегабайтных бинарных данных и медиа.", "Ускорение Base64 в несколько раз через SIMD-инструкции (AVX2/NEON) с совместимым API.", "Даёт выигрыш только на крупных буферах; для коротких токенов разница незаметна."],
+      ["Stdlib base64 becomes a bottleneck when encoding megabytes of binary payloads or media.", "Multi-fold Base64 speedup via SIMD instructions (AVX2/NEON) with a drop-in API.", "Only pays off on large buffers; negligible difference for short tokens."],
+      { lic: "BSD-2-Clause" }],
+    ["isal",
+      ["Стандартные gzip и zlib работают в один поток на старой C-реализации и упираются в CPU.", "Ускорение сжатия и распаковки gzip/zlib в 2–5 раз через библиотеку Intel ISA-L.", "Наибольший прирост на x86_64 и ARM64; интерфейс немного отличается от прямого zlib."],
+      ["Stdlib gzip and zlib rely on legacy C routines and become CPU-bound on large streams.", "2–5x faster gzip/zlib compression and decompression powered by Intel ISA-L.", "Biggest gains on x86_64 and ARM64; API has minor differences from raw zlib."],
+      { lic: "BSD-3-Clause" }],
+    ["zlib-ng",
+      ["Потоковое сжатие в zlib отстаёт по скорости на современных процессорах с векторными инструкциями.", "Быстрая замена zlib с оптимизациями SIMD и совместимыми функциями compress/decompress.", "Для максимальной степени сжатия при меньшем размере архива всё равно лучше Zstandard (zstandard / compression)."],
+      ["Streaming compression in stdlib zlib lags on modern CPUs with vector instructions.", "Fast zlib replacement with SIMD optimizations and compatible compress/decompress functions.", "For better compression ratios at smaller sizes, Zstandard (zstandard / compression) is still superior."],
+      { lic: "PSF-2.0 / Zlib" }],
+    ["py7zr",
+      ["Стандартная библиотека поддерживает ZIP, TAR, GZ, BZ2 и XZ, но не умеет открывать архивы .7z.", "Чтение и создание архивов 7-Zip (.7z), включая шифрование и многотомные файлы, на чистом Python.", "Медленнее консольного 7z на гигабайтных архивах; не поддерживает старый формат RAR."],
+      ["The stdlib handles ZIP, TAR, GZ, BZ2 and XZ, but cannot read or write .7z archives.", "Reading and creating 7-Zip (.7z) archives, including encryption, in pure Python.", "Slower than the native 7z CLI on multi-gigabyte archives; does not support RAR."],
+      { lic: "LGPL-2.1" }],
+    ["netaddr",
+      ["Модуль ipaddress работает с отдельными адресами и CIDR-подсетями, но не знает о MAC-адресах и произвольных диапазонах.", "Манипуляции с MAC-адресами (EUI-48/64), произвольными диапазонами IP (IPRange) и объединением списков сетей.", "Медленнее встроенного ipaddress на массовых операциях с одиночными IPv4/IPv6."],
+      ["Stdlib ipaddress handles single addresses and CIDR subnets, but lacks MAC addresses and arbitrary IP ranges.", "Manipulating MAC addresses (EUI-48/64), arbitrary IPRange spans and CIDR merging.", "Slower than built-in ipaddress for bulk single-address operations."],
+      { lic: "BSD-3-Clause" }],
+    ["python-magic",
+      ["mimetypes угадывает тип только по расширению имени файла и легко ошибается при подмене.", "Определение реального MIME-типа по магическим байтам заголовка через системную библиотеку libmagic.", "Требует установленной нативной библиотеки libmagic в ОС или Docker-образе."],
+      ["mimetypes guesses solely from the filename extension and is easily fooled by renamed files.", "Detecting actual MIME types from file header magic bytes via system libmagic.", "Requires the native libmagic shared library installed in the OS or container image."],
+      { lic: "MIT" }],
+    ["filetype",
+      ["Тащить нативную libmagic ради проверки типа загружаемой картинки или архива часто неудобно.", "Лёгкое определение типов изображений, видео, аудио и архивов по сигнатурам на чистом Python без зависимостей.", "Покрывает меньше экзотических и текстовых форматов, чем база libmagic в python-magic."],
+      ["Pulling in native libmagic just to verify uploaded images or archives is often inconvenient.", "Zero-dependency pure-Python signature detection for images, video, audio and archives.", "Covers fewer niche and text formats than the full libmagic database in python-magic."],
+      { lic: "MIT" }],
+    ["distro",
+      ["platform.linux_distribution() удалена из Python 3.8, а platform.platform() даёт лишь версию ядра.", "Надёжное определение имени, версии и кодового имени дистрибутива Linux (Ubuntu, Debian, Alpine и др.).", "Имеет смысл только на Linux — на Windows и macOS возвращает пустые значения."],
+      ["platform.linux_distribution() was removed in Python 3.8, and platform.platform() only shows kernel info.", "Reliably detecting Linux distribution name, version and codename (Ubuntu, Debian, Alpine, etc.).", "Only useful on Linux — returns empty values on Windows and macOS."],
+      { lic: "Apache-2.0" }],
+    ["coloraide",
+      ["Модуль colorsys ограничен старыми пространствами RGB, HSV и HLS без учёта восприятия глаза.", "Современные цветовые пространства (OKLCH, OKLab, CIELab, Display P3), контраст WCAG и интерполяция палитр.", "Избыточен для простой конвертации HEX ↔ RGB в пару строк."],
+      ["Stdlib colorsys is limited to legacy RGB, HSV and HLS without perceptual uniformity.", "Modern color spaces (OKLCH, OKLab, CIELab, Display P3), WCAG contrast and palette interpolation.", "Overkill for a quick two-line HEX to RGB conversion."],
+      { lic: "MIT" }],
+
+          ["ulid-py",
+      ["Классический UUIDv4 случаен и фрагментирует B-tree индексы БД, а UUIDv7 есть только в свежих версиях Python.", "Компактные 26-символьные лексикографически сортируемые по времени ID с обратной совместимостью с UUID.", "В Python 3.14+ появился стандартный uuid.uuid7() — для новых проектов часто хватает встроенного uuid."],
+      ["Classic UUIDv4 is random and fragments DB B-tree indexes, while UUIDv7 is only in newer Pythons.", "Compact 26-character time-sortable IDs compatible with 128-bit UUIDs.", "Python 3.14+ ships stdlib uuid.uuid7() — built-in uuid often suffices for new projects."],
+      { lic: "MIT" }],
+    ["ipdb",
+      ["Встроенный pdb не имеет подсветки синтаксиса, умного автодополнения и удобного просмотра объектов.", "Консольная отладка через привычный интерфейс IPython (понимает PYTHONBREAKPOINT=ipdb.set_trace).", "Для визуальной отладки с точками останова в редакторе лучше подходит debugpy."],
+      ["Built-in pdb lacks syntax highlighting, smart completion and rich object inspection.", "Console debugging powered by IPython (works via PYTHONBREAKPOINT=ipdb.set_trace).", "For visual breakpoints inside an IDE, debugpy is a better fit."],
+      { lic: "BSD-3-Clause" }],
+    ["ptpython",
+      ["Стандартный REPL не умеет подсветку при вводе, проверку типов на лету и многострочное редактирование.", "Продвинутый интерактивный REPL на базе prompt_toolkit с автодополнением, историей и режимом vi/emacs.", "Для ноутбуков и научных вычислений с магическими командами чаще берут ipython."],
+      ["The default REPL lacks live syntax highlighting, inline signature hints and multi-line editing.", "An advanced REPL built on prompt_toolkit with completion, history and vi/emacs keybindings.", "For notebooks and scientific work with magic commands, ipython is more common."],
+      { lic: "BSD-3-Clause" }],
+    ["flanker",
+      ["email.utils.parseaddr слишком мягко пропускает битые адреса и не проверяет синтаксис MIME-заголовков.", "Строгий парсинг и валидация email-адресов и сложных MIME-сообщений от Mailgun.", "Развивается менее активно, чем базовые парсеры — для простой проверки формы часто хватает email-validator."],
+      ["email.utils.parseaddr accepts malformed addresses too leniently and barely validates MIME headers.", "Strict parsing and validation of email addresses and complex MIME messages from Mailgun.", "Less actively maintained than newer tools — for simple form checks email-validator is often enough."],
+      { lic: "Apache-2.0" }],
+    ["mail-parser",
+      ["Разбор вложений, кодировок заголовков и дат из сырых .eml-файлов через stdlib email требует много ручного кода.", "Быстрое извлечение тела письма, заголовков, маршрута Received и вложений из .eml в удобный объект/JSON.", "Заточен именно под чтение и анализ входящих писем, а не под их отправку."],
+      ["Extracting attachments, encoded headers and dates from raw .eml files via stdlib email is verbose.", "Turning raw .eml messages into structured objects/JSON with bodies, headers, Received hops and attachments.", "Focused on parsing incoming emails rather than composing or sending them."],
+      { lic: "Apache-2.0" }],
+    ["pex",
+      ["Встроенный zipapp собирает только ваш код, но не умеет упаковать сторонние зависимости с колёсами.", "Самодостаточные исполняемые .pex-архивы со всеми зависимостями для воспроизводимого деплоя CLI и сервисов.", "Крупные нативные зависимости раздувают размер файла и замедляют первую распаковку при старте."],
+      ["Stdlib zipapp bundles your own modules, but cannot package third-party wheel dependencies.", "Self-contained executable .pex archives bundling all dependencies for reproducible CLI and service deploys.", "Heavy native dependencies bloat archive size and slow down initial extraction at startup."],
+      { lic: "Apache-2.0" }],
+    ["shiv",
+      ["Деплой Python-утилит на серверы без интернета требует либо сборки Docker-образа, либо ручного venv.", "Упаковка приложения и всех зависимостей в один исполняемый zipapp-файл (.pyz) с кэшем при запуске.", "При первом запуске распаковывает колёса в ~/.shiv — на read-only ФС нужно переопределять SHIV_ROOT."],
+      ["Deploying Python tools onto air-gapped servers otherwise requires Docker images or manual venvs.", "Bundling an app and its dependencies into a single executable zipapp (.pyz) with launch caching.", "Extracts wheels into ~/.shiv on first run — override SHIV_ROOT on read-only filesystems."],
+      { lic: "BSD-2-Clause" }],
+    ["grimp",
+      ["modulefinder находит только транзитивный список импортов, но не строит граф связей между слоями архитектуры.", "Построение графа зависимостей между модулями и поиск запрещённых импортов (основа import-linter).", "Анализирует статические импорты по AST — динамические вызовы importlib.import_module() не видит."],
+      ["modulefinder only lists transitive imports without building a queryable architectural dependency graph.", "Building package import graphs and detecting forbidden cross-layer imports (powers import-linter).", "Analyzes static AST imports only — dynamic importlib.import_module() calls are not traced."],
+      { lic: "BSD-2-Clause" }],
+    ["PySide6",
+      ["tkinter выглядит устаревшим и беден сложными виджетами (таблицы, графики, WebEngine, стили).", "Официальные привязки к Qt 6 для полноценных кроссплатформенных десктоп-приложений под LGPL.", "Крупный размер дистрибутива (десятки мегабайт) и более высокий порог входа с сигналами/слотами Qt."],
+      ["tkinter looks dated and lacks rich widgets (data grids, charts, WebEngine, modern styling).", "Official Qt 6 bindings for full-featured cross-platform desktop apps under LGPL.", "Large bundle size (tens of megabytes) and a steeper learning curve around Qt signals/slots."],
+      { lic: "LGPL-3.0" }],
+    ["flet",
+      ["Классические десктоп-фреймворки требуют знания C++/Qt или отдельного фронтенда на JS/HTML.", "Кроссплатформенные GUI для десктопа, веба и мобильных на движке Flutter целиком на Python.", "Тянет рантайм Flutter; для сложных нативных системных диалогов гибче PySide6."],
+      ["Traditional desktop toolkits require Qt/C++ knowledge or a separate JS/HTML frontend.", "Cross-platform desktop, web and mobile UIs powered by Flutter written purely in Python.", "Bundles the Flutter runtime; for deep native OS integration PySide6 is more flexible."],
+      { lic: "Apache-2.0" }],
+    ["soundfile",
+      ["Стандартный модуль wave читает только несжатый PCM WAV и не понимает FLAC, OGG или float-массивы.", "Чтение и запись WAV, FLAC, OGG и AIFF напрямую в массивы NumPy через C-библиотеку libsndfile.", "Не поддерживает проприетарный MP3 на старых сборках libsndfile и не воспроизводит звук в динамики (для этого sounddevice)."],
+      ["Stdlib wave only handles uncompressed PCM WAV and lacks FLAC, OGG or float array support.", "Reading and writing WAV, FLAC, OGG and AIFF directly into NumPy arrays via libsndfile.", "Does not play audio to speakers (pair it with sounddevice for playback)."],
+      { lic: "BSD-3-Clause" }],
+    ["sounddevice",
+      ["В Python нет встроенного кроссплатформенного API для захвата звука с микрофона и вывода в реальном времени.", "Запись и воспроизведение аудио через PortAudio с прямой передачей буферов NumPy и колбэками.", "В минимальных Linux-контейнерах требует установленной системной библиотеки libportaudio2."],
+      ["Python has no built-in cross-platform API for live microphone capture or audio playback.", "Recording and playing audio via PortAudio with NumPy array buffers and stream callbacks.", "Requires the system libportaudio2 library in minimal Linux containers."],
+      { lic: "MIT" }],
+    ["sphinx",
+      ["pydoc генерирует только плоские HTML-страницы без сквозного поиска, руководств и версионирования.", "Отраслевой стандарт документации Python с reST/MyST, автодокументацией из docstring и перекрёстными ссылками.", "Сложная конфигурация и синтаксис reStructuredText — для простых Markdown-сайтов быстрее mkdocs."],
+      ["pydoc generates flat HTML pages without full-text search, guides or versioning.", "The Python ecosystem standard for documentation with reST/MyST, autodoc and cross-references.", "Heavier configuration and reStructuredText syntax — mkdocs is faster for plain Markdown sites."],
+      { lic: "BSD-2-Clause" }],
+    ["mkdocs",
+      ["Настройка Sphinx избыточна, когда вся документация проекта пишется на обычном Markdown.", "Быстрая сборка современных сайтов документации из Markdown (особенно с темой Material for MkDocs).", "Автогенерация API-справки по Python-коду требует отдельного плагина mkdocstrings."],
+      ["Sphinx setup is heavy when project docs are written entirely in plain Markdown.", "Fast static documentation sites from Markdown (especially with Material for MkDocs).", "Auto-generating Python API reference pages requires the separate mkdocstrings plugin."],
+      { lic: "BSD-2-Clause" }],
+    ["pygame-ce",
+      ["Встроенный модуль turtle подходит только для учебных рисунков и не тянет спрайты, звук и 60 FPS.", "Активно развиваемый сообществом форк Pygame на SDL2 с улучшенной производительностью и поддержкой новых Python.", "Ставьте именно pygame-ce вместо старого pygame (оба импортируются как `import pygame`)."],
+      ["Stdlib turtle is meant for educational drawing only and lacks sprites, audio and 60 FPS loops.", "Community-maintained Pygame fork on SDL2 with better performance and modern Python support.", "Install pygame-ce rather than legacy pygame (both import as `import pygame`)."],
+      { lic: "LGPL-2.1" }],
+
+          ["os",
+      ["Нужно работать с переменными окружения, правами доступа и системными вызовами ОС.", "Переменные окружения (os.environ), низкоуровневые дескрипторы и системные вызовы.", "Для операций с путями вместо os.path берите pathlib; для запуска команд вместо os.system — subprocess."],
+      ["You need environment variables, file permissions and low-level OS calls.", "Environment variables (os.environ), file descriptors and OS-level operations.", "Use pathlib instead of os.path for paths, and subprocess instead of os.system for commands."],
+      {}],
+    ["sys",
+      ["Нужен доступ к аргументам запуска, путям поиска модулей, потокам ввода-вывода и выходу из процесса.", "sys.argv, sys.path, sys.stdin/stdout/stderr, sys.exit(), версия и платформа интерпретатора.", "Не мутируйте sys.path в библиотечном коде; для разбора флагов командной строки берите argparse, click или typer."],
+      ["You need access to CLI arguments, module search paths, stdio streams and process exit.", "sys.argv, sys.path, sys.stdin/stdout/stderr, sys.exit(), interpreter version and platform info.", "Avoid mutating sys.path inside libraries; use argparse, click or typer for CLI flag parsing."],
+      {}],
+    ["typing",
+      ["В коде не хватает статических подсказок типов для редакторов и проверщиков (mypy, basedpyright).", "Protocol, TypedDict, Literal, TypeVar, overload и базовые обобщённые типы.", "В Python 3.9+ для встроенных коллекций пишите list[int] и dict[str, Any] напрямую без typing.List/Dict."],
+      ["Code lacks static type annotations for editors and type checkers (mypy, basedpyright).", "Protocol, TypedDict, Literal, TypeVar, overload and core typing constructs.", "In Python 3.9+ use built-in generics like list[int] and dict[str, Any] instead of typing.List/Dict."],
+      { since: "3.5" }],
+    ["shutil",
+      ["pathlib удобен для одиночных файлов, но раньше не умел копировать и удалять целые деревья каталогов.", "Рекурсивное копирование (copytree), удаление непустых папок (rmtree), архивы make_archive и disk_usage.", "В Python 3.14+ базовые copy() и move() появились прямо у pathlib.Path."],
+      ["pathlib handles single files well, but historically lacked recursive directory operations.", "Recursive copytree, rmtree, archive creation via make_archive and disk_usage.", "Python 3.14+ added copy() and move() directly onto pathlib.Path."],
+      {}],
+    ["time",
+      ["Нужны паузы, замеры интервалов и Unix-метки времени без тяжести объектов datetime.", "Монотонные таймеры (perf_counter, monotonic), sleep() и текущий timestamp.", "Для измерения длительности всегда берите perf_counter() или monotonic(), а не time.time() — системные часы могут переводиться."],
+      ["You need delays, elapsed-time measurements and Unix timestamps without datetime overhead.", "Monotonic timers (perf_counter, monotonic), sleep() and current timestamps.", "Always use perf_counter() or monotonic() for durations rather than time.time(), which can jump on clock adjustments."],
+      {}],
+    ["collections",
+      ["Обычные list и dict медленны при удалении слева и громоздки при подсчёте частот и группировке.", "deque (очередь за O(1)), Counter, defaultdict, namedtuple и ChainMap.", "Для больших отсортированных коллекций берите sortedcontainers, а для типизированных структур — dataclasses."],
+      ["Plain list and dict are slow for left pops and verbose for frequency counting or grouping.", "deque (O(1) ends), Counter, defaultdict, namedtuple and ChainMap.", "Use sortedcontainers for large sorted collections and dataclasses for typed records."],
+      {}],
+    ["re",
+      ["Простых методов str.find() и str.replace() не хватает для поиска по шаблону и разбора строк.", "Регулярные выражения без внешних зависимостей, предкомпиляция через re.compile().", "Уязвим к катастрофическому откату (ReDoS) на шаблонах от пользователя — для недоверенных регулярок берите re2."],
+      ["Basic str methods like find() and replace() fall short for pattern matching and extraction.", "Zero-dependency regular expressions with precompilation via re.compile().", "Vulnerable to catastrophic backtracking (ReDoS) on user patterns — use re2 for untrusted regexes."],
+      {}],
+    ["functools",
+      ["Повторяющиеся вычисления, частичное применение аргументов и обёртки декораторов требуют шаблонного кода.", "lru_cache / cache, partial, wraps (обязателен в своих декораторах), singledispatch и reduce.", "lru_cache хранит ссылки на аргументы и не умеет TTL — для кэшей со временем жизни берите cachetools."],
+      ["Repeated computations, partial application and decorator metadata wrappers take boilerplate.", "lru_cache / cache, partial, wraps (essential for custom decorators), singledispatch and reduce.", "lru_cache retains argument references and has no TTL — use cachetools for expiring caches."],
+      {}],
+    ["itertools",
+      ["Циклы с комбинациями, группировкой и склейкой потоков данных раздувают код и память.", "Ленивые генераторы chain, islice, groupby, product, permutations, combinations и batched (3.12+).", "itertools.groupby() группирует только соседние одинаковые элементы — перед ним данные обычно нужно отсортировать."],
+      ["Loops over combinations, grouping and stream chaining bloat code and memory.", "Lazy building blocks: chain, islice, groupby, product, permutations, combinations and batched (3.12+).", "itertools.groupby() only groups consecutive equal items — sort the input first when needed."],
+      {}],
+    ["urllib",
+      ["Нужно разобрать URL на части или сделать простой HTTP-запрос без установки сторонних библиотек.", "urllib.parse (urlparse, urljoin, urlencode) для работы с адресами без внешних зависимостей.", "Для реальных HTTP-запросов в проектах неудобен (нет сессий и пулов) — берите httpx или requests."],
+      ["You need to parse URLs or make a simple HTTP call without installing third-party packages.", "urllib.parse (urlparse, urljoin, urlencode) for zero-dependency URL manipulation.", "Clunky for real HTTP workloads (no sessions or pooling) — use httpx or requests instead."],
+      {}],
+    ["io",
+      ["Нужно передать строку или байты в функцию, ожидающую файловый объект с read()/write().", "BytesIO, StringIO, BufferedReader/Writer и текстовые обёртки TextIOWrapper.", "Потоки в памяти нужно закрывать (или использовать через with), чтобы не держать буфер."],
+      ["You need to pass strings or bytes into APIs expecting a file-like object with read()/write().", "BytesIO, StringIO, BufferedReader/Writer and TextIOWrapper.", "Close in-memory streams (or use a with block) to release their underlying buffers."],
+      {}],
+    ["enum",
+      ["Магические строки и числовые константы в коде легко перепутать и нельзя проверить по исчерпываемости.", "Enum, IntEnum, StrEnum (3.11+) и битовые флаги Flag / IntFlag.", "StrEnum удобно сериализуется в JSON и логи как обычная строка без .value."],
+      ["Magic strings and numeric constants are error-prone and cannot be exhaustively checked.", "Enum, IntEnum, StrEnum (3.11+) and bitwise Flag / IntFlag.", "StrEnum serializes cleanly to JSON and logs like a plain string without .value."],
+      { since: "3.4" }],
+    ["contextlib",
+      ["Написание классов с __enter__/__exit__ и управление переменным числом ресурсов громоздко.", "Декоратор @contextmanager, ExitStack / AsyncExitStack, suppress() и nullcontext().", "В генераторе с @contextmanager оборачивайте yield в try...finally, если нужна гарантированная очистка при ошибке."],
+      ["Writing __enter__/__exit__ classes and managing dynamic numbers of resources is verbose.", "@contextmanager, ExitStack / AsyncExitStack, suppress() and nullcontext().", "Inside @contextmanager generators, wrap yield in try...finally when cleanup must run on exceptions."],
+      {}],
+    ["tempfile",
+      ["Создание временных файлов в /tmp вручную приводит к коллизиям имён, мусору и уязвимостям гонок.", "NamedTemporaryFile, TemporaryDirectory и SpooledTemporaryFile с автоматическим удалением через with.", "На Windows открытый NamedTemporaryFile нельзя повторно открыть по имени, пока он не закрыт (если не передан delete_on_close=False в 3.12+)."],
+      ["Creating temporary files in /tmp by hand causes name collisions, leftover files and race conditions.", "NamedTemporaryFile, TemporaryDirectory and SpooledTemporaryFile with automatic cleanup via with.", "On Windows an open NamedTemporaryFile cannot be reopened by name until closed (unless delete_on_close=False in 3.12+)."],
+      {}],
+    ["concurrent",
+      ["Нужно распараллелить сетевые запросы по потокам или CPU-задачи по процессам с единым API Future.", "ThreadPoolExecutor для I/O и ProcessPoolExecutor для CPU-нагрузки через as_completed() и map().", "Функции и аргументы для ProcessPoolExecutor должны сериализоваться через pickle и запускаться под if __name__ == '__main__'."],
+      ["You need to parallelize I/O across threads or CPU work across processes with a unified Future API.", "ThreadPoolExecutor for I/O and ProcessPoolExecutor for CPU tasks with as_completed() and map().", "Callables and arguments for ProcessPoolExecutor must be picklable and guarded by if __name__ == '__main__'."],
+      { since: "3.2" }],
+
+          ["abc",
+      ["Нужно задать строгий контракт интерфейса для наследников, чтобы отсутствие обязательных методов ловилось при создании объекта.", "Абстрактные базовые классы (ABC) и декоратор @abstractmethod для проектирования каркасов и плагинов.", "Для структурной утиной типизации без жёсткого наследования обычно удобнее typing.Protocol."],
+      ["You need a strict interface contract so missing methods fail at instantiation time.", "Abstract base classes (ABC) and @abstractmethod for designing frameworks and plugin hierarchies.", "For structural duck typing without inheritance, typing.Protocol is usually more flexible."],
+      {}],
+    ["tempfile",
+      ["Ручное создание временных файлов в /tmp с предсказуемыми именами порождает гонки и уязвимости.", "Контекстные менеджеры NamedTemporaryFile, TemporaryDirectory и SpooledTemporaryFile с автоочисткой.", "На Windows открытый NamedTemporaryFile нельзя повторно открыть по имени, пока он не закрыт (в 3.12+ помогает delete_on_close=False)."],
+      ["Hand-rolling temp files in /tmp with predictable names causes race conditions and security bugs.", "Context managers NamedTemporaryFile, TemporaryDirectory and SpooledTemporaryFile with automatic cleanup.", "On Windows an open NamedTemporaryFile cannot be reopened by name until closed (use delete_on_close=False in 3.12+)."],
+      {}],
+    ["copy",
+      ["Присваивание списков и словарей копирует только ссылку, а не содержимое вложенных структур.", "Поверхностное copy() и глубокое deepcopy() копирование составных Python-объектов.", "deepcopy() медленный на больших графах объектов — для неизменяемых моделей лучше dataclasses.replace() или model_copy()."],
+      ["Assigning lists or dicts copies only the reference, not nested mutable structures.", "Shallow copy() and deep deepcopy() duplication of composite Python objects.", "deepcopy() is slow on large object graphs — prefer dataclasses.replace() or model_copy() on structured data."],
+      {}],
+    ["traceback",
+      ["При перехвате исключений в фоновых задачах или логах нужно получить отформатированный стек вызовов.", "Извлечение и форматирование стектрейсов: format_exc(), print_exception(), extract_tb().", "Для наглядной отладки в терминале с подсветкой и локальными переменными удобнее rich.traceback."],
+      ["When catching exceptions in background workers or loggers, you need a formatted call stack.", "Extracting and formatting tracebacks via format_exc(), print_exception() and extract_tb().", "For terminal debugging with syntax highlighting and local variables, rich.traceback is much easier to read."],
+      {}],
+    ["inspect",
+      ["Декораторам, DI-контейнерам и генераторам документации нужно узнавать параметры функций и исходный код в рантайме.", "Анализ сигнатур (signature), проверка типов объектов (iscoroutinefunction, isclass) и инспекция стека.", "Вызовы inspect.stack() дорогие — не используйте их на горячем пути каждого запроса."],
+      ["Decorators, DI containers and doc generators need function signatures and source info at runtime.", "Inspecting signatures (signature), object predicates (iscoroutinefunction, isclass) and call frames.", "inspect.stack() is expensive — avoid calling it on hot per-request paths."],
+      {}],
+    ["types",
+      ["Нужен лёгкий объект с доступом через точку, неизменяемая обёртка над словарём или типы внутренних объектов рантайма.", "SimpleNamespace для быстрых структур, MappingProxyType для read-only словарей и типы вроде FunctionType/ModuleType.", "SimpleNamespace не проверяет схему полей — для структурированных моделей используйте dataclasses."],
+      ["You need a lightweight dot-access object, a read-only dict wrapper or runtime internal types.", "SimpleNamespace for quick bags of attributes, MappingProxyType for read-only dicts and FunctionType/ModuleType.", "SimpleNamespace enforces no schema — use dataclasses for structured records."],
+      {}],
+    ["warnings",
+      ["Нужно мягко предупредить пользователей библиотеки об устаревшем API без немедленного падения программы.", "Выпуск DeprecationWarning / UserWarning через warn() и фильтрация предупреждений в тестах (catch_warnings).", "По умолчанию Python скрывает DeprecationWarning в пользовательском коде — запускайте тесты с -W default или pytest."],
+      ["You need to warn library users about deprecated APIs without breaking their code immediately.", "Emitting DeprecationWarning / UserWarning via warn() and filtering warnings in tests (catch_warnings).", "Python hides DeprecationWarning by default outside __main__ — run tests with -W default or pytest."],
+      {}],
+    ["threading",
+      ["Нужно выполнять блокирующие операции параллельно в одном процессе с общей памятью.", "Потоки (Thread), примитивы синхронизации (Lock, RLock, Event, Semaphore) и локальные данные потока (local).", "Из-за GIL потоки CPython не ускоряют чистый CPU-код (кроме free-threaded сборок 3.13t+) — для I/O-пулов проще concurrent.futures."],
+      ["You need concurrent execution of blocking I/O within a single process sharing memory.", "Threads (Thread), synchronization primitives (Lock, RLock, Event, Semaphore) and thread-local storage.", "Because of the GIL, CPython threads do not speed up pure Python CPU code (outside 3.13t+ free-threaded builds)."],
+      {}],
+    ["concurrent",
+      ["Ручное управление потоками и процессами из threading/multiprocessing требует много кода для сбора результатов.", "Высокоуровневые пулы ThreadPoolExecutor и ProcessPoolExecutor с единым интерфейсом Future и as_completed().", "Не передавайте несериализуемые лямбды в ProcessPoolExecutor — для этого нужен cloudpickle или joblib."],
+      ["Managing raw threads and processes manually requires boilerplate to collect results and errors.", "High-level ThreadPoolExecutor and ProcessPoolExecutor with unified Future objects and as_completed().", "ProcessPoolExecutor cannot pickle local lambdas — use cloudpickle or joblib when needed."],
+      { since: "3.2" }],
+    ["multiprocessing",
+      ["CPU-тяжёлые вычисления на Python упираются в GIL одного процесса интерпретатора.", "Настоящий параллелизм процессов (Process, Pool), очереди (Queue) и разделяемая память (shared_memory).", "На Windows и macOS по умолчанию используется режим spawn (модуль импортируется заново) — обязательно защищайте точку входа `if __name__ == '__main__':`."],
+      ["CPU-bound Python workloads hit the single-process GIL bottleneck.", "True multi-process parallelism (Process, Pool), IPC queues and shared_memory.", "Windows and macOS default to spawn (re-importing the main module) — always guard entry points with `if __name__ == '__main__':`."],
+      {}],
+    ["ssl",
+      ["Сетевым сокетам и клиентам нужно шифрование TLS и проверка сертификатов сервера.", "Создание безопасного SSLContext (create_default_context) для обёртки TCP-сокетов и настройки TLS.", "Никогда не отключайте проверку сертификатов (CERT_NONE) в продакшене; на корпоративных машинах подключайте системные CA через truststore."],
+      ["Network sockets and clients need TLS encryption and server certificate verification.", "Configuring SSLContext via create_default_context() to wrap TCP sockets and enforce TLS.", "Never disable certificate verification (CERT_NONE) in production; use truststore to load OS corporate CAs."],
+      {}],
+    ["hashlib",
+      ["Нужны контрольные суммы файлов, дедупликация данных или криптографические дайджесты без зависимостей.", "Алгоритмы SHA-256, SHA-512, SHA-3, BLAKE2b/BLAKE2s и потоковое обновление через update().", "Не используйте быстрые хеши hashlib (MD5, SHA-1, чистый SHA-256) для хранения паролей — для паролей берите argon2-cffi."],
+      ["You need file checksums, deduplication keys or cryptographic digests with zero dependencies.", "SHA-256, SHA-512, SHA-3, BLAKE2b/BLAKE2s and incremental hashing via update().", "Never use fast hashlib digests (MD5, SHA-1, plain SHA-256) for password storage — use argon2-cffi instead."],
+      {}],
+    ["random",
+      ["Нужны случайные числа, перемешивание списков или выборки для симуляций, игр и тестов.", "Функции randint(), choice(), choices(), sample(), shuffle() и изолированные генераторы Random(seed).", "Генератор Mersenne Twister предсказуем — категорически нельзя использовать для паролей, токенов и CSRF-ключей (берите secrets)."],
+      ["You need random numbers, shuffling or sampling for simulations, games and tests.", "Functions randint(), choice(), choices(), sample(), shuffle() and seeded Random(seed) instances.", "Mersenne Twister is predictable — never use it for passwords, tokens or security keys (use secrets)."],
+      {}],
+    ["math",
+      ["Нужны стандартные математические функции, тригонометрия, логарифмы и комбинаторика над числами.", "Быстрые скалярные операции на C: sqrt, log, sin/cos, ceil/floor, isclose, comb, perm, gcd.", "Работает только со скалярными числами — для массивов и матриц нужен numpy, а для комплексных чисел — cmath."],
+      ["You need standard trigonometry, logarithms, rounding and combinatorics on scalar numbers.", "Fast C-backed scalar functions: sqrt, log, sin/cos, ceil/floor, isclose, comb, perm, gcd.", "Works on scalar numbers only — use numpy for arrays/matrices and cmath for complex numbers."],
+      {}],
+    ["glob",
+      ["Нужно найти файлы в каталоге по привычной маске вроде '*.py' или '**/*.json'.", "Поиск путей по шаблонам оболочки (glob, iglob) с поддержкой рекурсивного **.", "Для сложных правил с исключениями (!pattern) берите wcmatch, а для объектных путей обычно удобнее Path.glob()."],
+      ["You need to find files matching shell-style wildcards like '*.py' or '**/*.json'.", "Wildcard path matching via glob() and iglob() with recursive ** support.", "For negations (!pattern) and extended syntax use wcmatch; for object paths Path.glob() is usually cleaner."],
+      {}],
+
+          ["configparser",
+      ["Нужно читать или обновлять классические INI-файлы конфигурации без установки сторонних парсеров.", "Чтение секций, ключей, значений по умолчанию и интерполяция в .ini/.cfg файлах.", "Все значения по умолчанию читаются как строки (для чисел/булевых нужны getint/getboolean); для новых проектов обычно выбирают TOML (tomllib)."],
+      ["You need to read or update classic INI configuration files without third-party parsers.", "Reading sections, keys, fallbacks and interpolation in .ini/.cfg files.", "Values default to strings (use getint/getboolean explicitly); for new projects TOML (tomllib) is generally preferred."],
+      {}],
+    ["csv",
+      ["Нужно построчно прочитать или выгрузить табличный CSV/TSV-файл без тяжёлых зависимостей.", "Потоковая обработка больших файлов через reader/writer и DictReader/DictWriter с минимальной памятью.", "Не определяет типы столбцов сам (все ячейки — str); для аналитики и колоночных операций берите polars, pandas или duckdb."],
+      ["You need row-by-row reading or exporting of CSV/TSV files with zero heavy dependencies.", "Streaming large files via reader/writer and DictReader/DictWriter with tiny memory footprint.", "Does not infer column types (all cells are str); use polars, pandas or duckdb for analytics."],
+      {}],
+    ["base64",
+      ["Бинарные данные (ключи, картинки, токены) нужно передать через текстовый протокол, JSON или URL.", "Кодирование и декодирование Base64, URL-safe Base64 (urlsafe_b64encode), Base32 и Base16.", "Раздувает размер данных примерно на 33%; на многомегабайтных буферах заметно быстрее SIMD-пакет pybase64."],
+      ["Binary payloads (keys, images, tokens) need to travel over text protocols, JSON or URLs.", "Encoding and decoding Base64, URL-safe Base64 (urlsafe_b64encode), Base32 and Base16.", "Expands payload size by ~33%; for multi-megabyte buffers, SIMD-accelerated pybase64 is much faster."],
+      {}],
+    ["string",
+      ["В коде приходится вручную перечислять алфавиты символов или делать простую подстановку в шаблонах от пользователей.", "Готовые константы (ascii_letters, digits, punctuation) и безопасный класс Template ($var).", "Для генерации паролей и токенов берите символы из string, но выбирайте их только через secrets.choice(), а не random."],
+      ["Code ends up listing character alphabets by hand or doing simple user-supplied template substitution.", "Built-in character constants (ascii_letters, digits, punctuation) and safe Template ($var) substitution.", "When generating passwords or tokens, pair string alphabets with secrets.choice(), never random."],
+      {}],
+    ["socket",
+      ["Нужен прямой низкоуровневый доступ к TCP/UDP-сокетам, Unix-сокетам или сетевым таймаутам.", "Нестандартные бинарные протоколы, локальные IPC-сокеты (AF_UNIX) и диагностика соединений.", "Работа с сырыми сокетами сложна из-за частичных чтений/записей — для HTTP берите httpx, а для async-потоков anyio или asyncio."],
+      ["You need direct low-level access to TCP/UDP sockets, Unix domain sockets or socket timeouts.", "Custom binary protocols, local Unix sockets (AF_UNIX) and low-level connection diagnostics.", "Raw sockets require handling partial reads/writes — use httpx for HTTP and anyio/asyncio for async streams."],
+      {}],
+    ["queue",
+      ["Несколько рабочих потоков должны безопасно передавать задачи друг другу без ручных блокировок.", "Потокобезопасные очереди Queue (FIFO), LifoQueue, PriorityQueue и SimpleQueue с блокирующим get/put.", "Предназначен только для потоков в одном процессе — для asyncio используйте asyncio.Queue, а между процессами/серверами — redis или taskiq."],
+      ["Multiple worker threads need to pass jobs safely without hand-rolled locking.", "Thread-safe FIFO Queue, LifoQueue, PriorityQueue and SimpleQueue with blocking get/put.", "For threads within a single process only — use asyncio.Queue for async code or redis/taskiq across processes."],
+      {}],
+    ["hmac",
+      ["Нужно проверить подлинность вебхука или сообщения по общему секретному ключу (HMAC-SHA256).", "Вычисление HMAC-подписей и обязательное сравнение дайджестов за постоянное время через compare_digest().", "Никогда не сравнивайте подписи обычным оператором `==` — это открывает уязвимость атаки по времени (timing attack)."],
+      ["You need to verify webhook authenticity or message integrity with a shared secret key (HMAC-SHA256).", "Computing HMAC digests and constant-time signature verification via compare_digest().", "Never compare MAC digests with `==` — always use hmac.compare_digest() to prevent timing attacks."],
+      {}],
+    ["decimal",
+      ["Двоичная арифметика float даёт ошибки округления вроде `0.1 + 0.2 == 0.30000000000000004` в деньгах и счетах.", "Точная десятичная арифметика с настраиваемой точностью и правилами округления (ROUND_HALF_EVEN / ROUND_HALF_UP).", "Создавайте Decimal из строк (`Decimal('0.10')`), а не из float (`Decimal(0.1)`), иначе погрешность float попадёт внутрь."],
+      ["Binary float rounding errors like `0.1 + 0.2 == 0.30000000000000004` break financial calculations.", "Exact decimal arithmetic with configurable precision and rounding modes (ROUND_HALF_EVEN / ROUND_HALF_UP).", "Construct Decimal from strings (`Decimal('0.10')`), never from floats (`Decimal(0.1)`), to avoid inheriting float inaccuracies."],
+      {}],
+    ["fractions",
+      ["Деление целых чисел во float теряет точность в алгебраических и пропорциональных расчётах.", "Точные рациональные дроби Fraction(numerator, denominator) с автоматическим сокращением.", "Знаменатели могут разрастаться в длинных цепочках вычислений — при необходимости ограничивайте их через limit_denominator()."],
+      ["Float division loses exactness in algebraic and ratio calculations.", "Exact rational numbers via Fraction(numerator, denominator) with automatic reduction.", "Denominators can grow huge across chained operations — bound them with limit_denominator() when needed."],
+      {}],
+    ["importlib",
+      ["Нужно динамически загрузить модуль по строковому имени, прочитать ресурсы пакета или его метаданные.", "import_module(), importlib.resources (files/as_file для файлов внутри пакета) и importlib.metadata (версии и entry_points).", "Не используйте устаревший pkg_resources из setuptools — importlib.resources и importlib.metadata заменяют его в stdlib."],
+      ["You need to dynamically import a module by name, read package data files or inspect package metadata.", "import_module(), importlib.resources (files/as_file) and importlib.metadata (version, entry_points).", "Prefer importlib.resources and importlib.metadata over legacy pkg_resources from setuptools."],
+      { since: "3.1" }],
+    ["platform",
+      ["Коду или диагностике нужно узнать ОС, архитектуру процессора (x86_64/arm64) и версию Python.", "Функции system(), machine(), python_version() и platform() без зависимости от внешних утилит.", "Для точного названия дистрибутива Linux (Ubuntu, Alpine, Debian) используйте пакет distro."],
+      ["Your code or diagnostics need the OS name, CPU architecture (x86_64/arm64) and Python version.", "Functions system(), machine(), python_version() and platform() with zero dependencies.", "For exact Linux distribution names (Ubuntu, Alpine, Debian), reach for the distro package."],
+      {}],
+    ["zipfile",
+      ["Нужно создать, прочитать или распаковать .zip-архив без вызова внешних архиваторов.", "Работа с ZIP-архивами, чтение файлов потоком через ZipFile.open() и проверка содержимого.", "При распаковке недоверенных архивов проверяйте пути на Zip Slip (выход за пределы целевого каталога через `..`)."],
+      ["You need to create, inspect or extract .zip archives without external CLI tools.", "Reading and writing ZIP archives, streaming members via ZipFile.open() and listing contents.", "Validate member paths against Zip Slip (`..` traversal) when extracting untrusted archives."],
+      {}],
+    ["gzip",
+      ["Нужно сжать или прочитать одиночный .gz-файл, лог или сжатый HTTP-поток.", "Прозрачное чтение/запись .gz через gzip.open() и сжатие буферов через compress()/decompress().", "На многомегабайтных потоках однопоточный gzip медленнее SIMD-ускорителя isal и формата Zstandard (compression / zstandard)."],
+      ["You need to compress or read a single .gz file, log or compressed stream.", "Transparent .gz file I/O via gzip.open() and in-memory compress()/decompress().", "On multi-megabyte streams, single-threaded gzip is slower than SIMD-accelerated isal or Zstandard (compression / zstandard)."],
+      {}],
+    ["tarfile",
+      ["Нужно упаковать или распаковать Unix-архивы .tar, .tar.gz или .tar.xz с сохранением прав и структуры.", "Чтение и создание tar-архивов разных сжатий без зависимости от системной утилиты tar.", "При распаковке недоверенных архивов обязательно передавайте `filter='data'` (Python 3.12+), чтобы защититься от перезаписи произвольных файлов."],
+      ["You need to pack or extract .tar, .tar.gz or .tar.xz archives while preserving structure and permissions.", "Creating and reading compressed tar archives without calling the external tar binary.", "Always pass `filter='data'` (Python 3.12+) when extracting untrusted archives to prevent path-traversal attacks."],
+      {}],
+    ["zlib",
+      ["Нужен низкоуровневый доступ к алгоритму Deflate, потоковому сжатию без заголовков gzip или контрольным суммам CRC32/Adler32.", "Сжатие сетевых пакетов (compressobj/decompressobj) и быстрый расчёт zlib.crc32().", "Для обычных .gz-файлов удобнее gzip, а для максимальной скорости с тем же API подойдёт zlib-ng."],
+      ["You need low-level Deflate compression, raw streams without gzip headers or CRC32/Adler32 checksums.", "Incremental stream compression (compressobj/decompressobj) and fast zlib.crc32() checksums.", "For regular .gz files use gzip; for higher throughput with a compatible API use zlib-ng."],
+      {}],
+
+          ["bz2",
+      ["Нужно прочитать или создать сжатый файл .bz2 (часто встречается в старых дампах и архивах данных).", "Прозрачное потоковое чтение/запись .bz2 через bz2.open() и буферные compress()/decompress().", "Сжимает и распаковывает заметно медленнее современного Zstandard (compression / zstandard)."],
+      ["You need to read or write .bz2 compressed files (common in legacy data dumps and archives).", "Transparent streaming .bz2 I/O via bz2.open() and in-memory compress()/decompress().", "Significantly slower at both compression and decompression than modern Zstandard (compression / zstandard)."],
+      {}],
+    ["lzma",
+      ["Нужна высокая степень сжатия без потерь или работа с файлами .xz и .lzma.", "Чтение и запись .xz-архивов через lzma.open() с выбором уровня пресета сжатия.", "Очень требователен к CPU и памяти при сжатии — для быстрой потоковой работы берите compression / zstandard."],
+      ["You need high lossless compression ratios or interoperability with .xz and .lzma files.", "Reading and writing .xz files via lzma.open() with configurable compression presets.", "Heavy on CPU and memory during compression — use compression / zstandard for fast streaming."],
+      { since: "3.3" }],
+    ["xml",
+      ["Нужно разобрать или собрать простой доверенный XML-документ без установки внешних библиотек.", "Модуль xml.etree.ElementTree для базового обхода, поиска по тегам и генерации XML.", "Парсеры stdlib уязвимы к XXE и XML-бомбам на недоверенном входе (берите defusedxml), а для полного XPath/XSLT нужен lxml."],
+      ["You need to parse or build simple, trusted XML documents with zero external dependencies.", "xml.etree.ElementTree for basic tree traversal, tag queries and XML serialization.", "Stdlib XML parsers are vulnerable to XXE and XML bombs on untrusted input (use defusedxml), and full XPath/XSLT requires lxml."],
+      {}],
+    ["html",
+      ["Нужно экранировать пользовательский текст для вставки в HTML или потоково разобрать простую разметку.", "html.escape() / html.unescape() против XSS и потоковый парсер html.parser.HTMLParser.", "Для обхода неидеального реального HTML из интернета гораздо удобнее beautifulsoup4 или selectolax."],
+      ["You need to escape user strings for HTML output or stream-parse simple markup.", "html.escape() / html.unescape() against XSS and the streaming html.parser.HTMLParser.", "For scraping messy real-world HTML pages, beautifulsoup4 or selectolax are far more convenient."],
+      {}],
+    ["contextvars",
+      ["В асинхронном коде обычные глобальные переменные и threading.local() перемешиваются между параллельными задачами.", "Изолированное по задачам asyncio и потокам состояние (request_id, текущий пользователь, транзакция) через ContextVar.", "При создании фоновых потоков вручную не забывайте копировать контекст через copy_context().run()."],
+      ["In async code, globals and threading.local() leak state across concurrent tasks.", "Task- and thread-isolated context state (request_id, current user, transaction) via ContextVar.", "When spawning worker threads manually, propagate state explicitly with copy_context().run()."],
+      { since: "3.7" }],
+    ["signal",
+      ["Сервису или CLI нужно корректно завершаться по SIGINT (Ctrl+C) и SIGTERM в контейнерах.", "Регистрация обработчиков сигналов (signal.signal) и перехват SIGTERM/SIGINT для graceful shutdown.", "На Windows поддерживается лишь небольшой набор сигналов (нет SIGHUP, SIGUSR1), а в asyncio лучше использовать loop.add_signal_handler()."],
+      ["A service or CLI needs graceful shutdown on SIGINT (Ctrl+C) and container SIGTERM signals.", "Registering signal handlers via signal.signal() for clean resource teardown.", "Windows supports only a tiny subset of signals (no SIGHUP/SIGUSR1); in asyncio prefer loop.add_signal_handler()."],
+      {}],
+    ["errno",
+      ["При обработке OSError приходится сравнивать магические числовые коды ошибок ОС.", "Кроссплатформенные символьные имена кодов ошибок: errno.ENOENT, errno.EACCES, errno.EEXIST, errno.ENOSPC.", "В современном Python чаще достаточно ловить специализированные подклассы вроде FileNotFoundError или PermissionError."],
+      ["Handling OSError raw errno numbers leads to unreadable platform-specific magic constants.", "Portable symbolic error codes: errno.ENOENT, errno.EACCES, errno.EEXIST, errno.ENOSPC.", "In modern Python, catching specific OSError subclasses like FileNotFoundError or PermissionError is usually cleaner."],
+      {}],
+    ["ipaddress",
+      ["Нужно валидировать IPv4/IPv6-адреса, проверять принадлежность подсети CIDR или перебирать хосты.", "Объекты IPv4Address, IPv6Address, ip_network() и проверка вхождения через оператор `ip in net`.", "Работает с одиночными адресами и CIDR-сетями; для MAC-адресов и произвольных интервалов IP берите netaddr."],
+      ["You need to validate IPv4/IPv6 addresses, check CIDR subnet membership or iterate hosts.", "IPv4Address, IPv6Address, ip_network() objects and membership checks via `ip in net`.", "Covers single addresses and CIDR networks; reach for netaddr if you need MAC addresses or arbitrary IP spans."],
+      { since: "3.3" }],
+    ["operator",
+      ["В key-функциях sorted(), min(), max() и map() приходится писать однотипные медленные lambda.", "Быстрые C-функции itemgetter(), attrgetter(), methodcaller() и функциональные эквиваленты операторов (add, mul, xor).", "itemgetter('a', 'b') для нескольких ключей возвращает кортеж, а для одного — скалярное значение."],
+      ["Key functions in sorted(), min(), max() and map() get cluttered with repetitive slow lambdas.", "Fast C-backed itemgetter(), attrgetter(), methodcaller() and operator functions (add, mul, xor).", "itemgetter('a', 'b') returns a tuple for multiple keys, whereas a single key returns a scalar value."],
+      {}],
+    ["weakref",
+      ["Кэши, реестры подписчиков и графы объектов удерживают ссылки и мешают сборщику мусора освобождать память.", "Слабые ссылки ref(), словари WeakKeyDictionary / WeakValueDictionary и финализаторы weakref.finalize().", "Нельзя создать слабую ссылку на встроенные int, str, list или dict напрямую — только на пользовательские классы и объекты с __weakref__."],
+      ["Caches, observer registries and object graphs hold strong references that prevent garbage collection.", "Weak references via ref(), WeakKeyDictionary / WeakValueDictionary and weakref.finalize().", "Built-in int, str, list and dict do not support weak references directly — only custom classes or objects with __weakref__."],
+      {}],
+    ["builtins",
+      ["Нужно обратиться к встроенной функции или исключению, перекрытому локальным именем, или расширить область встроенных имён.", "Прямой доступ к builtins.open, builtins.len, базовым исключениям и интроспекция встроенного пространства имён.", "Не изменяйте атрибуты модуля builtins в библиотечном коде — это ломает весь процесс интерпретатора."],
+      ["You need to access a built-in function shadowed by a local name or inspect built-in symbols.", "Direct access to builtins.open, builtins.len, core exceptions and the built-in namespace.", "Never monkey-patch builtins attributes in library code — it affects the entire interpreter process."],
+      {}],
+    ["__future__",
+      ["Нужно включить поведение синтаксиса или типизации из будущих версий Python в текущем файле.", "Директива `from __future__ import annotations` для отложенных аннотаций без кавычек на старых версиях Python.", "Инструкция `from __future__ import ...` обязана стоять самой первой строкой кода в модуле (сразу после docstring)."],
+      ["You need syntax or typing behavior from newer Python releases inside an older codebase.", "`from __future__ import annotations` for postponed annotation evaluation without string quotes.", "`from __future__ import ...` must appear at the very top of the file right after the module docstring."],
+      {}],
+    ["__main__",
+      ["Нужно отличить прямой запуск скрипта от его импорта как модуля или описать точку входа пакета.", "Проверка `if __name__ == '__main__':` и файл `__main__.py` для запуска пакета через `python -m pkg`.", "Защита `if __name__ == '__main__':` критична при использовании multiprocessing на Windows и macOS."],
+      ["You need to distinguish direct script execution from module import or define a `python -m` entry point.", "The `if __name__ == '__main__':` guard and `__main__.py` for runnable packages.", "The `__main__` guard is mandatory when using multiprocessing on Windows and macOS."],
+      {}],
+    ["venv",
+      ["Установка пакетов в глобальный Python ломает системные утилиты и создаёт конфликты зависимостей между проектами.", "Создание изолированных виртуальных окружений командой `python -m venv .venv` без сторонних утилит.", "В повседневной разработке заметно уступает по скорости и удобству менеджеру uv (`uv venv` / `uv sync`)."],
+      ["Installing packages into global Python breaks system tools and causes dependency conflicts across projects.", "Creating isolated virtual environments via `python -m venv .venv` with zero external tools.", "For daily workflows, uv (`uv venv` / `uv sync`) is orders of magnitude faster and manages lockfiles too."],
+      { since: "3.3" }],
+    ["ensurepip",
+      ["В минимальных сборках Python или свежих окружениях может отсутствовать менеджер пакетов pip.", "Начальная установка встроенного в дистрибутив pip командой `python -m ensurepip --upgrade`.", "При использовании uv pip вообще не нужен — uv ставит пакеты напрямую без ensurepip."],
+      ["Minimal Python installations or bare environments may lack the pip package installer.", "Bootstrapping the bundled pip installer via `python -m ensurepip --upgrade`.", "When using uv, ensurepip and pip are unnecessary — uv installs packages directly."],
+      { since: "3.4" }],
+
+          ["mimetypes",
+      ["Веб-серверу или загрузчику нужно быстро определить Content-Type по имени файла без внешних библиотек.", "Сопоставление расширений файлов и MIME-типов через guess_type() и guess_extension().", "Смотрит только на суффикс имени файла и не проверяет содержимое — для проверки реальных байтов берите python-magic или filetype."],
+      ["A web server or uploader needs to map filenames to Content-Type headers with zero dependencies.", "Guessing MIME types and file extensions via guess_type() and guess_extension().", "Inspects only the filename suffix, not file bytes — use python-magic or filetype for content sniffing."],
+      {}],
+    ["unicodedata",
+      ["Строки с диакритикой, лигатурами или похожими символами не совпадают при обычном сравнении.", "Нормализация Unicode (normalize('NFC'/'NFKC', s)), проверка категорий символов (category) и поиск имён символов.", "Для полной транслитерации текста в URL-slug удобнее python-slugify, а для починки битых кодировок — ftfy."],
+      ["Strings with diacritics, ligatures or compatibility characters fail plain equality checks.", "Unicode normalization (normalize('NFC'/'NFKC', s)), character categories and character name lookups.", "For full transliteration into URL slugs use python-slugify; for fixing broken encodings use ftfy."],
+      {}],
+    ["codecs",
+      ["Нужно потоково перекодировать файлы или подключать нестандартные кодеки и обработчики ошибок кодирования.", "Потоковое чтение/запись в нужной кодировке (codecs.open), регистрация обработчиков ошибок (strict, ignore, replace).", "В современном Python для обычных текстовых файлов проще передавать `encoding='utf-8'` напрямую в встроенный open()."],
+      ["You need streaming transcoding or custom codec error handlers.", "Stream-based encoding/decoding via codecs.open() and error handlers (strict, ignore, replace).", "In modern Python, passing `encoding='utf-8'` directly to built-in open() is cleaner for regular files."],
+      {}],
+    ["encodings",
+      ["Интерпретатору Python нужна внутренняя таблица соответствия имён кодировок и их реализаций.", "Служебный пакет CPython, автоматически загружаемый при старте для поддержки UTF-8, ASCII, CP1251 и других кодировок.", "Напрямую в прикладном коде почти не импортируется — работайте через str.encode(), bytes.decode() и codecs."],
+      ["The Python runtime needs an internal registry mapping encoding names to codec implementations.", "Internal CPython package loaded automatically at startup to support UTF-8, ASCII, CP1251 and other encodings.", "Rarely imported directly in application code — use str.encode(), bytes.decode() and codecs instead."],
+      {}],
+    ["pickle",
+      ["Нужно быстро сохранить и восстановить произвольный граф Python-объектов в локальном кэше или между процессами.", "Встроенная бинарная сериализация Python-структур (dumps/loads) без описания схем.", "Никогда не десериализуйте pickle из недоверенных источников — формат позволяет выполнить произвольный код (RCE); для обмена данными берите json, msgspec или pydantic."],
+      ["You need to quickly save and restore arbitrary Python object graphs in a local cache or IPC.", "Built-in binary serialization of Python structures (dumps/loads) with zero schema boilerplate.", "Never unpickle untrusted data — pickle allows arbitrary code execution (RCE); use json, msgspec or pydantic for external data."],
+      {}],
+    ["struct",
+      ["Нужно упаковать или разобрать компактные бинарные заголовки, сетевые пакеты и форматы файлов по смещениям.", "Упаковка и распаковка примитивов C (pack, unpack, unpack_from) по форматным строкам с учётом endianness.", "На сложных вложенных протоколах форматные строки трудно читать — в таких случаях удобнее декларативный construct."],
+      ["You need to pack or unpack compact binary headers, network packets and file structures.", "Packing and unpacking C primitives (pack, unpack, unpack_from) via format strings with explicit endianness.", "Format strings get hard to read on deeply nested protocols — reach for declarative construct when schemas grow complex."],
+      {}],
+    ["statistics",
+      ["Нужно посчитать среднее, медиану, квантили или стандартное отклонение на небольшом списке чисел без NumPy.", "Базовая описательная статистика в прикладном коде: mean, fmean, median, quantiles, stdev, variance, correlation.", "На больших числовых массивах и матрицах уступает по скорости и возможностям связке numpy + scipy."],
+      ["You need mean, median, quantiles or standard deviation on small lists without pulling in NumPy.", "Core descriptive statistics in application code: mean, fmean, median, quantiles, stdev, variance, correlation.", "On large numeric arrays and matrices, numpy + scipy are orders of magnitude faster and richer."],
+      { since: "3.4" }],
+    ["array",
+      ["Обычный list хранит ссылки на объекты int/float и расходует много памяти на больших числовых буферах.", "Компактный одномерный массив однотипных C-примитивов ('i', 'f', 'd', 'B') с нулевыми зависимостями.", "Умеет только одномерные буферы без векторной математики — для матриц и вычислений берите numpy."],
+      ["A standard list stores object pointers and wastes memory on large numeric buffers.", "Compact 1D buffer of homogeneous C primitives ('i', 'f', 'd', 'B') with zero external dependencies.", "Supports 1D storage only with no vectorized math — use numpy for multi-dimensional arrays and operations."],
+      {}],
+    ["getpass",
+      ["При вводе пароля или API-ключа в терминале input() печатает символы на экран открытым текстом.", "Скрытый запрос секрета в консоли (getpass.getpass) без эха символов и получение имени пользователя (getuser).", "Только запрашивает ввод в текущей сессии и не сохраняет секрет — для хранения в связке ключей ОС используйте keyring."],
+      ["Prompting for passwords or API keys with input() echoes characters in plain text on screen.", "Hidden terminal secret input via getpass.getpass() and current login lookup via getuser().", "Only reads input for the current session without persisting it — use keyring to store secrets in the OS vault."],
+      {}],
+    ["pdb",
+      ["Принтов недостаточно, чтобы разобраться в состоянии переменных и пошагово пройти выполнение скрипта.", "Встроенный интерактивный консольный отладчик (вызывается через встроенную функцию breakpoint()).", "В терминале удобнее обёртка ipdb с подсветкой и автодополнением, а для отладки из IDE используйте debugpy."],
+      ["Print debugging falls short when inspecting state and stepping through execution line by line.", "Built-in interactive console debugger triggered via the built-in breakpoint() function.", "In terminals ipdb adds syntax highlighting and tab completion, while debugpy powers IDE debugging."],
+      {}],
+    ["bdb",
+      ["Нужно написать собственный кастомный отладчик, трассировщик или песочницу с точками останова.", "Базовый каркас отладчика CPython (класс Bdb), на котором построен стандартный pdb.", "В прикладной разработке напрямую почти не используется — для отладки запускайте pdb, ipdb или debugpy."],
+      ["You need to build a custom debugger, execution tracer or breakpoint-driven tool.", "CPython's base debugger framework (the Bdb class) on which stdlib pdb is built.", "Rarely used directly in application code — use pdb, ipdb or debugpy for debugging."],
+      {}],
+    ["profiling",
+      ["Инструменты профилирования в stdlib раньше были разбросаны по cProfile, profile и pstats.", "Единый пакет профилирования Python 3.15, объединяющий детерминированный tracing и сэмплирующий профайлер Tachyon.", "Появился только в Python 3.15; для профилирования продакшен-процессов без перезапуска по-прежнему удобен внешний py-spy."],
+      ["Stdlib profiling tools used to be split across cProfile, profile and pstats.", "Unified Python 3.15 profiling package combining deterministic tracing and the Tachyon sampling profiler.", "Introduced in Python 3.15; for attaching to live production processes without restarts, py-spy remains handy."],
+      { since: "3.15" }],
+    ["timeit",
+      ["Ручные замеры через time.time() в цикле дают шумные результаты из-за накладных расходов и сборки мусора.", "Быстрые микробенчмарки выражений и функций через timeit.timeit() и `python -m timeit`.", "Запускает код в текущем процессе; для строгих статистически воспроизводимых замеров в изолированных процессах берите pyperf."],
+      ["Manual timing loops around time.time() are noisy due to loop overhead and garbage collection.", "Quick micro-benchmarks for snippets and functions via timeit.timeit() and `python -m timeit`.", "Runs in-process; for rigorous, statistically sound benchmarks across isolated processes use pyperf."],
+      {}],
+    ["tracemalloc",
+      ["Приложение постепенно ест всё больше RAM, и непонятно, какие строки Python-кода удерживают объекты.", "Снимки выделенной памяти Python (take_snapshot) и сравнение прироста по файлам и номерам строк.", "Видит только аллокации самого Python и не отслеживает утечки внутри нативных C/C++-расширений (для этого нужен memray)."],
+      ["An application's RAM usage keeps climbing and you need to pinpoint which Python lines allocate objects.", "Taking Python memory snapshots (take_snapshot) and diffing allocations by file and line number.", "Tracks Python-level allocations only and misses native C/C++ extension memory (use memray for native leaks)."],
+      { since: "3.4" }],
+    ["pstats",
+      ["Сырые бинарные дампы профайлера нужно отсортировать по суммарному или собственному времени и отфильтровать по модулям.", "Загрузка, сортировка (sort_stats) и текстовый вывод статистики профилирования из файлов .prof.", "Для визуального разбора глубоких деревьев вызовов удобнее открыть дамп в snakeviz или tuna."],
+      ["Raw profiler dumps need to be sorted by cumulative or self time and filtered by module.", "Loading, sorting (sort_stats) and printing text reports from saved .prof files.", "For visual exploration of deep call trees, open the dump in snakeviz or tuna."],
+      {}],
+
+          ["profile",
+      ["Нужен профайлер на чистом Python без C-расширений, который легко расширить подклассированием.", "Учебная интроспекция и кастомные хуки профилирования, когда нельзя использовать C-модули.", "Вносит огромные накладные расходы и искажает время мелких функций — в продакшене и обычной работе берите profiling / cProfile или py-spy."],
+      ["You need a pure-Python profiler with no C extensions that is easy to subclass.", "Educational inspection and custom profiling hooks where C extensions cannot be used.", "Adds heavy overhead that skews short function timings — use profiling / cProfile or py-spy in real workloads."],
+      {}],
+    ["pprint",
+      ["Обычный print() выводит глубоко вложенные словари и списки в одну нечитаемую строку.", "Аккуратное форматирование вложенных структур с отступами и ограничением глубины (pprint, pformat).", "Не поддерживает цвета и подсветку синтаксиса — для наглядного вывода в терминале гораздо удобнее rich.pretty.pprint."],
+      ["Plain print() dumps deeply nested dicts and lists onto a single unreadable line.", "Indented, width-aware formatting of nested data structures (pprint, pformat).", "Lacks colors and syntax highlighting — rich.pretty.pprint is far nicer for terminal inspection."],
+      {}],
+    ["textwrap",
+      ["Многострочные тройные кавычки внутри функций тащат лишние отступы слева, а длинные абзацы вылезают за ширину экрана.", "Очистка отступов в многострочных строках (dedent), перенос строк по ширине (wrap, fill) и обрезка текста (shorten).", "Работает только с простым текстом без учёта ANSI-кодов цвета — для цветных строк и таблиц используйте rich."],
+      ["Triple-quoted strings inside functions carry extra leading indentation, and long paragraphs overflow screen width.", "Stripping common indentation (dedent), line wrapping (wrap, fill) and truncation (shorten).", "Plain-text only without ANSI escape awareness — use rich for styled console text and tables."],
+      {}],
+    ["reprlib",
+      ["Вывод repr() для огромного списка или рекурсивного словаря в логах может занять мегабайты текста.", "Безопасное усечение строкового представления больших и вложенных коллекций (reprlib.repr) и декоратор @recursive_repr.", "В пользовательских классах на Python 3.7+ стандартный @dataclass уже защищён от бесконечной рекурсии в __repr__."],
+      ["Calling repr() on a huge list or self-referential dict in logs can dump megabytes of text.", "Bounded, truncated representations of large/nested containers (reprlib.repr) and @recursive_repr.", "On Python 3.7+, standard @dataclass already guards __repr__ against self-referential recursion."],
+      {}],
+    ["shlex",
+      ["Разбор командной строки через str.split() ломается на кавычках и пробелах внутри путей.", "Токенизация строк в синтаксисе POSIX-оболочки (shlex.split) и безопасное экранирование аргументов (shlex.quote).", "Ориентирован на правила Unix-оболочек (sh/bash) и не повторяет правила экранирования cmd.exe на Windows."],
+      ["Splitting shell command strings with str.split() breaks on quoted arguments and spaces in paths.", "POSIX shell-style tokenization (shlex.split) and safe argument quoting (shlex.quote).", "Follows Unix shell (sh/bash) quoting rules rather than Windows cmd.exe escaping."],
+      {}],
+    ["fnmatch",
+      ["Нужно проверить, подходит ли имя файла под простую маску с `*` и `?`, без обхода каталогов.", "Сопоставление строк со стандартными шаблонами оболочки (fnmatch, fnmatchcase, filter) в памяти.", "Не поддерживает рекурсивный `**` и исключения `!pattern` — для расширенных масок используйте wcmatch."],
+      ["You need to test whether a filename string matches a simple `*` / `?` wildcard without scanning disk.", "In-memory shell wildcard matching via fnmatch(), fnmatchcase() and filter().", "Does not support recursive `**` or `!pattern` negations — use wcmatch for extended globs."],
+      {}],
+    ["difflib",
+      ["Нужно сравнить две версии текста, показать построчный unified diff или найти похожие слова без внешних пакетов.", "Генерация diff-патчей (unified_diff, ndiff), сравнение последовательностей (SequenceMatcher) и get_close_matches().", "SequenceMatcher работает за квадратичное время на длинных текстах — для быстрого нечёткого поиска по большим спискам берите rapidfuzz."],
+      ["You need line-by-line text diffs or basic fuzzy string suggestions with zero third-party packages.", "Generating unified_diff / ndiff patches, SequenceMatcher comparisons and get_close_matches().", "SequenceMatcher scales quadratically on long inputs — use rapidfuzz for fast fuzzy search over large lists."],
+      {}],
+    ["heapq",
+      ["При каждом добавлении элемента пересортировывать список ради поиска минимума слишком дорого.", "Очередь с приоритетами (min-куча поверх обычного list): heappush, heappop, nlargest, nsmallest за O(log n).", "Реализует только min-кучу (для max-кучи нужно инвертировать ключ), а для произвольного удаления/поиска по порядку удобнее sortedcontainers."],
+      ["Re-sorting a list on every insertion just to pop the smallest item is too slow.", "In-place min-heap priority queues on top of list: heappush, heappop, nlargest, nsmallest in O(log n).", "Min-heap only (negate keys for max-heap); for arbitrary sorted lookup/deletion use sortedcontainers."],
+      {}],
+    ["bisect",
+      ["Линейный поиск порога или точки вставки в отсортированном списке занимает O(n).", "Двоичный поиск (bisect_left, bisect_right) и вставка с сохранением порядка (insort) за O(log n).", "Сама вставка insort() в обычный list всё равно сдвигает хвост за O(n) — на больших коллекциях берите sortedcontainers.SortedList."],
+      ["Linear scans for thresholds or insertion points in a sorted list take O(n) time.", "Binary search (bisect_left, bisect_right) and ordered insertion (insort) in O(log n) lookups.", "insort() on a Python list still shifts trailing elements in O(n) — use sortedcontainers.SortedList for large collections."],
+      {}],
+    ["ctypes",
+      ["Нужно вызвать функцию из готовой системной библиотеки (.so, .dll, .dylib) или Win32 API без компиляции расширений.", "Прямая загрузка разделяемых библиотек (CDLL, WinDLL) и описание структур C (Structure) из чистого Python.", "Ошибки в типах аргументов или указателях приводят к немедленному segfault — для сложных C-заголовков безопаснее cffi."],
+      ["You need to call functions in an existing shared library (.so, .dll, .dylib) or Win32 API without compiling C.", "Loading shared libraries (CDLL, WinDLL) and declaring C structs in pure Python.", "Wrong argument types or pointers cause immediate segfaults — cffi is safer for complex C headers."],
+      {}],
+    ["mmap",
+      ["Построчное чтение многогигабайтных файлов через read() создаёт лишние копии буферов в памяти.", "Отображение файла в адресное пространство процесса как изменяемого буфера байтов (slice, find, regex).", "Размер файла должен быть больше нуля, а при изменении размера файла другим процессом возможны ошибки доступа."],
+      ["Reading multi-gigabyte files via read() incurs extra buffer copies in user space.", "Memory-mapping files as byte buffers supporting slicing, find() and regex searches.", "Files must be non-empty, and external truncation while mapped can trigger bus errors."],
+      {}],
+    ["atexit",
+      ["При нормальном завершении скрипта нужно закрыть соединения, сбросить буферы или удалить временные ресурсы.", "Регистрация функций очистки (atexit.register), выполняемых в обратном порядке при штатном выходе Python.", "Не срабатывает при жёстком убийстве процесса (SIGKILL), вызове os._exit() или фатальном падении C-расширения."],
+      ["On normal script exit you need to flush buffers, close handles or clean up temporary state.", "Registering cleanup callbacks (atexit.register) executed in LIFO order on clean interpreter shutdown.", "Does not run on SIGKILL, os._exit() or fatal C-level crashes."],
+      {}],
+    ["gc",
+      ["Подсчёт ссылок не освобождает объекты с циклическими ссылками, и нужно диагностировать утечки памяти.", "Управление сборщиком циклических ссылок (collect, disable/enable), просмотр поколений и поиск удерживающих ссылок (get_referrers).", "Отключение gc.disable() ускоряет короткие скрипты с массой аллокаций, но при наличии циклов приведёт к росту памяти."],
+      ["Reference counting cannot reclaim reference cycles, and you need to diagnose retained objects.", "Controlling the cyclic garbage collector (collect, disable/enable) and inspecting object graphs (get_referrers).", "Calling gc.disable() can speed up short allocation-heavy runs, but leaks memory if reference cycles exist."],
+      {}],
+    ["faulthandler",
+      ["При падении C-расширения (Segmentation fault) или зависании потоков обычный Python-трейсбек не выводится.", "Аварийный дамп стека всех потоков при SIGSEGV/SIGABRT (faulthandler.enable()) и по таймауту (dump_traceback_later).", "Включайте faulthandler.enable() при старте сервисов с нативными библиотеками (NumPy, PyTorch, C-драйверы БД)."],
+      ["When a C extension segfaults or threads deadlock, Python prints no standard traceback.", "Dumping stack traces of all threads on SIGSEGV/SIGABRT (faulthandler.enable()) or watchdogs (dump_traceback_later).", "Enable faulthandler.enable() at startup in services using native libraries (NumPy, PyTorch, C DB drivers)."],
+      { since: "3.3" }],
+    ["ast",
+      ["Разбирать код Python регулярными выражениями хрупко, а eval() на пользовательском выражении небезопасен.", "Разбор исходного кода в абстрактное синтаксическое дерево (ast.parse), безопасный разбор литералов (literal_eval) и обход (NodeVisitor).", "При обратном преобразовании ast.unparse() теряет комментарии — для lossless-рефакторинга берите libcst."],
+      ["Parsing Python code with regexes is fragile, and eval() on untrusted expressions is unsafe.", "Parsing source into an AST (ast.parse), safe literal parsing (literal_eval) and tree visitors (NodeVisitor).", "ast.unparse() strips comments — use libcst when rewriting source code losslessly."],
+      {}],
+
+          ["tokenize",
+      ["Модуль ast отбрасывает комментарии, пробелы и переводы строк, а для подсветки или линтера нужен поток лексем.", "Лексический разбор исходного кода Python в поток TokenInfo с точными координатами строк и столбцов.", "Для высокоуровневого рефакторинга с сохранением форматирования проще использовать libcst."],
+      ["Stdlib ast discards comments, whitespace and newlines, whereas linters and formatters need lexical tokens.", "Lexical tokenization of Python source into TokenInfo streams with exact line/column coordinates.", "For high-level source rewriting that preserves formatting, libcst is usually easier to work with."],
+      {}],
+    ["annotationlib",
+      ["Отложенное вычисление аннотаций типов (PEP 649 / PEP 749) требует безопасного способа читать аннотации в рантайме.", "Интроспекция аннотаций в форматах VALUE, FORWARDREF и STRING через get_annotations() в Python 3.14+.", "Появился в Python 3.14; для поддержки более старых версий используйте typing_extensions.get_annotations()."],
+      ["Deferred evaluation of type annotations (PEP 649 / PEP 749) needs a safe runtime inspection API.", "Inspecting annotations in VALUE, FORWARDREF and STRING formats via get_annotations() in Python 3.14+.", "Introduced in Python 3.14; use typing_extensions.get_annotations() when supporting older Python versions."],
+      { since: "3.14" }],
+    ["dis",
+      ["Непонятно, во какие именно инструкции CPython компилируется выражение и почему один вариант кода быстрее другого.", "Дизассемблирование байткода функций, генераторов и модулей через dis.dis() с привязкой к строкам исходника.", "Инструкции байткода (особенно с адаптивной специализацией) меняются между минорными версиями CPython."],
+      ["You want to see which CPython bytecode instructions an expression compiles to and why one variant runs faster.", "Disassembling functions, generators and modules via dis.dis() mapped back to source lines.", "Bytecode opcodes (especially adaptive specialized instructions) change across minor CPython releases."],
+      {}],
+    ["keyword",
+      ["В генераторах кода и валидаторах идентификаторов нужно проверить, не является ли строка зарезервированным словом Python.", "Проверка iskeyword(), issoftkeyword() (match, case, type, _) и списки kwlist / softkwlist.", "Обычный str.isidentifier() возвращает True даже для 'class' и 'for' — обязательно проверяйте в паре с keyword.iskeyword()."],
+      ["Code generators and identifier validators must check whether a string is a reserved Python keyword.", "Checking iskeyword(), issoftkeyword() (match, case, type, _) and inspecting kwlist / softkwlist.", "str.isidentifier() returns True for 'class' and 'for' — always pair it with `not keyword.iskeyword()`."],
+      {}],
+    ["token",
+      ["При работе с лексерами и библиотекой tokenize нужны числовые константы типов токенов.", "Именованные константы (NAME, NUMBER, STRING, OP, INDENT, DEDENT, NEWLINE) и словарь tok_name.", "В прикладном коде напрямую почти не используется — обычно импортируется вместе с tokenize."],
+      ["Working with lexers and tokenize requires numeric token type constants.", "Named constants (NAME, NUMBER, STRING, OP, INDENT, DEDENT, NEWLINE) and the tok_name mapping.", "Rarely used directly in application code — typically imported alongside tokenize."],
+      {}],
+    ["symtable",
+      ["Нужно узнать, какие имена внутри функции являются локальными, глобальными, свободными (замыкания) или неиспользуемыми.", "Анализ таблиц символов компилятора CPython (symtable.symtable) для статических анализаторов и IDE.", "Низкоуровневый API компилятора — для большинства задач анализа кода удобнее ast или ruff."],
+      ["You need to inspect whether names inside a scope are local, global, free (closures) or referenced.", "Inspecting CPython compiler symbol tables (symtable.symtable) for static analyzers and tools.", "Low-level compiler API — ast or ruff are more convenient for most code analysis tasks."],
+      {}],
+    ["pyclbr",
+      ["Нужно быстро получить список классов и функций верхнего уровня в Python-файле без его импорта и выполнения.", "Лёгкий просмотр дерева определений (readmodule, readmodule_ex) через tokenize без запуска кода модуля.", "Не строит полный AST и не видит динамически создаваемые атрибуты — для глубокого анализа используйте ast."],
+      ["You need a quick outline of top-level classes and functions in a Python file without executing it.", "Lightweight class/function browser (readmodule, readmodule_ex) powered by tokenize without importing the module.", "Does not build a full AST or trace dynamic attributes — use ast for deeper inspection."],
+      {}],
+    ["email",
+      ["Нужно собрать письмо с вложениями и HTML-альтернативой или разобрать сложную MIME-структуру.", "Современный API email.message.EmailMessage для создания писем и email.policy.default для парсинга.", "Используйте современный класс EmailMessage (Python 3.6+) вместо устаревшего legacy API MIMEText/MIMEMultipart."],
+      ["You need to compose emails with attachments and HTML alternatives or parse complex MIME trees.", "The modern email.message.EmailMessage API for composing and email.policy.default for parsing.", "Prefer the modern EmailMessage class (Python 3.6+) over the legacy MIMEText/MIMEMultipart API."],
+      {}],
+    ["smtplib",
+      ["Нужно отправить электронное письмо через SMTP-сервер из синхронного скрипта без сторонних зависимостей.", "Подключение к SMTP (SMTP / SMTP_SSL), аутентификация login(), starttls() и отправка через send_message().", "Блокирует поток на время сетевого обмена — для async-приложений используйте aiosmtplib."],
+      ["You need to send email via an SMTP server from a synchronous script with zero external dependencies.", "Connecting via SMTP / SMTP_SSL, starttls(), login() and sending EmailMessage via send_message().", "Blocks the thread during network I/O — reach for aiosmtplib in async applications."],
+      {}],
+    ["imaplib",
+      ["Нужно подключиться к почтовому ящику по IMAP из изолированного скрипта без установки внешних пакетов.", "Низкоуровневые IMAP4 / IMAP4_SSL сессии, выбор папок и поиск писем по протоколу IMAP.", "Возвращает сырые кортежи байтов и требует знания команд протокола — в прикладном коде гораздо удобнее imap-tools."],
+      ["You need to read a mailbox over IMAP in a standalone script with no third-party packages.", "Low-level IMAP4 / IMAP4_SSL sessions, folder selection and protocol-level message search.", "Returns raw byte tuples and exposes low-level IMAP commands — imap-tools is much nicer in app code."],
+      {}],
+    ["poplib",
+      ["Требуется забрать письма со старого почтового сервера, поддерживающего только протокол POP3.", "Синхронные клиенты POP3 и POP3_SSL для скачивания и удаления сообщений из почтового ящика.", "Протокол POP3 устарел и не поддерживает синхронизацию папок и флагов — везде, где возможно, используйте IMAP."],
+      ["You need to fetch messages from a legacy mail server that only exposes POP3.", "Synchronous POP3 and POP3_SSL clients for downloading and deleting mailbox messages.", "POP3 is legacy and lacks folder/flag synchronization — prefer IMAP whenever supported."],
+      {}],
+    ["mailbox",
+      ["Нужно прочитать, отфильтровать или конвертировать локальные архивы почты в форматах mbox, Maildir, MH или Babyl.", "Работа с локальными почтовыми хранилищами как со словарями писем (mbox, Maildir) без почтового сервера.", "При записи в общий mbox-файл обязательно используйте блокировки (lock/unlock), чтобы не повредить архив."],
+      ["You need to read, filter or convert local mail archives in mbox, Maildir, MH or Babyl formats.", "Accessing on-disk mail stores as dictionary-like collections (mbox, Maildir) without a mail server.", "Always call lock()/unlock() when modifying shared mbox files to prevent archive corruption."],
+      {}],
+    ["quopri",
+      ["В заголовках и теле старых писем встречаются строки в кодировке Quoted-Printable (вида `=D0=9F=D1=80=D0=B8...`).", "Кодирование и декодирование байтов в формат MIME Quoted-Printable (encodestring, decodestring).", "При разборе писем через email.message.EmailMessage декодирование выполняется автоматически."],
+      ["Email headers and bodies often contain MIME Quoted-Printable sequences like `=D0=9F=D1=80=D0=B8...`.", "Encoding and decoding bytes in MIME Quoted-Printable format (encodestring, decodestring).", "When parsing messages via email.message.EmailMessage, decoding is handled automatically."],
+      {}],
+    ["gettext",
+      ["Интерфейс CLI или локального приложения нужно перевести на несколько языков по стандартным каталогам .po/.mo.", "Классическая интернационализация GNU gettext: функции _(), ngettext() для множественных чисел и загрузка .mo-файлов.", "Для форматирования дат, валют и чисел по локалям используйте Babel, а для сложной грамматики — fluent.runtime."],
+      ["A CLI or local application needs multi-language translation backed by standard .po/.mo catalogs.", "Classic GNU gettext i18n: _(), ngettext() for plurals and loading compiled .mo message catalogs.", "Pair with Babel for locale-aware dates/currencies/numbers, or fluent.runtime for complex grammar rules."],
+      {}],
+    ["locale",
+      ["Нужно узнать системную локаль пользователя или отформатировать числа и даты по правилам текущей ОС.", "Чтение системных настроек локали (getlocale, getpreferredencoding) и локализованное форматирование.", "setlocale() меняет глобальное состояние всего процесса и не потокобезопасен — в веб-сервисах берите Babel."],
+      ["You need the user's system locale or OS-native number and date formatting.", "Inspecting system locale settings (getlocale, getpreferredencoding) and locale-aware formatting.", "setlocale() mutates process-wide state and is not thread-safe — use Babel in multi-user web services."],
+      {}],
+
+          ["selectors",
+      ["Низкоуровневый select неудобен и плохо масштабируется на большом числе открытых сетевых сокетов.", "Кроссплатформенная обёртка (DefaultSelector) над epoll (Linux), kqueue (macOS/BSD) и IOCP/select (Windows).", "В прикладном коде вместо ручного цикла опроса сокетов обычно берут высокоуровневые asyncio или anyio."],
+      ["Raw select is clunky and scales poorly when watching large numbers of sockets.", "Cross-platform wrapper (DefaultSelector) over epoll (Linux), kqueue (macOS/BSD) and Windows polling.", "In application code, prefer high-level asyncio or anyio over writing a manual selector loop."],
+      { since: "3.4" }],
+    ["select",
+      ["Нужен прямой доступ к системным вызовам select(), poll(), epoll() или kqueue() для неблокирующего ввода-вывода.", "Интеграция с низкоуровневыми файловыми дескрипторами ОС и кастомными циклами событий.", "На Windows select.select() работает только с сокетами и не принимает обычные файловые дескрипторы или каналы."],
+      ["You need direct access to OS select(), poll(), epoll() or kqueue() syscalls for non-blocking I/O.", "Integrating low-level OS file descriptors and custom event loops.", "On Windows, select.select() works only on sockets and cannot poll regular files or pipes."],
+      {}],
+    ["binascii",
+      ["Нужно быстро перевести сырые байты в шестнадцатеричную строку (hex), обратно или посчитать контрольную сумму CRC32.", "Функции hexlify(), unhexlify(), b2a_base64() и crc32() на C.", "Для обычного hex в современном Python удобнее методы байтов `data.hex()` и `bytes.fromhex(s)`."],
+      ["You need fast conversion between raw bytes and hex strings or CRC32 checksums.", "C-backed hexlify(), unhexlify(), b2a_base64() and crc32() helpers.", "For plain hex conversions in modern Python, `data.hex()` and `bytes.fromhex(s)` are even more concise."],
+      {}],
+    ["sysconfig",
+      ["Сборочным инструментам и диагностике нужно узнать пути установки пакетов (purelib/platlib), заголовков C и флаги компиляции Python.", "Чтение схемы путей (get_paths, get_path) и переменных конфигурации сборки (get_config_var).", "Заменяет устаревший и удалённый модуль distutils.sysconfig."],
+      ["Build tools and diagnostics need site-packages paths (purelib/platlib), C include dirs and Python build flags.", "Querying install path schemes (get_paths, get_path) and build variables (get_config_var).", "Replaces the deprecated and removed distutils.sysconfig module."],
+      { since: "3.2" }],
+    ["site",
+      ["Интерпретатору при старте нужно автоматически подключить каталоги site-packages и обработать .pth-файлы.", "Служебный модуль инициализации sys.path; полезен для просмотра пользовательского каталога пакетов (getusersitepackages).", "Флаг запуска `python -S` отключает импорт site для ускорения старта изолированных системных скриптов."],
+      ["The interpreter needs to populate site-packages and process .pth files automatically at startup.", "Startup sys.path initialization module; useful for inspecting site-packages paths (getusersitepackages).", "Running `python -S` skips site initialization to speed up isolated system scripts."],
+      {}],
+    ["runpy",
+      ["Нужно программно запустить модуль или пакет Python так же, как это делает флаг командной строки `python -m`.", "Функции run_module() и run_path() для реализации CLI-запускателей, профайлеров и тестовых раннеров.", "Выполняет код модуля в текущем процессе — учитывайте побочные эффекты на уровне модуля при повторном запуске."],
+      ["You need to execute a Python module or script path programmatically just like `python -m`.", "Functions run_module() and run_path() for building CLI launchers, profilers and test runners.", "Executes module code inside the current process — mind top-level side effects on repeated runs."],
+      {}],
+    ["pkgutil",
+      ["Плагинной системе нужно найти все подмодули внутри пакета или прочитать данные из пакета.", "Обход подмодулей и пакетов через iter_modules() и walk_packages().", "Для чтения файлов данных внутри установленных пакетов в современном коде используйте importlib.resources.files()."],
+      ["A plugin system needs to discover all submodules inside a package namespace.", "Walking submodules and subpackages via iter_modules() and walk_packages().", "For reading package data files in modern Python, prefer importlib.resources.files() over pkgutil.get_data()."],
+      {}],
+    ["compileall",
+      ["При сборке Docker-образа или системного пакета нужно заранее скомпилировать все .py-файлы в байткод .pyc.", "Массовая рекурсивная компиляция каталогов (`python -m compileall`) для ускорения первого запуска приложения.", "Не скрывает исходный код от декомпиляции — служит только для ускорения старта и проверки синтаксиса."],
+      ["When building Docker images or system packages, you want to precompile all .py files into .pyc bytecode.", "Recursive directory bytecode compilation (`python -m compileall`) to speed up cold application startup.", "Does not protect source code from decompilation — meant strictly for startup speed and syntax checks."],
+      {}],
+    ["py_compile",
+      ["Нужно скомпилировать один конкретный файл исходника в .pyc или проверить его синтаксис без запуска.", "Точечная компиляция файла (py_compile.compile) в скриптах сборки и установщиках.", "Для обработки целых папок удобнее compileall.compile_dir()."],
+      ["You need to compile a single source file into .pyc bytecode or check its syntax without executing it.", "Single-file bytecode compilation (py_compile.compile) inside build scripts and installers.", "For whole directory trees, use compileall.compile_dir() instead."],
+      {}],
+    ["zipimport",
+      ["Нужно импортировать Python-модули напрямую из .zip-архива без предварительной распаковки на диск.", "Встроенный загрузчик zipimporter, на котором работают исполняемые архивы zipapp, pex и shiv.", "Не умеет загружать скомпилированные C-расширения (.so/.pyd) напрямую из архива — для них нужна распаковка во временную папку."],
+      ["You need to import Python modules directly from a .zip archive without extracting them to disk first.", "Built-in zipimporter loader powering executable zipapp, pex and shiv bundles.", "Cannot load native C extension modules (.so/.pyd) directly from inside a zip archive."],
+      {}],
+    ["stat",
+      ["При разборе результата os.stat() приходится использовать восьмеричные маски прав доступа и битовые флаги вручную.", "Читаемые константы прав (S_IRUSR, S_IWUSR, S_IXUSR), проверки типа файла (S_ISDIR, S_ISREG) и filemode().", "Для повседневной проверки файлов и папок проще методы Path.is_file(), Path.is_dir() и Path.chmod()."],
+      ["Inspecting os.stat() results manually requires raw octal permission masks and bitfields.", "Readable permission flags (S_IRUSR, S_IWUSR, S_IXUSR), type checks (S_ISDIR, S_ISREG) and filemode().", "For everyday filesystem checks, Path.is_file(), Path.is_dir() and Path.chmod() are simpler."],
+      {}],
+    ["filecmp",
+      ["В тестах и утилитах резервного копирования нужно быстро сравнить два файла или два дерева каталогов.", "Побайтовое сравнение файлов (cmp) и рекурсивный отчёт о различиях папок (dircmp).", "Не вычисляет построчный текстовый diff — для просмотра изменений внутри текстовых файлов берите difflib."],
+      ["Tests and backup scripts need a fast way to compare two files or two directory trees.", "Byte-level file comparison (cmp) and recursive directory diff reports (dircmp).", "Does not produce line-by-line text diffs — use difflib to inspect changes inside text files."],
+      {}],
+    ["fileinput",
+      ["CLI-утилите нужно последовательно читать строки из нескольких файлов из sys.argv или из stdin как единый поток.", "Удобный итератор fileinput.input() в стиле Unix-утилит grep/sed с поддержкой inplace-перезаписи.", "В новых CLI-инструментах на typer или click явный обход путей через pathlib обычно читается прозрачнее."],
+      ["A CLI filter needs to iterate lines across multiple files from sys.argv or stdin as a single stream.", "Unix grep/sed-style stream iteration via fileinput.input(), including optional in-place editing.", "In modern typer or click CLIs, explicit iteration over pathlib paths is usually easier to follow."],
+      {}],
+    ["linecache",
+      ["Инструментам диагностики и форматирования стектрейсов нужно мгновенно получать конкретную строку исходника по номеру.", "Кэшированное чтение строк Python-файлов (linecache.getline) без повторного открытия файла с диска.", "Держит прочитанные файлы в памяти до вызова clearcache() — не используйте для чтения огромных логов или данных."],
+      ["Diagnostic tools and traceback formatters need fast random access to source lines by line number.", "Cached line lookup for Python source files (linecache.getline) without reopening files repeatedly.", "Keeps file contents cached in memory until clearcache() — do not use it on huge logs or data files."],
+      {}],
+    ["ftplib",
+      ["Нужно скачать или загрузить файлы со старого FTP/FTPS-сервера без установки сторонних библиотек.", "Синхронные клиенты FTP и FTP_TLS (рекомендуется для шифрования) для работы с классическим FTP.", "Не поддерживает SFTP (протокол поверх SSH) — для SFTP используйте paramiko или asyncssh."],
+      ["You need to upload or download files from a legacy FTP/FTPS server with zero external dependencies.", "Synchronous FTP and FTP_TLS (preferred for encryption) clients for classic FTP servers.", "Does not support SFTP (SSH File Transfer Protocol) — use paramiko or asyncssh for SFTP."],
+      {}],
+
+          ["socketserver",
+      ["Писать цикл accept() и создание потоков или процессов для каждого TCP/UDP-клиента вручную громоздко.", "Готовый каркас синхронных сетевых серверов (TCPServer, UDPServer, ThreadingMixIn, ForkingMixIn).", "Не поддерживает async/await — для высоконагруженных сетевых серверов берите asyncio, anyio или uvicorn/granian."],
+      ["Writing accept() loops and spawning threads or processes per TCP/UDP client by hand is boilerplate-heavy.", "Synchronous network server framework (TCPServer, UDPServer, ThreadingMixIn, ForkingMixIn).", "Not async-aware — use asyncio, anyio or uvicorn/granian for high-concurrency network servers."],
+      {}],
+    ["wsgiref",
+      ["Для локальных тестов или проверки WSGI-совместимости фреймворка нужен эталонный HTTP-сервер без зависимостей.", "Эталонная реализация PEP 3333 (wsgiref.simple_server.make_server) и валидатор wsgiref.validate.", "Однопоточный и не рассчитан на нагрузку или недоверенный трафик — в продакшене используйте gunicorn или granian."],
+      ["Local testing and WSGI compliance checks need a zero-dependency reference HTTP server.", "Reference PEP 3333 implementation (wsgiref.simple_server.make_server) and wsgiref.validate.", "Single-threaded and not hardened for untrusted traffic — use gunicorn or granian in production."],
+      {}],
+    ["sched",
+      ["Нужно выполнить несколько отложенных задач в заданное время внутри простого однопоточного скрипта.", "Лёгкий планировщик событий (sched.scheduler) с поддержкой монотонных таймеров time.monotonic.", "Не умеет cron-расписания, фоновый запуск и сохранение задач при перезапуске — для этого нужен APScheduler."],
+      ["You need to run a handful of delayed tasks at scheduled times inside a simple single-threaded script.", "Lightweight event scheduler (sched.scheduler) supporting monotonic timers like time.monotonic.", "Lacks cron expressions, background workers and persistent job stores — use APScheduler for those."],
+      {}],
+    ["shelve",
+      ["Нужно сохранить словарь Python-объектов на диск между запусками скрипта без поднятия полноценной СУБД.", "Постоянное key-value хранилище со словарным интерфейсом поверх dbm и pickle.", "Использует pickle для значений (небезопасно для недоверенных файлов) и не поддерживает параллельную запись из нескольких процессов — для конкурентного кэша берите diskcache или sqlite3."],
+      ["You need to persist a dictionary of Python objects to disk across runs without a full database server.", "Persistent dict-like key-value storage built on top of dbm and pickle.", "Uses pickle for values (unsafe for untrusted files) and lacks multi-process write safety — use diskcache or sqlite3 for concurrent access."],
+      {}],
+    ["dbm",
+      ["Нужно простое локальное хранилище пар «байты → байты» (или «строка → строка») без SQL-схемы.", "Единый словарный интерфейс поверх встроенных движков dbm.sqlite3 (3.13+), dbm.gnu и dbm.ndbm.", "Хранит только ключи и значения в виде байтов/строк и не поддерживает вторичные индексы или сложные запросы."],
+      ["You need a simple local bytes-to-bytes key-value store with zero SQL schema boilerplate.", "Unified dict-like interface over dbm.sqlite3 (3.13+), dbm.gnu and dbm.ndbm backends.", "Stores only flat byte/string keys and values with no secondary indexes or complex queries."],
+      {}],
+    ["doctest",
+      ["Примеры кода в docstring со временем устаревают и перестают соответствовать реальному поведению функций.", "Автоматический запуск интерактивных `>>>` примеров из строк документации как тестов.", "Не подходит для сложных сценариев с фикстурами и параметризацией — в проектах удобнее запускать doctest через `pytest --doctest-modules`."],
+      ["Code examples inside docstrings drift out of sync with actual function behavior over time.", "Running interactive `>>>` sessions embedded in docstrings as automated tests.", "Awkward for complex fixtures and parametrization — run doctests via `pytest --doctest-modules` in real projects."],
+      {}],
+    ["cmd",
+      ["Для внутренней утилиты или отладочной консоли нужен построчный интерактивный интерпретатор команд.", "Базовый класс cmd.Cmd с циклом ввода (cmdloop), диспетчеризацией методов do_* и справкой help_*.", "Ограничен простым построчным вводом — для автодополнения, меню и подсветки берите prompt_toolkit."],
+      ["An internal tool or debug console needs a line-oriented interactive command interpreter.", "Base cmd.Cmd class providing a command loop (cmdloop), do_* dispatch and help_* docs.", "Limited to basic line-by-line input — use prompt_toolkit for completion menus and syntax styling."],
+      {}],
+    ["code",
+      ["В приложение нужно встроить интерактивную консоль Python для отладки или сценариев пользователя.", "Классы InteractiveInterpreter и InteractiveConsole (code.interact()) с доступом к локальному пространству имён.", "Не добавляет магии, историю и богатую интроспекцию — для продвинутого REPL используйте ipython или ptpython."],
+      ["An application needs an embedded interactive Python shell for live debugging or scripting.", "InteractiveInterpreter and InteractiveConsole (code.interact()) bound to a local namespace.", "Lacks magics, rich history and introspection — use ipython or ptpython for an enhanced REPL."],
+      {}],
+    ["rlcompleter",
+      ["В интерактивной консоли Python по нажатию Tab не хватает автодополнения имён переменных, модулей и атрибутов.", "Модуль автодополнения идентификаторов и атрибутов для readline (автоматически активируется в стандартном REPL).", "Работает только в связке с readline; для контекстного автодополнения с подсказками сигнатур лучше prompt_toolkit."],
+      ["An interactive Python shell needs Tab completion for variable names, modules and attributes.", "Identifier and attribute completer for readline (enabled automatically in Python's standard REPL).", "Requires readline support; for rich dropdown completion and signature hints use prompt_toolkit."],
+      {}],
+    ["codeop",
+      ["При написании своего REPL нужно понять, завершена ли многострочная конструкция (if/for/def) или нужно ждать следующую строку.", "Функция compile_command(), отличающая законченный блок кода от неполного ввода и настоящей синтаксической ошибки.", "Низкоуровневый строительный блок — в прикладных оболочках уже используется внутри модуля code."],
+      ["When building a custom REPL, you need to tell whether a multi-line block (if/for/def) is complete or awaits more input.", "compile_command() distinguishes complete statements from incomplete blocks and real syntax errors.", "Low-level building block — already handled for you by the higher-level code module."],
+      {}],
+    ["curses",
+      ["Нужно управлять позицией курсора, цветами и клавиатурой в терминале на Unix без сторонних пакетов.", "Обёртка над системной библиотекой ncurses для псевдографических консольных интерфейсов на Linux и macOS.", "Не входит в стандартную поставку Python на Windows (нужен пакет windows-curses), а для современных TUI гораздо удобнее textual."],
+      ["You need cursor positioning, colors and raw key handling in a Unix terminal with zero external packages.", "Bindings to the system ncurses library for terminal UIs on Linux and macOS.", "Not included in standard Windows Python builds (requires windows-curses), and textual is far nicer for modern TUIs."],
+      {}],
+    ["readline",
+      ["В консольном вводе через input() не работают стрелки истории команд, поиск Ctrl+R и автодополнение.", "Интеграция с GNU Readline или libedit для истории команд, привязок клавиш и автодополнения в Unix-терминалах.", "Недоступен на Windows из коробки; для кроссплатформенного интерактивного ввода берите prompt_toolkit."],
+      ["Line input via input() lacks command history arrows, Ctrl+R reverse search and tab completion.", "GNU Readline / libedit integration for history, keybindings and completion in Unix terminals.", "Not built into Windows Python; reach for prompt_toolkit for cross-platform interactive input."],
+      {}],
+    ["termios",
+      ["Для работы с последовательными портами или низкоуровневым режимом терминала нужно менять флаги tty POSIX.", "Прямое управление атрибутами терминала Unix (tcgetattr, tcsetattr, скорость бод, эхо и канонический режим).", "Работает только на POSIX-системах (Linux/macOS); для высокоуровневых сценариев удобнее tty или pexpect."],
+      ["Serial port I/O or low-level terminal control requires modifying POSIX tty flags directly.", "Direct Unix terminal attribute control (tcgetattr, tcsetattr, baud rates, echo and canonical mode).", "POSIX-only (Linux/macOS); prefer tty or pexpect for higher-level terminal control."],
+      {}],
+    ["pty",
+      ["Запущенная через subprocess программа определяет отсутствие терминала (isatty() == False) и меняет буферизацию или отключает вывод.", "Создание псевдотерминалов (pty.openpty, pty.fork) на Unix для обмана программ, требующих настоящий tty.", "Работает только на Unix-подобных ОС; для автоматизации интерактивных консольных утилит проще использовать pexpect."],
+      ["A child process detects a pipe (isatty() == False) and changes buffering or disables interactive prompts.", "Allocating pseudo-terminals (pty.openpty, pty.fork) on Unix for programs requiring a real tty.", "Unix-only; for automating interactive CLI tools, pexpect provides a much friendlier API."],
+      {}],
+    ["tty",
+      ["При чтении одиночных нажатий клавиш в терминале нужно переключить tty из построчного режима в посимвольный (raw/cbreak).", "Вспомогательные функции setraw() и setcbreak() поверх termios для посимвольного чтения с терминала.", "Работает только на POSIX и требует обязательно восстановить исходные настройки termios при выходе (обычно через try...finally)."],
+      ["Reading single keypresses in a terminal requires switching the tty from line-buffered mode to raw or cbreak mode.", "Helper functions setraw() and setcbreak() over termios for character-by-character terminal input.", "POSIX-only, and you must restore the original termios flags on exit (typically via try...finally)."],
+      {}],
+
+          ["fcntl",
+      ["На Linux и macOS нужно поставить рекомендательную блокировку на файл или вызвать системный ioctl/fcntl.", "Системные вызовы fcntl(), flock() и ioctl() на POSIX-системах для координации доступа к файлам и устройствам.", "Работает только на POSIX (на Windows отсутствует) — для переносимых файловых блокировок используйте filelock."],
+      ["On Linux and macOS you need advisory file locking or raw ioctl/fcntl system calls.", "POSIX fcntl(), flock() and ioctl() calls for coordinating file and device access.", "POSIX-only (unavailable on Windows) — use filelock for cross-platform file locks."],
+      {}],
+    ["winreg",
+      ["Утилите администрирования или установщику на Windows нужно читать или менять параметры системного реестра.", "Прямой доступ к веткам реестра Windows (HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE), ключам и значениям без сторонних библиотек.", "Доступен исключительно на Windows; при записи в HKLM требуются права администратора."],
+      ["A Windows admin utility or installer needs to read or update Windows Registry keys.", "Direct access to Windows Registry hives (HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE), keys and values with zero dependencies.", "Windows-only; writing to HKLM requires administrator privileges."],
+      {}],
+    ["resource",
+      ["На Unix-сервере нужно проверить пиковое потребление памяти (RSS) процесса или задать лимиты открытых файлов и CPU.", "Чтение статистики ресурсов (getrusage) и управление лимитами процесса (getrlimit, setrlimit, RLIMIT_NOFILE).", "Доступен только на Unix-подобных системах — для кроссплатформенного мониторинга памяти и CPU берите psutil."],
+      ["On a Unix server you need peak process memory (RSS) or to configure open-file and CPU limits.", "Reading resource usage (getrusage) and adjusting process limits (getrlimit, setrlimit, RLIMIT_NOFILE).", "Unix-only — reach for psutil for cross-platform memory and CPU monitoring."],
+      {}],
+    ["msvcrt",
+      ["На Windows нужен низкоуровневый доступ к консольному вводу без ожидания Enter, блокировкам файлов или режиму потоков CRT.", "Функции среды выполнения Microsoft Visual C++: kbhit(), getch(), locking() и setmode() на Windows.", "Доступен только на Windows; для кроссплатформенных блокировок файлов лучше filelock, а для TUI — prompt_toolkit."],
+      ["On Windows you need non-blocking console key reads, file locking or CRT stream mode control.", "Microsoft Visual C++ runtime helpers: kbhit(), getch(), locking() and setmode() on Windows.", "Windows-only; prefer filelock for portable file locks and prompt_toolkit for terminal UIs."],
+      {}],
+    ["posix",
+      ["Интерпретатору Python нужен прямой доступ к низкоуровневым системным вызовам ядра на Linux, macOS и BSD.", "Внутренний платформенный бэкенд POSIX, который автоматически реэкспортируется через переносимый модуль os.", "Не импортируйте posix напрямую в прикладном коде — используйте стандартный модуль os."],
+      ["The Python runtime needs direct bindings to low-level kernel syscalls on Linux, macOS and BSD.", "Internal POSIX platform backend automatically re-exported through the portable os module.", "Never import posix directly in application code — always import os instead."],
+      {}],
+    ["nt",
+      ["Интерпретатору Python на Windows нужен низкоуровневый слой вызова Win32 API для работы с файлами и процессами.", "Внутренний платформенный бэкенд Windows, автоматически подключаемый через стандартный модуль os.", "Не импортируйте nt напрямую в прикладном коде — работайте через переносимый модуль os."],
+      ["The Python runtime on Windows needs low-level Win32 syscall bindings for files and processes.", "Internal Windows platform backend automatically exposed through the standard os module.", "Never import nt directly in application code — use the portable os module instead."],
+      {}],
+    ["pwd",
+      ["На Unix-системе нужно получить UID, домашний каталог или командную оболочку пользователя по имени из /etc/passwd.", "Чтение записей базы пользователей Unix через getpwnam(), getpwuid() и getpwall().", "Доступен только на POSIX-системах; для получения пути домашнего каталога кроссплатформенно используйте Path.home()."],
+      ["On Unix you need to look up a user's UID, home directory or login shell from /etc/passwd.", "Querying the Unix user database via getpwnam(), getpwuid() and getpwall().", "POSIX-only; for cross-platform home directory lookups use Path.home() instead."],
+      {}],
+    ["grp",
+      ["Системному скрипту на Linux/macOS нужно проверить GID группы или список её участников из /etc/group.", "Поиск записей групп Unix через getgrnam(), getgrgid() и getgrall().", "Доступен только на POSIX-системах (на Windows отсутствует)."],
+      ["A system script on Linux/macOS needs to inspect group GIDs or member lists from /etc/group.", "Querying the Unix group database via getgrnam(), getgrgid() and getgrall().", "POSIX-only (unavailable on Windows)."],
+      {}],
+    ["syslog",
+      ["Демону или системной службе на Linux/Unix нужно отправлять события напрямую в системный журнал syslogd/journald.", "Прямая запись сообщений с уровнями приоритета (LOG_INFO, LOG_ERR) в локальный Unix syslog через openlog() и syslog().", "Работает только на Unix-системах и принимает только плоские строки — для структурных JSON-логов удобнее structlog."],
+      ["A Unix daemon or system service needs to emit messages directly to the local syslogd/journald daemon.", "Direct local syslog logging with priority levels (LOG_INFO, LOG_ERR) via openlog() and syslog().", "Unix-only and plain-text only — reach for structlog when you need structured JSON logs."],
+      {}],
+    ["xmlrpc",
+      ["Нужно интегрироваться с устаревшим сервисом по протоколу XML-RPC без установки сторонних пакетов.", "Встроенные клиент (xmlrpc.client.ServerProxy) и простой сервер (xmlrpc.server) для вызовов XML-RPC.", "XML-RPC многословен, не поддерживает стриминг и уступает современным REST/JSON (httpx) и gRPC (grpcio); не открывайте xmlrpc.server в публичную сеть без защиты от XML-бомб."],
+      ["You need to integrate with a legacy service speaking XML-RPC with zero third-party packages.", "Built-in XML-RPC client (xmlrpc.client.ServerProxy) and basic server (xmlrpc.server).", "XML-RPC is verbose and lacks streaming compared to REST/JSON (httpx) or gRPC (grpcio); never expose xmlrpc.server publicly without XML-bomb protections."],
+      {}],
+    ["webbrowser",
+      ["CLI-утилите (например, при OAuth-авторизации или просмотре локального отчёта) нужно открыть ссылку в браузере пользователя.", "Кроссплатформенный запуск браузера по умолчанию через webbrowser.open() и open_new_tab().", "На headless-серверах без графической среды вызов может открыть консольный браузер (lynx/w3m) или вернуть False."],
+      ["A CLI tool (such as OAuth login flows or local HTML reports) needs to open a URL in the user's browser.", "Cross-platform default browser launch via webbrowser.open() and open_new_tab().", "On headless servers without a GUI session it may launch a text browser or return False."],
+      {}],
+    ["zipapp",
+      ["Нужно упаковать небольшой многофайловый Python-скрипт на чистом stdlib в один исполняемый файл .pyz.", "Создание исполняемых zip-приложений с shebang через `python -m zipapp` и zipapp.create_archive().", "Не включает сторонние зависимости с PyPI и C-расширения — для сборки с зависимостями берите shiv или pex."],
+      ["You need to package a multi-file pure-stdlib Python script into a single executable .pyz file.", "Building executable zip apps with a shebang via `python -m zipapp` and zipapp.create_archive().", "Does not bundle third-party PyPI wheels or C extensions — use shiv or pex when dependencies are required."],
+      { since: "3.5" }],
+    ["modulefinder",
+      ["При сборке автономного дистрибутива нужно узнать полный список модулей, от которых зависит точка входа скрипта.", "Статический анализ импортов скрипта (ModuleFinder.run_script) и выявление отсутствующих модулей.", "Не видит динамические импорты через importlib.import_module() — для анализа архитектурных графов удобнее grimp."],
+      ["When packaging standalone distributions, you need the full set of modules imported by an entry script.", "Static import discovery (ModuleFinder.run_script) and reporting missing module dependencies.", "Does not trace dynamic importlib.import_module() calls — use grimp for architectural dependency graphs."],
+      {}],
+    ["cmath",
+      ["Обычный модуль math выбрасывает ValueError на квадратном корне из отрицательного числа и не работает с complex.", "Математические функции для комплексных чисел: phase, polar, rect, exp, log, sqrt, sin, cos.", "Работает со скалярными complex — для векторизованных массивов комплексных чисел используйте numpy."],
+      ["Stdlib math raises ValueError on negative square roots and does not accept complex numbers.", "Complex-number math helpers: phase, polar, rect, exp, log, sqrt, sin and cos.", "Operates on scalar complex values only — use numpy for vectorized complex arrays."],
+      {}],
+    ["numbers",
+      ["В библиотечном коде нужно проверить, является ли аргумент числом вообще (int, float, Decimal, Fraction, numpy.number).", "Абстрактная иерархия числовых базовых классов: Number, Complex, Real, Rational и Integral для isinstance().", "Содержит только ABC без реализации арифметики; проверяет номинальную/виртуальную регистрацию, а не наличие методов."],
+      ["Library code needs to check whether an argument is a numeric type (int, float, Decimal, Fraction, numpy.number).", "Abstract numeric tower base classes: Number, Complex, Real, Rational and Integral for isinstance() checks.", "Contains ABCs only with no arithmetic implementation; checks ABC registration rather than duck-typed methods."],
+      {}],
+
+          ["colorsys",
+      ["Нужно перевести цвет из RGB в HSV/HLS или обратно без установки графических пакетов.", "Базовая конвертация координат цвета (rgb_to_hsv, hsv_to_rgb, rgb_to_hls, hls_to_rgb) на числах в диапазоне 0.0–1.0.", "Не поддерживает перцептивные пространства OKLCH/Lab и цветовые профили — для современной работы с цветом берите coloraide."],
+      ["You need to convert colors between RGB and HSV/HLS with zero external packages.", "Basic color coordinate conversion (rgb_to_hsv, hsv_to_rgb, rgb_to_hls, hls_to_rgb) on 0.0–1.0 floats.", "Lacks perceptual color spaces like OKLCH/Lab — reach for coloraide for modern color manipulation."],
+      {}],
+    ["marshal",
+      ["Интерпретатору CPython нужно быстро читать и записывать скомпилированные объекты кода (code objects) в файлы .pyc.", "Служебная низкоуровневая сериализация внутренних примитивов Python (dumps/loads) для кеша байткода.", "Формат не гарантирует совместимость даже между минорными версиями Python и небезопасен на недоверенных данных — для обмена данными берите json или msgspec."],
+      ["CPython needs fast internal serialization of compiled code objects into .pyc files.", "Low-level internal serialization of primitive Python objects (dumps/loads) for bytecode caching.", "Format compatibility is not guaranteed across Python versions and is unsafe on untrusted input — use json or msgspec."],
+      {}],
+    ["netrc",
+      ["CLI-утилите или HTTP-клиенту нужно подхватить сохранённые логины и пароли для хостов из стандартного файла ~/.netrc.", "Чтение и разбор учётных записей (login, account, password) из файла .netrc через netrc.netrc().", "Файл хранит пароли открытым текстом и требует прав доступа 0600 на Unix — для безопасного хранения секретов в ОС используйте keyring."],
+      ["A CLI tool or HTTP client needs to read host credentials from the standard ~/.netrc file.", "Parsing host authenticators (login, account, password) from .netrc via netrc.netrc().", "Stores passwords in plain text (requiring 0600 permissions on Unix) — use keyring for OS-encrypted secret storage."],
+      {}],
+    ["tkinter",
+      ["Нужно быстро собрать простое окно с кнопками, полями ввода или диалогом выбора файла без установки зависимостей.", "Встроенная обёртка над Tcl/Tk (tkinter и стилизованные виджеты tkinter.ttk) из стандартной поставки Python.", "В минимальных Linux-сборках требует системного пакета python3-tk, а для сложных современных десктоп-интерфейсов лучше PySide6 или flet."],
+      ["You need a quick desktop window, form or file picker dialog with zero third-party installs.", "Built-in Tcl/Tk GUI bindings (tkinter and themed tkinter.ttk widgets) shipped with Python.", "Requires the system python3-tk package on minimal Linux builds; for rich modern desktop apps use PySide6 or flet."],
+      {}],
+    ["wave",
+      ["Нужно прочитать заголовок, частоту дискретизации или сырые PCM-сэмплы из простого .wav-файла без внешних библиотек.", "Чтение и запись несжатых аудиофайлов WAV (wave.open) в изолированных скриптах.", "Понимает только несжатый PCM WAV и не работает со сжатым WAV, FLAC, OGG или массивами NumPy — для этого берите soundfile."],
+      ["You need to inspect sample rates or read/write raw PCM frames in a .wav file with zero dependencies.", "Reading and writing uncompressed PCM WAV audio files (wave.open) in standalone scripts.", "Supports uncompressed PCM WAV only and lacks FLAC, OGG or NumPy array support — use soundfile for real audio pipelines."],
+      {}],
+    ["winsound",
+      ["Скрипту на Windows нужно подать системный звуковой сигнал или проиграть короткий WAV-файл без установки библиотек.", "Воспроизведение системных звуков Windows (MessageBeep) и аудиофайлов (PlaySound) из стандартной библиотеки.", "Доступен исключительно на Windows — для кроссплатформенного вывода звука используйте sounddevice."],
+      ["A Windows script needs to trigger a system alert beep or play a short WAV file with zero dependencies.", "Playing Windows system sounds (MessageBeep) and WAV files (PlaySound) from the stdlib.", "Windows-only — reach for sounddevice for cross-platform audio playback."],
+      {}],
+    ["pydoc",
+      ["Нужно быстро посмотреть справку по модулю или классу в терминале или поднять локальный сервер документации.", "Генерация текстовой и HTML-документации из docstring (`python -m pydoc` и встроенная функция help()).", "Не подходит для сборки полноценных сайтов документации с разделами и руководствами — для проектов используйте sphinx или mkdocs."],
+      ["You need quick module/class reference in the terminal or a local docstring server.", "Generating text and HTML reference pages from docstrings (`python -m pydoc` and built-in help()).", "Not meant for full project documentation sites with guides and navigation — use sphinx or mkdocs."],
+      {}],
+    ["pydoc_data",
+      ["Модулю pydoc и встроенной функции help() нужны готовые справочные таблицы по ключевым словам и темам Python.", "Служебный пакет данных стандартной библиотеки, содержащий тексты справки для help('topics') и help('keywords').", "В прикладном коде напрямую не импортируется — вызывается автоматически через pydoc и help()."],
+      ["Stdlib pydoc and built-in help() need bundled reference tables for Python keywords and topics.", "Internal stdlib data package holding reference text for help('topics') and help('keywords').", "Never imported directly in application code — consumed automatically by pydoc and help()."],
+      {}],
+    ["optparse",
+      ["Приходится поддерживать старый код эпохи Python 2, где аргументы командной строки разбирались до появления argparse.", "Устаревший парсер опций командной строки, сохранённый в stdlib ради обратной совместимости.", "Не добавляйте optparse в новые скрипты — в stdlib используйте argparse, а для удобных CLI — typer, click или cyclopts."],
+      ["You are maintaining legacy Python 2-era code that parsed CLI flags before argparse existed.", "Deprecated option parser kept in the standard library strictly for backwards compatibility.", "Do not use optparse in new code — use argparse in the stdlib or typer, click or cyclopts."],
+      {}],
+    ["getopt",
+      ["Нужно перенести старый скрипт с C-стилем разбора флагов (`-v`, `--output=file`) один в один.", "Минималистичный разбор коротких и длинных флагов командной строки в стиле функции C getopt().", "Не генерирует справку --help автоматически и не проверяет типы аргументов — берите argparse, click или typer."],
+      ["You need a 1-to-1 port of a legacy script using C-style `-v` / `--output=file` flag parsing.", "Minimalist command-line flag parser modeled after the C getopt() function.", "Does not auto-generate --help or validate argument types — use argparse, click or typer instead."],
+      {}],
+    ["idlelib",
+      ["На машине без интернета и сторонних редакторов нужен встроенный графический редактор и интерактивная оболочка Python.", "Внутренний пакет стандартной библиотеки, реализующий встроенную среду разработки IDLE на базе tkinter.", "В повседневной разработке уступает современным редакторам и инструментам вроде ruff и basedpyright."],
+      ["On an offline machine without third-party editors, you need a built-in GUI editor and Python shell.", "Internal stdlib package implementing Python's bundled IDLE editor on top of tkinter.", "For day-to-day development, modern editors paired with ruff and basedpyright are far more capable."],
+      {}],
+    ["turtle",
+      ["Для обучения детей и новичков программированию нужна наглядная графика с мгновенной обратной связью.", "Встроенная черепашья графика поверх tkinter для рисования фигур, фракталов и простых анимаций.", "Не рассчитан на реальные игры и высокую частоту кадров — для 2D-игр берите pygame-ce."],
+      ["Teaching beginners programming fundamentals benefits from visual graphics with immediate feedback.", "Built-in turtle graphics on top of tkinter for drawing shapes, fractals and simple animations.", "Not built for real games or high frame rates — use pygame-ce for 2D game development."],
+      {}],
+
+          ["turtledemo",
+      ["Новичкам и преподавателям нужны готовые визуальные примеры возможностей модуля turtle прямо из коробки.", "Встроенный набор интерактивных демонстрационных скриптов черепашьей графики (`python -m turtledemo`).", "Учебный пакет примеров — в прикладном коде не импортируется."],
+      ["Beginners and teachers want ready-to-run visual examples of turtle graphics out of the box.", "Bundled suite of interactive turtle graphics demos (`python -m turtledemo`).", "Educational demo package — not meant to be imported in application code."],
+      {}],
+    ["test",
+      ["Разработчикам самого интерпретатора CPython нужен полный набор регрессионных тестов языка и стандартной библиотеки.", "Внутренний тестовый пакет CPython (`python -m test`) и вспомогательный модуль test.support.", "Предназначен для тестирования сборки самого Python, а не пользовательских проектов — для прикладного кода берите pytest или unittest."],
+      ["CPython core developers need a full regression test suite for the interpreter and standard library.", "CPython's internal test suite (`python -m test`) and test.support helpers.", "Meant for testing Python builds themselves, not application code — use pytest or unittest for your projects."],
+      {}],
+    ["this",
+      ["Разработчикам нужна лаконичная памятка о философии дизайна и читаемости кода в Python.", "Встроенная пасхалка: `import this` печатает «Дзен Python» Тима Питерса (PEP 20).", "Не импортируйте в библиотеках или горячем коде — при первом импорте модуль сразу печатает текст в stdout."],
+      ["Developers want a concise reminder of Python's design philosophy and readability principles.", "Built-in easter egg: `import this` prints Tim Peters's 'The Zen of Python' (PEP 20).", "Do not import in libraries or production paths — importing it immediately prints to stdout."],
+      {}],
+    ["antigravity",
+      ["Иногда хочется быстро показать классический комикс xkcd о том, насколько легко в Python подключаются библиотеки.", "Встроенная пасхалка: `import antigravity` открывает в браузере комикс xkcd #353 (а функция geohash() считает геохеш).", "При импорте запускает системный браузер через webbrowser — не оставляйте в рабочих скриптах и тестах."],
+      ["Sometimes you want to share the classic xkcd comic celebrating Python's batteries-included ecosystem.", "Built-in easter egg: `import antigravity` opens xkcd #353 in your browser (and exposes geohash()).", "Importing it launches the system browser via webbrowser — never leave it in production code or tests."],
+      {}],
+    ["uuid",
+      ["Распределённым системам и базам данных нужны уникальные идентификаторы без центрального координатора.", "Генерация RFC 9562 идентификаторов: случайный uuid4(), детерминированный uuid5() и сортируемый по времени uuid7() (в новых версиях Python).", "Для сортируемых по времени 128-битных ID в компактной 26-символьной записи или на старых версиях Python смотрите ulid-py."],
+      ["Distributed systems and databases need globally unique identifiers without a central coordinator.", "Generating RFC 9562 UUIDs: random uuid4(), deterministic uuid5() and time-ordered uuid7() (in recent Python releases).", "For compact 26-character time-sortable IDs or older Python versions, consider ulid-py."],
+      {}],
+    ["copyreg",
+      ["Пользовательские C-типы или нестандартные объекты нужно научить корректно сериализоваться через pickle и copy.", "Регистрация функций-конструкторов (__reduce__-подобных) для сериализации и копирования нестандартных типов.", "Используется редко — обычные Python-классы и @dataclass поддерживаются pickle и copy автоматически."],
+      ["Custom C types or exotic objects need custom serialization hooks for pickle and copy.", "Registering constructor functions to pickle and copy non-standard types.", "Rarely needed — regular Python classes and @dataclass types work with pickle and copy out of the box."],
+      {}],
+    ["pickletools",
+      ["При отладке или аудите безопасности нужно разобрать бинарный поток pickle без его выполнения и риска RCE.", "Безопасный дизассемблер опкодов pickle (dis()), оптимизация потока (optimize()) и извлечение импортируемых модулей (genops()).", "Позволяет безопасно проинспектировать содержимое pickle-файла перед тем, как решать, можно ли его загружать."],
+      ["For debugging or security auditing, you want to inspect a binary pickle stream without executing it.", "Safe pickle opcode disassembler (dis()), stream optimizer (optimize()) and opcode inspector (genops()).", "Lets you inspect what classes and functions a pickle payload references without triggering code execution."],
+      {}],
+    ["stringprep",
+      ["Сетевым протоколам (XMPP, LDAP, старые профили IDNA) нужна строгая нормализация и фильтрация запрещённых символов Unicode.", "Таблицы символов и проверки по стандарту RFC 3454 для подготовки идентификаторов в сетевых протоколах.", "Узкоспециализированный модуль для авторов сетевых протоколов — в обычном коде используйте unicodedata.normalize()."],
+      ["Network protocols (XMPP, LDAP, legacy IDNA profiles) require strict Unicode normalization and prohibited-character checks.", "Character tables and membership predicates implementing RFC 3454 string preparation.", "Niche module for protocol authors — in everyday application code use unicodedata.normalize()."],
+      {}],
+    ["plistlib",
+      ["На macOS и iOS конфигурации, Info.plist и настройки приложений хранятся в формате Apple Property List (XML или бинарном).", "Кроссплатформенное чтение и запись файлов .plist (load, dump, loads, dumps) без зависимости от macOS.", "Поддерживает как текстовый XML-формат plist, так и компактный бинарный FMT_BINARY."],
+      ["On macOS and iOS, app metadata, Info.plist and preferences use Apple's Property List format (XML or binary).", "Cross-platform reading and writing of .plist files (load, dump, loads, dumps) on any OS.", "Supports both XML property lists and Apple's compact binary FMT_BINARY format."],
+      {}],
+    ["_thread",
+      ["Модулю threading и библиотекам синхронизации нужен прямой доступ к низкоуровневым примитивам потоков и блокировок.", "Внутренний C-модуль базовых потоков и блокировок (start_new_thread, allocate_lock, get_ident).", "Низкоуровневый API без отслеживания завершения потоков — в прикладном коде всегда используйте threading или concurrent.futures."],
+      ["The threading module and sync primitives need direct access to low-level OS thread and lock primitives.", "Internal C module providing raw threads and locks (start_new_thread, allocate_lock, get_ident).", "Low-level API without thread lifecycle management — always prefer threading or concurrent.futures in app code."],
+      {}],
+    ["trace",
+      ["При разборе запутанного чужого скрипта нужно увидеть каждую выполненную строку кода или посчитать покрытие без внешних утилит.", "Построчная трассировка выполнения (`python -m trace --trace`) и базовый подсчёт покрытия инструкций (--count).", "Сильно замедляет выполнение и неудобен в больших проектах — для покрытия тестов используйте pytest-cov / coverage.py."],
+      ["When untangling unfamiliar scripts, you want to print every executed line or count line coverage with zero installs.", "Line-by-line execution tracing (`python -m trace --trace`) and basic statement coverage counts (--count).", "Adds heavy runtime overhead — use pytest-cov / coverage.py for test coverage in real projects."],
+      {}],
+    ["tabnanny",
+      ["В старых файлах со смешанными табами и пробелами визуальный отступ может не совпадать с тем, как его понимает парсер Python.", "Автоматическая проверка исходников на неоднозначные отступы (`python -m tabnanny`).", "В Python 3 смешивание табов и пробелов уже запрещено синтаксисом (TabError), поэтому в современных проектах это закрывает ruff."],
+      ["In legacy files mixing tabs and spaces, visual indentation can differ from how Python parses blocks.", "Automated check for ambiguous indentation (`python -m tabnanny`).", "Python 3 already rejects mixed tabs and spaces with TabError, and ruff enforces formatting in modern projects."],
+      {}],
 
   ];
 
@@ -1023,7 +2095,7 @@
   const LS_KEY = "pdn:settings:v3";
   const DEFAULTS = {
     lang: (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en",
-    minShare: 20, maxLevel: 3, sort: "topic", collapsed: false, theme: "auto", pos: null,
+    minShare: 20, maxLevel: 3, sort: "topic", collapsed: false, theme: "auto", pos: null, height: null,
   };
 
   const S = (() => {
@@ -1088,6 +2160,12 @@
   const cleanRu = (d) => (d || "").replace(/\s*[;,]\s*замены нет\.?$/i, "").replace(/^замены нет\.?$/i, "").trim();
   const noReplacement = (d) => /замены нет/i.test(d || "");
   const topicName = (num, ru) => (S.lang === "en" ? TOPIC_EN[num - 1] || ru : ru);
+    const topicDesc = (num) => {
+    const pair = TOPIC_DESC[num];
+    if (!pair) return "";
+    return (S.lang === "en" ? pair[1] : pair[0]) || pair[0] || "";
+  };
+
   const descOf = (name, ru) => (S.lang === "en" ? DESC_EN[name] || cleanRu(ru) : cleanRu(ru));
 
   // Подробные карточки: имя -> { ru:{p,w,n}, en:{p,w,n}, meta }
@@ -1095,6 +2173,9 @@
   for (const [name, ru, en, meta] of PKG_RAW) {
     PKG[name] = { ru: { p: ru[0], w: ru[1], n: ru[2] }, en: { p: en[0], w: en[1], n: en[2] }, meta: meta || {} };
   }
+
+
+
 
   /* ====================================================================
    *  ИНДЕКСЫ
@@ -1120,6 +2201,144 @@
       linkedStd.forEach((m) => info.stdMods.add(m));
       info.links.push({ num, topic, role, share, desc, stdMods: linkedStd });
     }
+  }
+
+
+    // Известные символы/классы/декораторы stdlib, встречающиеся в текстах:
+  // "термин": ["модуль_stdlib", "краткое_пояснение_RU", "краткое_пояснение_EN"]
+  const SYMBOL_REFS = {
+    lru_cache: ["functools", "Декоратор кэширования результатов функций в памяти", "Decorator for memoizing function calls in memory"],
+    partial: ["functools", "Фиксация части аргументов функции", "Pre-fills a subset of a function's arguments"],
+    wraps: ["functools", "Сохранение имени и docstring при написании декораторов", "Preserves function metadata when writing decorators"],
+    singledispatch: ["functools", "Перегрузка функций по типу первого аргумента", "Generic function overloading by first argument type"],
+    TaskGroup: ["asyncio", "Группа задач с автоматической отменой при ошибке (Python 3.11+)", "Structured concurrency task group with auto-cancellation (3.11+)"],
+    EventLoop: ["asyncio", "Цикл событий для выполнения асинхронных задач", "Core loop executing async tasks and I/O"],
+    deque: ["collections", "Двусторонняя очередь с O(1) добавлением/удалением с краёв", "Double-ended queue with O(1) appends and pops on both ends"],
+    Counter: ["collections", "Словарь для быстрого подсчёта количества элементов", "Dict subclass for counting hashable objects"],
+    defaultdict: ["collections", "Словарь со значением по умолчанию для новых ключей", "Dict that calls a factory function for missing keys"],
+    ElementTree: ["xml", "Встроенный парсер и генератор XML-деревьев", "Built-in XML tree parser and serializer"],
+    BytesIO: ["io", "Поток байтов в памяти с интерфейсом файла", "In-memory byte stream with a file-like interface"],
+    StringIO: ["io", "Текстовый поток в памяти с интерфейсом файла", "In-memory text stream with a file-like interface"],
+    ThreadPoolExecutor: ["concurrent", "Пул потоков для параллельного выполнения I/O-задач", "Thread pool for concurrent I/O execution"],
+    ProcessPoolExecutor: ["concurrent", "Пул процессов для параллельных CPU-вычислений в обход GIL", "Process pool for parallel CPU execution bypassing the GIL"],
+    ExitStack: ["contextlib", "Динамическое управление переменным числом контекстных менеджеров", "Dynamic management of a variable number of context managers"],
+    ContextVar: ["contextvars", "Переменная контекста, изолированная для каждой async-задачи", "Context-local variable isolated per async task or thread"],
+    Path: ["pathlib", "Объектно-ориентированный путь к файлу или каталогу", "Object-oriented filesystem path"],
+  };
+
+
+  const ALL_LINKABLE = new Set([...ALL_INDEX.keys(), ...Object.keys(SYMBOL_REFS)]);
+  const REF_NAMES = [...ALL_LINKABLE].sort((a, b) => b.length - a.length);
+    const REF_RE = new RegExp(`(?<![A-Za-z0-9_.-])(${REF_NAMES.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-z0-9_-])`, "g");
+
+
+   let symTipEl = null;
+  function hideSymTip() {
+    symTipEl?.remove();
+    symTipEl = null;
+  }
+  function showSymTip(anchorEl, modName, symName, desc) {
+    hideSymTip();
+    symTipEl = h("div", { class: "pdn pdn-sym-tip" },
+      h("b", { text: `${modName}.${symName}` }),
+      h("span", { text: ` — ${desc}` })
+    );
+    paintVars(symTipEl, getPalette(isDarkTheme()));
+    document.body.append(symTipEl);
+    const r = anchorEl.getBoundingClientRect();
+    const tr = symTipEl.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left), window.innerWidth - tr.width - 8);
+    const top = r.top - tr.height - 6 >= 8 ? r.top - tr.height - 6 : r.bottom + 6;
+    symTipEl.style.left = `${left}px`;
+    symTipEl.style.top = `${top}px`;
+  }
+
+  function renderLinkedText(text, selfName) {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    for (const m of text.matchAll(REF_RE)) {
+      const name = m[1];
+      if (name === selfName) continue;
+      if (m.index > last) frag.append(text.slice(last, m.index));
+
+      const sym = SYMBOL_REFS[name];
+      const targetPkg = sym ? sym[0] : name;
+      if (targetPkg === selfName && !sym) continue;
+
+      const link = h("span", {
+        class: "pdn-ref" + (sym ? " pdn-sym" : ""),
+        role: "button",
+        tabindex: "0",
+        text: name,
+        title: sym ? null : (S.lang === "en" ? `Jump to ${name}` : `Перейти к ${name}`),
+        onClick: (e) => { e.stopPropagation(); hideSymTip(); jumpToPackage(targetPkg, e.currentTarget); },
+      });
+      if (sym) {
+        link.addEventListener("mouseenter", () => showSymTip(link, sym[0], name, S.lang === "en" ? sym[2] : sym[1]));
+        link.addEventListener("mouseleave", hideSymTip);
+      }
+      frag.append(link);
+      last = m.index + name.length;
+    }
+    if (last < text.length) frag.append(text.slice(last));
+    return frag;
+  }
+
+
+
+   function flashCard(cardEl) {
+    if (!cardEl) return;
+    cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    cardEl.classList.add("pdn-flash");
+    setTimeout(() => cardEl.classList.remove("pdn-flash"), 1600);
+  }
+
+  function flashDocRow(modName) {
+    if (!isLibraryIndexPage) return;
+    const anchor = pillRefs.find((p) => p.modName === modName)?.el?.previousElementSibling;
+    if (!anchor) return;
+    const prevBg = anchor.style.backgroundColor;
+    const prevRadius = anchor.style.borderRadius;
+    const prevPad = anchor.style.padding;
+    anchor.style.backgroundColor = getPalette(isDarkTheme()).highlight;
+    anchor.style.borderRadius = "4px";
+    anchor.style.padding = "0 3px";
+    setTimeout(() => {
+      anchor.style.backgroundColor = prevBg;
+      anchor.style.borderRadius = prevRadius;
+      anchor.style.padding = prevPad;
+    }, 1600);
+  }
+
+  function jumpToPackage(targetName, triggerEl) {
+    // 1. Если карточка уже есть в открытой всплывашке, inline-блоке или каталоге — подсвечиваем на месте
+    const localHost = triggerEl?.closest(`#${TOOLTIP_ID}, #${INLINE_ID}, #${MODAL_ID}`);
+    if (localHost) {
+      const localCard = [...localHost.querySelectorAll(".pdn-card")].find((el) => el.dataset.pkg === targetName);
+      if (localCard) {
+        flashCard(localCard);
+        if (STDLIB_INDEX.has(targetName)) flashDocRow(targetName);
+        return;
+      }
+    }
+
+    // 2. Если это другой модуль stdlib на странице library/ — скроллим к строке в оглавлении, подсвечиваем её и открываем подсказку
+    if (STDLIB_INDEX.has(targetName) && isLibraryIndexPage) {
+      const pillRef = pillRefs.find((p) => p.modName === targetName);
+      const anchor = pillRef?.el?.previousElementSibling;
+      if (pillRef && anchor) {
+        hideTooltipNow();
+        anchor.scrollIntoView({ behavior: "smooth", block: "center" });
+        flashDocRow(targetName);
+        setTimeout(() => showTooltip(pillRef.el, targetName, pillRef.records), 260);
+        return;
+      }
+    }
+
+    // 3. Сторонний пакет или переход со страницы отдельного модуля — открываем каталог и подсвечиваем все карточки пакета
+    if (tooltip.style.display === "block") hideTooltipNow();
+    catalog.openCatalog();
+    catalog.focusPackage(targetName);
   }
 
   const REPLACING_ROLES = new Set(["полная замена", "надмножество"]);
@@ -1180,6 +2399,8 @@
     const seen = new Set();
     for (const [num, , entries] of TOPICS) {
       if (!TOPIC_EN[num - 1]) issues.push(`#${num}: нет английского названия темы`);
+              if (!TOPIC_DESC[num]?.[0] || !TOPIC_DESC[num]?.[1]) issues.push(`#${num}: нет RU или EN описания категории`);
+
       for (const [name, role] of entries) {
         if (!ROLE_I18N[role]) issues.push(`#${num} ${name}: неизвестная роль «${role}»`);
         if (!(name in COMPLEXITY)) issues.push(`#${num} ${name}: нет оценки сложности`);
@@ -1198,7 +2419,7 @@
       }
     }
     const seenEdges = new Set();
-    for (const [num, from, to, ru, en] of FAMILY_EDGES) {
+    for (const [num, from, to, ru, en, kind] of FAMILY_EDGES) {
       const topic = TOPICS.find((x) => x[0] === num);
       if (!topic) { issues.push(`FAMILY_EDGES #${num}: нет такой темы`); continue; }
       const roleByName = new Map(topic[2].map(([n, r]) => [n, r]));
@@ -1212,11 +2433,13 @@
           issues.push(`FAMILY_EDGES #${num}: связь ${from} -> ${to} смешивает stdlib и PyPI (это зона пилюль ролей)`);
         }
       }
+      if (!EDGE_KINDS[kind]) issues.push(`FAMILY_EDGES #${num}: неизвестный тип связи «${kind}»`);
       const edgeKey = `${num}:${from}->${to}`;
       if (seenEdges.has(edgeKey)) issues.push(`FAMILY_EDGES: дубль ${edgeKey}`);
       seenEdges.add(edgeKey);
       if (!ru || !en) issues.push(`FAMILY_EDGES ${edgeKey}: пустой текст RU или EN`);
     }
+
         const recTopics = new Set();
     for (const [key, note] of Object.entries(RECOMMENDED)) {
       const [numStr, name] = key.split(":");
@@ -1333,10 +2556,14 @@
   }
 
   function paintVars(el, pal) {
-    const v = { bg: pal.bg, hbg: pal.headerBg, bd: pal.border, sh: pal.shadow, fg: pal.fg, mut: pal.muted,
-      dsc: pal.desc, card: pal.cardBg, self: pal.selfCardBg, inp: pal.inputBg, btn: pal.btnBg, lnk: pal.link, hl: pal.highlight };
+    const v = {
+      bg: pal.bg, hbg: pal.headerBg, bd: pal.border, sh: pal.shadow, fg: pal.fg, mut: pal.muted,
+      dsc: pal.desc, card: pal.cardBg, self: pal.selfCardBg, inp: pal.inputBg, btn: pal.btnBg,
+      lnk: pal.link, hl: pal.highlight, ok: pal.statuses.active.dot, warn: pal.statuses.alt.dot,
+    };
     for (const [k, val] of Object.entries(v)) el.style.setProperty(`--pdn-${k}`, val);
   }
+
 
   const CSS = `
 .pdn{font:12.5px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:$fg}
@@ -1364,8 +2591,13 @@
 .pdn-desc{font-size:13px;color:$dsc}
 .pdn-muted{font-size:11.5px;color:$mut}
 .pdn-more>summary{cursor:pointer;font-size:12px;color:$lnk;user-select:none}
-.pdn-deep{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:12.5px;color:$dsc}
-.pdn-row>b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:$mut;font-weight:600}
+.pdn-deep{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed $bd;font-size:12.5px;color:$dsc}
+.pdn-row{display:flex;flex-direction:column;gap:2px}
+.pdn-row>b{display:flex;align-items:center;gap:5px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:$mut;font-weight:700}
+.pdn-row>b::before{content:"•";color:$mut;font-size:11px;line-height:1}
+.pdn-row.pdn-row-when>b::before{content:"✓"}
+.pdn-row.pdn-row-warn>b::before{content:"!"}
+.pdn-row.pdn-row-meta>b::before{display:none}
 .pdn-code{font-family:ui-monospace,Menlo,Consolas,monospace;background:$inp;border:1px solid $bd;border-radius:5px;padding:2px 6px;font-size:12px;color:$fg}
 .pdn-inl{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .pdn-topic{font-size:12.5px;color:$mut;margin-bottom:8px;font-weight:500}
@@ -1375,7 +2607,9 @@
 .pdn-legend>summary{cursor:pointer;user-select:none;font-weight:600}
 .pdn-legend-box{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 #${TOOLTIP_ID}{position:fixed;z-index:2147483647;max-width:470px;min-width:290px;max-height:78vh;overflow:auto;padding:14px 16px;border-radius:12px;background:$bg;border:1px solid $bd;box-shadow:$sh;font-size:14px;line-height:1.48;display:none;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
-#${PANEL_ID}{position:fixed;z-index:9999;width:min(320px,94vw);max-height:62vh;display:flex;flex-direction:column;border-radius:10px;background:$bg;border:1px solid $bd;box-shadow:$sh}
+#${PANEL_ID}{position:fixed;z-index:9999;width:min(320px,94vw);max-height:62vh;display:flex;flex-direction:column;border-radius:10px;background:$bg;border:1px solid $bd;box-shadow:$sh;overflow:hidden}
+#${PANEL_ID} .pdn-resizer{position:absolute;top:0;left:10px;right:10px;height:6px;cursor:ns-resize;z-index:2}
+#${PANEL_ID}.pdn-collapsed .pdn-resizer{display:none}
 #${PANEL_ID}.pdn-snapped{border-radius:10px 10px 0 0;border-bottom:0}
 #${PANEL_ID} .pdn-hdr{display:flex;align-items:center;gap:4px;padding:7px 8px 7px 10px;border-radius:10px 10px 0 0;font-weight:600;user-select:none;background:$hbg;border-bottom:1px solid $bd;cursor:grab}
 #${PANEL_ID}.pdn-collapsed:not(.pdn-snapped) .pdn-hdr{border-radius:10px;border-bottom:0}
@@ -1399,12 +2633,20 @@
 .pdn-nav button:hover{background:$card}
 .pdn-content{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:18px}
 .pdn-topic-h{margin:0 0 8px;font-size:14.5px;font-weight:700;color:$fg;background:none;border:0;padding:0}
+.pdn-topic-desc{margin:-4px 0 10px;font-size:12.5px;line-height:1.45;color:$mut}
 .pdn-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px;align-items:start}
 .pdn-inline{margin:10px 0;border:1px solid $bd;border-radius:8px;background:$bg;padding:6px 10px}
 .pdn-inline>summary{cursor:pointer;font-weight:600;color:$fg}
 .pdn-inline-body{margin-top:10px}
 .pdn-card{position:relative}
 .pdn-mark{position:absolute;top:-1px;right:12px;width:12px;height:15px;background:$lnk;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);cursor:help}
+.pdn-ref{color:$lnk;border-bottom:1px dashed $lnk;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.94em}
+.pdn-ref:hover{border-bottom-style:solid}
+.pdn-ref.pdn-sym{border-bottom:0;cursor:help}
+.pdn-ref.pdn-sym::before{content:"ƒ";display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin-right:2px;border-radius:3px;border:1px solid $bd;background:$inp;color:$mut;font:italic 700 10px/1 Georgia,serif;vertical-align:1px}
+.pdn-sym-tip{position:fixed;z-index:2147483647;max-width:340px;padding:6px 10px;border-radius:8px;background:$bg;border:1px solid $lnk;box-shadow:$sh;font-size:12px;line-height:1.35;color:$fg;pointer-events:none}
+.pdn-sym-tip b{font-family:ui-monospace,Menlo,Consolas,monospace;color:$lnk}
+.pdn-card.pdn-flash{outline:2px solid $lnk;background:$hl}
 @media (max-width:760px){.pdn-nav{display:none}}
 `.replace(/\$(\w+)/g, "var(--pdn-$1)");
 
@@ -1441,13 +2683,15 @@
     const info = PKG[name];
     const loc = info && (info[S.lang] || info.ru);
     const meta = info?.meta || {};
-    const row = (label, node) => h("div", { class: "pdn-row" }, h("b", { text: label }), node);
+    const row = (label, node, mod = "pdn-row-meta") =>
+      h("div", { class: "pdn-row" + (mod ? ` ${mod}` : "") }, h("b", { text: label }), node);
 
     if (loc) {
-      if (loc.p) box.append(row(t("problem"), h("span", { text: loc.p })));
-      if (loc.w) box.append(row(t("when"), h("span", { text: loc.w })));
-      if (loc.n) box.append(row(t("note"), h("span", { text: loc.n })));
-    } else {
+      if (loc.p) box.append(row(t("problem"), h("span", {}, renderLinkedText(loc.p, name)), ""));
+      if (loc.w) box.append(row(t("when"), h("span", {}, renderLinkedText(loc.w, name)), "pdn-row-when"));
+      if (loc.n) box.append(row(t("note"), h("span", {}, renderLinkedText(loc.n, name)), "pdn-row-warn"));
+    }
+ else {
       box.append(h("div", { class: "pdn-muted", text: ROLE_LEGEND[S.lang][role] || "" }));
       box.append(h("div", { class: "pdn-muted", text: t("noDeep") }));
     }
@@ -1495,7 +2739,7 @@
   function collectConnectedEdges(topicNum, startName) {
     const topicEdges = FAMILY_EDGES
       .filter(([num]) => num === topicNum)
-      .map(([, from, to, ru, en]) => ({ from, to, ru, en }));
+      .map(([, from, to, ru, en, kind]) => ({ from, to, ru, en, kind }));
 
     const visited = new Set([startName]);
     const queue = [startName];
@@ -1628,14 +2872,17 @@
     const linked = new Set([activeName]);
     const pendingDraw = [];
 
-    edges.forEach(({ from, to, ru, en }) => {
+    edges.forEach(({ from, to, ru, en, kind }) => {
       linked.add(from);
       linked.add(to);
 
       const ra = cardMap.get(from).getBoundingClientRect();
       const rb = cardMap.get(to).getBoundingClientRect();
+      const kindInfo = EDGE_KINDS[kind];
+      const kindPrefix = kindInfo ? `${kindInfo[S.lang]} · ` : "";
       const rawText = (S.lang === "en" ? en : ru) || ru || en || "";
-      const labelText = rawText.replaceAll("{from}", from).replaceAll("{to}", to);
+      const labelText = kindPrefix + rawText.replaceAll("{from}", from).replaceAll("{to}", to);
+      const pillStyle = kindInfo ? pal.roles[kindInfo.role] : { bg: pal.bg, border: pal.link, fg: pal.fg };
 
       let pillW = 0;
       const pillH = 19;
@@ -1704,12 +2951,11 @@
           for (const hb of headingBoxes) if (overlaps(pillBox, hb, 2)) score += 90;
         }
         for (const s of segs) {
-          // Штрафуем проход линии сквозь тело ЛЮБОЙ карточки, включая сами from и to
           for (const c of innerCardBoxes) if (overlaps(s, c, 0)) score += 200;
           for (const os of occupiedSegs) if (overlaps(s, os, 1)) score += 35;
           for (const p of occupiedPills) if (overlaps(s, p, 2)) score += 50;
         }
-        return { side, pts, labelText, cx, cy, pillW, pillH, pillBox, segs, score };
+        return { side, pts, labelText, cx, cy, pillW, pillH, pillBox, pillStyle, segs, score };
       };
 
       let best = null;
@@ -1737,8 +2983,8 @@
       svg.append(path);
     }
 
-    // Проход 2: все капсулы с текстом поверх линий
-    for (const { labelText, cx, cy, pillW, pillH } of pendingDraw) {
+    // Проход 2: цветные капсулы типов связи поверх линий
+    for (const { labelText, cx, cy, pillW, pillH, pillStyle } of pendingDraw) {
       if (!labelText) continue;
       const pill = document.createElementNS(NS, "rect");
       pill.setAttribute("x", String(cx - pillW / 2));
@@ -1746,8 +2992,8 @@
       pill.setAttribute("width", String(pillW));
       pill.setAttribute("height", String(pillH));
       pill.setAttribute("rx", "9.5");
-      pill.setAttribute("fill", "var(--pdn-bg)");
-      pill.setAttribute("stroke", "var(--pdn-lnk)");
+      pill.setAttribute("fill", pillStyle.bg);
+      pill.setAttribute("stroke", pillStyle.border);
       pill.setAttribute("stroke-width", "1");
       svg.append(pill);
 
@@ -1756,7 +3002,7 @@
       txt.setAttribute("y", String(cy + 0.5));
       txt.setAttribute("text-anchor", "middle");
       txt.setAttribute("dominant-baseline", "central");
-      txt.setAttribute("fill", "var(--pdn-fg)");
+      txt.setAttribute("fill", pillStyle.fg);
       txt.setAttribute("font-size", "10.5");
       txt.setAttribute("font-family", "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif");
       txt.setAttribute("font-weight", "600");
@@ -1768,6 +3014,7 @@
       cardEl.classList.add(linked.has(cardEl.dataset.pkg) ? "pdn-rel" : "pdn-rel-dim");
     }
   }
+
 
 
   function entryCard(o) {
@@ -1829,7 +3076,7 @@
       card.append(h("div", { class: "pdn-bar", role: "presentation" }, h("i", { style: `width:${Math.min(100, shareVal)}%;background:${rs.fg}` })));
     }
     const d = descOf(name, desc);
-    if (d) card.append(h("div", { class: "pdn-desc", text: d }));
+    if (d) card.append(h("div", { class: "pdn-desc" }, renderLinkedText(d, name)));
 
     if (o.extra) card.append(o.extra);
 
@@ -1861,7 +3108,20 @@
   function renderRecords(container, modName, records, pal) {
     records.forEach((rec, idx) => {
       if (idx > 0) container.append(h("div", { class: "pdn-sep" }));
-      container.append(h("div", { class: "pdn-topic", text: `#${rec.num} · ${topicName(rec.num, rec.topic)}` }));
+            const td = topicDesc(rec.num);
+      const topicRow = h("div", { class: "pdn-topic", style: "display:flex;align-items:center;gap:6px" },
+        h("span", { text: `#${rec.num} · ${topicName(rec.num, rec.topic)}` })
+      );
+      if (td) {
+        topicRow.append(h("span", {
+          class: "pdn-chip",
+          text: "?",
+          title: td,
+          style: "cursor:help;padding:0 5px;font-weight:700",
+        }));
+      }
+      container.append(topicRow);
+
       const list = h("div", { class: "pdn-list" });
 
       const targeted = rec.entries.filter((e) =>
@@ -2080,6 +3340,7 @@
 
   const panel = h("aside", { id: PANEL_ID, class: "pdn" });
   const header = h("div", { class: "pdn-hdr" });
+
   const title = h("span", { class: "pdn-title" });
   const langSeg = h("span", { class: "pdn-seg" });
   const langBtns = ["ru", "en"].map((l) => {
@@ -2098,6 +3359,9 @@
   const collapseBtn = h("button", { type: "button", class: "pdn-btn", text: "–" });
   header.append(title, langSeg, catBtn, themeBtn, collapseBtn);
   panel.appendChild(header);
+
+  const resizer = h("div", { class: "pdn-resizer" });
+panel.appendChild(resizer);
 
   const body = h("div", { class: "pdn-body" });
   const legend = h("div", { style: "display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px 4px;font-size:11px;" });
@@ -2204,10 +3468,21 @@
       return a.num - b.num;
     });
     for (const grp of sorted) {
-      list.appendChild(h("div", {
-        text: `#${grp.num} · ${topicName(grp.num, grp.title)}`,
-        style: "margin-top:4px;padding:2px 4px;font-size:10.5px;font-weight:700;color:var(--pdn-mut);border-bottom:1px solid var(--pdn-bd);",
-      }));
+      const td = topicDesc(grp.num);
+      const grpHead = h("div", {
+        style: "margin-top:4px;padding:2px 4px;font-size:10.5px;font-weight:700;color:var(--pdn-mut);border-bottom:1px solid var(--pdn-bd);display:flex;align-items:center;justify-content:space-between;gap:4px;",
+      }, h("span", { text: `#${grp.num} · ${topicName(grp.num, grp.title)}` }));
+
+      if (td) {
+        grpHead.append(h("span", {
+          class: "pdn-chip",
+          text: "?",
+          title: td,
+          style: "cursor:help;padding:0 4px;font-size:9.5px;line-height:1.3;flex-shrink:0;",
+        }));
+      }
+      list.appendChild(grpHead);
+
       grp.entries.sort((a, b) => {
         if (mode === "alpha") return a.id.localeCompare(b.id);
         if (mode === "outranked" && a.outranked !== b.outranked) return a.outranked ? -1 : 1;
@@ -2341,12 +3616,14 @@
   if (activeTip && tooltip.style.display === "block") fillTooltip(activeTip.modName, activeTip.records);
 });
 
-  const setCollapsed = (c) => {
-    S.collapsed = c; saveSettings();
-    body.style.display = c ? "none" : "flex";
-    panel.classList.toggle("pdn-collapsed", !!c);
-    collapseBtn.textContent = c ? "+" : "–";
-  };
+const setCollapsed = (c) => {
+  S.collapsed = c; saveSettings();
+  body.style.display = c ? "none" : "flex";
+  panel.classList.toggle("pdn-collapsed", !!c);
+  collapseBtn.textContent = c ? "+" : "–";
+  placePanel();
+};
+
 
   collapseBtn.addEventListener("click", () => setCollapsed(!S.collapsed));
 
@@ -2357,6 +3634,14 @@
 
   // позиция панели и перетаскивание
   const SNAP_PX = 12;
+
+  function getPanelMinHeight() {
+    if (S.collapsed) return 0;
+    const fixedPartsH = [...body.children]
+      .filter((el) => el !== list)
+      .reduce((acc, el) => acc + el.getBoundingClientRect().height, 0);
+    return Math.ceil(header.getBoundingClientRect().height + fixedPartsH + 56);
+  }
 
   function placePanel() {
     if (S.pos && Number.isFinite(S.pos.x)) {
@@ -2380,7 +3665,18 @@
       panel.style.bottom = "0px";
       panel.classList.add("pdn-snapped");
     }
+
+    if (!S.collapsed && Number.isFinite(S.height) && S.height > 0) {
+      const minH = getPanelMinHeight();
+      const clampedH = Math.min(Math.max(minH, S.height), window.innerHeight - 16);
+      panel.style.height = `${clampedH}px`;
+      panel.style.maxHeight = "none";
+    } else {
+      panel.style.height = "";
+      panel.style.maxHeight = "";
+    }
   }
+
   placePanel();
 
   header.addEventListener("pointerdown", (e) => {
@@ -2432,9 +3728,52 @@
   header.addEventListener("dblclick", (e) => {
     if (e.target.closest("button")) return;
     S.pos = null;
+    S.height = null;
     placePanel();
     saveSettings();
   });
+
+  resizer.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const r = panel.getBoundingClientRect();
+    const startY = e.clientY;
+    const startH = r.height;
+    const startBottom = r.bottom;
+    const snapped = panel.classList.contains("pdn-snapped");
+    const minH = getPanelMinHeight();
+    resizer.setPointerCapture(e.pointerId);
+
+    const move = (ev) => {
+      const dy = startY - ev.clientY;
+      if (snapped) {
+        const h = Math.min(Math.max(minH, startH + dy), window.innerHeight - 16);
+        panel.style.maxHeight = "none";
+        panel.style.height = `${Math.round(h)}px`;
+      } else {
+        const maxH = startBottom - 8;
+        const h = Math.min(Math.max(minH, startH + dy), maxH);
+        panel.style.maxHeight = "none";
+        panel.style.height = `${Math.round(h)}px`;
+        panel.style.top = `${Math.round(startBottom - h)}px`;
+      }
+    };
+
+    const up = () => {
+      resizer.releasePointerCapture(e.pointerId);
+      resizer.removeEventListener("pointermove", move);
+      resizer.removeEventListener("pointerup", up);
+      const rr = panel.getBoundingClientRect();
+      S.height = Math.round(rr.height);
+      if (!snapped && S.pos) S.pos.y = Math.round(rr.top);
+      saveSettings();
+    };
+
+    resizer.addEventListener("pointermove", move);
+    resizer.addEventListener("pointerup", up);
+  });
+
+
 
   /* ====================================================================
    *  КАТАЛОГ
@@ -2456,7 +3795,9 @@
       const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       const out = [];
       for (const [num, topic, entries] of TOPICS) {
-        const topicText = `${topic} ${TOPIC_EN[num - 1] || ""} #${num}`.toLowerCase();
+        const [tdRu, tdEn] = TOPIC_DESC[num] || ["", ""];
+          const topicText = `${topic} ${TOPIC_EN[num - 1] || ""} ${tdRu} ${tdEn} #${num}`.toLowerCase();
+
         const topicHit = tokens.length > 0 && tokens.every((tk) => topicText.includes(tk));
         const ents = entries.filter(([name, role, , desc]) => {
           if (state.roles.size && !state.roles.has(role)) return false;
@@ -2501,6 +3842,8 @@
       const lines = [`# ${t("catalogTitle")}`, ""];
       for (const grp of filtered()) {
         lines.push(`## #${grp.num} ${topicName(grp.num, grp.topic)}`, "");
+          const td = topicDesc(grp.num);
+if (td) lines.push(`> ${td}`, "");
         for (const [name, role, share, desc] of grp.ents) {
           const p = PKG[name]; const loc = p && (p[S.lang] || p.ru);
           lines.push(`- **${name}** — ${roleLabel(role)}${share ? ` · ${share}` : ""}${COMPLEXITY_META[COMPLEXITY[name]] ? ` · ${COMPLEXITY_META[COMPLEXITY[name]].dots}` : ""}: ${descOf(name, desc)}`);
@@ -2581,6 +3924,8 @@
         const sec = h("section", { id: `pdn-t${grp.num}` });
         sections.set(grp.num, sec);
         sec.append(h("h3", { class: "pdn-topic-h", text: `#${grp.num} · ${topicName(grp.num, grp.topic)}` }));
+          const td = topicDesc(grp.num);
+          if (td) sec.append(h("p", { class: "pdn-topic-desc", text: td }));
         const grid = h("div", { class: "pdn-grid" });
         for (const entry of grp.ents) {
           entryCount += 1;
@@ -2605,9 +3950,33 @@
     function close() {
       overlay?.remove(); overlay = null; api.open = false;
     }
-    Object.assign(api, { openCatalog: open, closeCatalog: close, render });
+    function focusPackage(targetName) {
+      if (!overlay) {
+        build();
+        api.open = true;
+        render();
+      }
+      const findCard = () => [...overlay.querySelectorAll(".pdn-card")].find((el) => el.dataset.pkg === targetName);
+      let card = findCard();
+      if (!card) {
+        state.q = "";
+        api.refs.input.value = "";
+        state.roles.clear();
+        state.maxLevel = 3;
+        api.refs.lvl.value = "3";
+        render();
+        card = findCard();
+      }
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("pdn-flash");
+        setTimeout(() => card.classList.remove("pdn-flash"), 1600);
+      }
+    }
+    Object.assign(api, { openCatalog: open, closeCatalog: close, render, focusPackage });
     return api;
   })();
+
 
   function toggleCatalog() { catalog.open ? catalog.closeCatalog() : catalog.openCatalog(); }
 
@@ -2619,6 +3988,7 @@
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || "") || e.target?.isContentEditable;
     if (e.key === "Escape") {
       clearFamilyArrows();
+      hideSymTip();
       if (catalog.open) { catalog.closeCatalog(); return; }
       if (tooltip.style.display === "block") hideTooltipNow();
       return;
@@ -2635,7 +4005,7 @@
       search.focus();
     }
   });
-  document.addEventListener("scroll", clearFamilyArrows, true);
+  document.addEventListener("scroll", () => { clearFamilyArrows(); hideSymTip(); }, true);
 
   setCollapsed(!!S.collapsed);
   if (S.theme !== "auto") syncDocsTheme(S.theme);
@@ -2646,6 +4016,7 @@
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
   window.addEventListener("resize", placePanel);
+
 
 
 })();
