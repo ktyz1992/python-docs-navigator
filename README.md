@@ -64,7 +64,6 @@
 
 - Доли использования и оценки сложности — **редакторская оценка**, а не телеметрия. Они нужны для ориентира, а не как статистика.
 - Лицензии и версии в карточках приведены для справки; проверяйте актуальное состояние на PyPI.
-- Не все записи имеют подробную карточку (сейчас 74 из ~310). Помощь приветствуется — см. [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Как устроены данные
 
@@ -131,7 +130,6 @@ The script runs on `https://docs.python.org/*` and on a local copy of the docs (
 
 - Usage shares and difficulty ratings are an **editorial estimate**, not telemetry. Treat them as guidance, not statistics.
 - Licenses and versions in cards are for reference; verify the current state on PyPI.
-- Not every entry has a detailed card yet (74 of ~310). Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Authors
 
