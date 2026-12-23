@@ -2,7 +2,7 @@
 // @name         Python Docs Navigator: stdlib vs modern ecosystem
 // @name:ru      Python Docs Navigator: stdlib и современная экосистема
 // @namespace    https://github.com/ktyz1992/python-docs-navigator
-// @version      3.3.0
+// @version      3.4.0
 // @description  Turns docs.python.org into a bilingual (RU/EN) guide to stdlib modules and their modern alternatives: roles, shares, difficulty, problems solved, install commands, catalog, export.
 // @description:ru Превращает docs.python.org в двуязычный (RU/EN) навигатор по stdlib и современным альтернативам: роли, доли, сложность, решаемые проблемы, команды установки, каталог, экспорт.
 // @author       Leonid Antonov (ktyz1992), Claude (Anthropic), Gemini (Google)
@@ -25,7 +25,7 @@
     [1, "ОС и процессы", [["os", "stdlib", "75%", "базовые вызовы ОС и переменные окружения"], ["psutil", "расширение задачи", "15%", "мониторинг CPU, памяти и процессов"], ["anyio", "расширение задачи", "10%", "асинхронные операции с ОС"]]],
     [2, "Параметры и состояние интерпретатора", [["sys", "stdlib", "100%", "argv, path, modules, потоки stdin/stdout/stderr; замены нет"]]],
     [3, "Аннотации типов", [["typing", "stdlib", "55%", "базовые типы, Protocol, Literal, TypedDict"], ["typing_extensions", "компаньон", "45%", "бэкпорты свежих конструкций типизации"]]],
-    [4, "Файловые пути и операции с деревом каталогов", [["pathlib", "stdlib", "62%", "объектные локальные пути"], ["shutil", "stdlib", "30%", "копирование, удаление и disk_usage"], ["universal-pathlib", "надмножество", "8%", "единый UPath для S3, GCS и HTTP"]]],
+    [4, "Файловые пути и операции с деревом каталогов", [["pathlib", "stdlib", "52%", "объектные локальные пути"], ["shutil", "stdlib", "24%", "копирование, удаление и disk_usage"], ["os.path", "stdlib", "16%", "процедурные строковые операции над путями"], ["universal-pathlib", "надмножество", "8%", "единый UPath для S3, GCS и HTTP"]]],
     [5, "Дата, время, часовые пояса и календари", [["datetime", "stdlib", "46%", "даты и время"], ["time", "stdlib", "22%", "монотонные таймеры, паузы и timestamp"], ["zoneinfo", "stdlib", "10%", "пояса IANA"], ["tzdata", "компаньон", "9%", "база IANA для Windows и контейнеров"], ["pendulum", "надмножество", "6%", "удобный подкласс datetime"], ["whenever", "полная замена", "5%", "строгая модель времени без ловушек naive/aware"], ["calendar", "stdlib", "2%", "календарные сетки"]]],
         [6, "Сериализация JSON", [
       ["json", "stdlib", "58%", "встроенный JSON без зависимостей"],
@@ -149,7 +149,7 @@
   const COMPLEXITY = {
     // 1–15
     os: 2, psutil: 1, anyio: 2, sys: 1, typing: 2, typing_extensions: 2,
-    pathlib: 1, shutil: 1, "universal-pathlib": 1,
+    pathlib: 1, shutil: 1, "os.path": 1, "universal-pathlib": 1,
     datetime: 2, time: 1, zoneinfo: 1, tzdata: 1, pendulum: 1, whenever: 2, calendar: 1,
     json: 1, orjson: 1, msgspec: 2, dataclasses: 1, pydantic: 2,
     collections: 1, sortedcontainers: 1,
@@ -233,7 +233,79 @@
     "python-slugify": 1, tqdm: 1, mypy: 2,
   };
 
+  const IMPL = {
+    orjson: "rust", pydantic: "rust", uv: "rust", ruff: "rust", polars: "rust",
+    granian: "rust", blake3: "rust", rustworkx: "rust", cryptography: "rust", PyO3: "rust",
+    msgspec: "c", numpy: "c", scipy: "c", lxml: "c", selectolax: "c", rapidfuzz: "c",
+    pybase64: "c", isal: "c", "zlib-ng": "c", gmpy2: "c", cffi: "c", nanobind: "c",
+    "tree-sitter": "c", lmdb: "c", duckdb: "c", "argon2-cffi": "c",
+    psutil: "c", PySide6: "c", grpcio: "c",
+    uvloop: "cython", cytoolz: "cython",
+  };
+
+  const TREND = {
+    uv: "up", ruff: "up", polars: "up", httpx: "up", pydantic: "up", msgspec: "up",
+    orjson: "up", duckdb: "up", anyio: "up", structlog: "up", granian: "up",
+    basedpyright: "up", cyclopts: "up", rapidfuzz: "up", selectolax: "up",
+    truststore: "up", whenever: "up", taskiq: "up", zstandard: "up", pytest: "up",
+    urllib: "down", unittest: "down", optparse: "down", getopt: "down",
+    xmlrpc: "down", profile: "down", pydoc: "down", requests: "down", pandas: "down",
+  };
+
+
+  // Ключевые слова и бытовые синонимы для нечёткого поиска по задачам в каталоге:
+  const KEYWORDS = {
+    os: "окружение env переменные пути система файлы",
+    pathlib: "путь папка директория файл расширение слеш",
+    datetime: "дата время календарь часовой пояс таймзона формат",
+    zoneinfo: "часовой пояс таймзона timezone pytz",
+    pydantic: "схема валидация модель json env настройки",
+    "pydantic-settings": "конфиг настройки env dotenv .env",
+    orjson: "быстрый json сериализация bytes",
+    msgspec: "быстрый json msgpack yaml toml валидация",
+    structlog: "логи логирование json структура",
+    loguru: "логи логирование ротация",
+    rich: "консоль терминал таблица цвет прогресс бар трейсбек",
+    tqdm: "прогресс бар цикл индикатор",
+    httpx: "запрос http https rest api скачать сайт асинхронный",
+    requests: "запрос http https rest api скачать сайт",
+    uvicorn: "веб сервер asgi fastapi starlette",
+    granian: "веб сервер asgi wsgi rust",
+    asyncio: "асинхронность корутина await event loop параллельно",
+    anyio: "асинхронность задачи отмена потоки",
+    subprocess: "команда консоль терминал shell процесс запустить",
+    click: "консоль аргументы флаг команда cli",
+    typer: "консоль аргументы флаг команда cli",
+    SQLAlchemy: "база данных sql postgres mysql orm таблица",
+    sqlite3: "база данных sql файл локальная бд",
+    duckdb: "аналитика sql parquet csv таблица",
+    cryptography: "шифрование сертификат ключ подпись aes rsa tls",
+    "argon2-cffi": "пароль хеш безопасность авторизация",
+    secrets: "токен пароль ключ генератор случайный безопасность",
+    numpy: "массив матрица вектор математика вычисления",
+    polars: "таблица dataframe csv parquet аналитика",
+    pandas: "таблица dataframe csv excel аналитика",
+    beautifulsoup4: "парсинг скрапинг html сайт теги",
+    selectolax: "парсинг скрапинг html css селектор",
+    lxml: "парсинг html xml xpath",
+    rapidfuzz: "нечеткий поиск опечатки сравнение строк левенштейн",
+    uv: "установка пакетов виртуальное окружение pip venv",
+    ruff: "линтер форматтер стиль кода проверка",
+    mypy: "проверка типов аннотации",
+    basedpyright: "проверка типов аннотации",
+    PySide6: "окно интерфейс gui десктоп qt",
+    tkinter: "окно интерфейс gui десктоп",
+    flet: "окно интерфейс gui десктоп flutter",
+    soundfile: "звук аудио wav flac ogg",
+    sounddevice: "звук аудио микрофон динамики",
+    textual: "терминал tui интерфейс виджеты",
+    APScheduler: "расписание cron таймер планировщик задач",
+    diskcache: "кэш диск sqlite хранение",
+  };
+
       const EXPLICIT_LINKS = {
+
+
     // #4 Файловые пути и операции с деревом каталогов
     "4:universal-pathlib": ["pathlib"],
         // #5 Дата, время, часовые пояса и календари
@@ -528,7 +600,7 @@
     "os": "Core OS calls and environment variables", "psutil": "CPU, memory, disk and process monitoring",
     "anyio": "Structured concurrency on top of asyncio/trio", "sys": "argv, path, modules, stdin/stdout/stderr",
     "typing": "Core types, Protocol, Literal, TypedDict", "typing_extensions": "Backports of new typing features",
-    "pathlib": "Object-oriented filesystem paths", "shutil": "Copy, move, delete trees, disk usage",
+    "pathlib": "Object-oriented filesystem paths", "shutil": "Copy, move, delete trees, disk usage", "os.path": "Procedural string-based path utilities",
     "universal-pathlib": "Pathlib-style API for S3, GCS, HTTP and more",
     "datetime": "Dates and times", "time": "Monotonic timers, sleep, timestamps", "zoneinfo": "IANA time zones",
     "tzdata": "IANA database for Windows and containers", "pendulum": "Friendlier datetime subclass",
@@ -1269,6 +1341,11 @@
       ["pathlib удобен для одиночных файлов, но раньше не умел копировать и удалять целые деревья каталогов.", "Рекурсивное копирование (copytree), удаление непустых папок (rmtree), архивы make_archive и disk_usage.", "В Python 3.14+ базовые copy() и move() появились прямо у pathlib.Path."],
       ["pathlib handles single files well, but historically lacked recursive directory operations.", "Recursive copytree, rmtree, archive creation via make_archive and disk_usage.", "Python 3.14+ added copy() and move() directly onto pathlib.Path."],
       {}],
+     ["os.path",
+   ["Нужны низкоуровневые строковые операции над путями без выделения объектов Path или работа с сырыми слешами ОС.", "Совместимость со старым кодом и горячие циклы, где важна строковая обработка без нормализации.", "В прикладном коде гораздо удобнее и читаемее объектный pathlib.Path (или universal-pathlib для облаков)."],
+   ["You need low-level string path manipulation without allocating Path objects or stripping trailing slashes.", "Legacy compatibility and tight loops where raw string handling without normalization matters.", "In application code, object-oriented pathlib.Path (or universal-pathlib for cloud storage) is far cleaner."],
+   {}],
+
     ["time",
       ["Нужны паузы, замеры интервалов и Unix-метки времени без тяжести объектов datetime.", "Монотонные таймеры (perf_counter, monotonic), sleep() и текущий timestamp.", "Для измерения длительности всегда берите perf_counter() или monotonic(), а не time.time() — системные часы могут переводиться."],
       ["You need delays, elapsed-time measurements and Unix timestamps without datetime overhead.", "Monotonic timers (perf_counter, monotonic), sleep() and current timestamps.", "Always use perf_counter() or monotonic() for durations rather than time.time(), which can jump on clock adjustments."],
@@ -1963,6 +2040,150 @@
 
   ];
 
+  // Порядок популярности членов по модулям (от самого частого к редкому):
+  const POPULAR_API = {
+    os: ["os.environ", "os.getenv", "os.getcwd", "os.makedirs", "os.remove", "os.rename", "os.listdir", "os.walk", "os.scandir", "os.system"],
+    "os.path": ["os.path.join", "os.path.exists", "os.path.isfile", "os.path.isdir", "os.path.dirname", "os.path.basename", "os.path.splitext", "os.path.abspath", "os.path.expanduser"],
+    pathlib: ["pathlib.Path", "pathlib.Path.read_text", "pathlib.Path.write_text", "pathlib.Path.exists", "pathlib.Path.is_file", "pathlib.Path.is_dir", "pathlib.Path.mkdir", "pathlib.Path.glob", "pathlib.Path.rglob", "pathlib.Path.iterdir", "pathlib.Path.unlink", "pathlib.Path.resolve", "pathlib.Path.open"],
+    shutil: ["shutil.copy2", "shutil.copytree", "shutil.rmtree", "shutil.move", "shutil.which", "shutil.disk_usage", "shutil.make_archive"],
+    datetime: ["datetime.datetime", "datetime.date", "datetime.time", "datetime.timedelta", "datetime.timezone", "datetime.datetime.now", "datetime.datetime.fromisoformat", "datetime.datetime.strftime", "datetime.datetime.strptime"],
+    time: ["time.sleep", "time.perf_counter", "time.monotonic", "time.time"],
+    zoneinfo: ["zoneinfo.ZoneInfo", "zoneinfo.available_timezones"],
+    json: ["json.loads", "json.dumps", "json.load", "json.dump"],
+    csv: ["csv.reader", "csv.writer", "csv.DictReader", "csv.DictWriter"],
+    tomllib: ["tomllib.loads", "tomllib.load"],
+    sqlite3: ["sqlite3.connect", "sqlite3.Connection", "sqlite3.Connection.execute", "sqlite3.Cursor", "sqlite3.Row"],
+    collections: ["collections.Counter", "collections.defaultdict", "collections.deque", "collections.namedtuple", "collections.ChainMap"],
+    itertools: ["itertools.chain", "itertools.islice", "itertools.groupby", "itertools.product", "itertools.combinations", "itertools.permutations", "itertools.batched"],
+    functools: ["functools.lru_cache", "functools.cache", "functools.partial", "functools.wraps", "functools.singledispatch", "functools.reduce"],
+    operator: ["operator.itemgetter", "operator.attrgetter", "operator.methodcaller", "operator.add", "operator.mul"],
+    dataclasses: ["dataclasses.dataclass", "dataclasses.field", "dataclasses.asdict", "dataclasses.astuple", "dataclasses.replace"],
+    typing: ["typing.Any", "typing.Protocol", "typing.TypedDict", "typing.Literal", "typing.TypeVar", "typing.Annotated", "typing.Final", "typing.Self", "typing.overload", "typing.cast"],
+    enum: ["enum.Enum", "enum.IntEnum", "enum.StrEnum", "enum.Flag", "enum.auto"],
+    abc: ["abc.ABC", "abc.abstractmethod"],
+    contextlib: ["contextlib.contextmanager", "contextlib.asynccontextmanager", "contextlib.suppress", "contextlib.ExitStack", "contextlib.AsyncExitStack", "contextlib.nullcontext"],
+    asyncio: ["asyncio.run", "asyncio.create_task", "asyncio.gather", "asyncio.TaskGroup", "asyncio.timeout", "asyncio.sleep", "asyncio.Queue", "asyncio.Lock", "asyncio.Semaphore", "asyncio.to_thread"],
+    subprocess: ["subprocess.run", "subprocess.CompletedProcess", "subprocess.CalledProcessError", "subprocess.Popen", "subprocess.PIPE"],
+    threading: ["threading.Thread", "threading.Lock", "threading.RLock", "threading.Event", "threading.Semaphore"],
+    "concurrent.futures": ["concurrent.futures.ThreadPoolExecutor", "concurrent.futures.ProcessPoolExecutor", "concurrent.futures.as_completed", "concurrent.futures.Future"],
+    re: ["re.search", "re.findall", "re.finditer", "re.sub", "re.split", "re.compile", "re.fullmatch", "re.match"],
+    logging: ["logging.getLogger", "logging.basicConfig", "logging.Logger", "logging.StreamHandler", "logging.FileHandler"],
+    argparse: ["argparse.ArgumentParser", "argparse.ArgumentParser.add_argument", "argparse.ArgumentParser.parse_args"],
+    unittest: ["unittest.TestCase", "unittest.main", "unittest.mock.patch", "unittest.mock.MagicMock", "unittest.mock.Mock"],
+    hashlib: ["hashlib.sha256", "hashlib.blake2b", "hashlib.file_digest", "hashlib.md5"],
+    secrets: ["secrets.token_urlsafe", "secrets.token_hex", "secrets.token_bytes", "secrets.choice", "secrets.randbelow", "secrets.compare_digest"],
+    random: ["random.randint", "random.choice", "random.choices", "random.sample", "random.shuffle", "random.uniform", "random.random", "random.seed"],
+    math: ["math.sqrt", "math.ceil", "math.floor", "math.log", "math.log10", "math.isclose", "math.gcd", "math.comb", "math.perm", "math.pi", "math.inf"],
+    functions: ["len", "range", "enumerate", "zip", "sorted", "reversed", "map", "filter", "any", "all", "sum", "min", "max", "isinstance", "issubclass", "getattr", "setattr", "hasattr", "open", "print", "dict", "list", "set", "tuple", "str", "int", "float", "bool", "bytes", "type", "property", "classmethod", "staticmethod", "super"],
+
+          // Порция 2: ввод-вывод, строки, математика, структуры и метапрограммирование
+    sys: ["sys.argv", "sys.path", "sys.exit", "sys.stdin", "sys.stdout", "sys.stderr", "sys.version_info", "sys.platform", "sys.modules", "sys.exc_info"],
+    io: ["io.BytesIO", "io.StringIO", "io.TextIOWrapper", "io.BufferedReader", "io.BufferedWriter", "io.FileIO"],
+    tempfile: ["tempfile.NamedTemporaryFile", "tempfile.TemporaryDirectory", "tempfile.SpooledTemporaryFile", "tempfile.mkstemp", "tempfile.gettempdir"],
+    glob: ["glob.glob", "glob.iglob", "glob.escape"],
+    fnmatch: ["fnmatch.fnmatch", "fnmatch.filter", "fnmatch.fnmatchcase"],
+    string: ["string.ascii_letters", "string.ascii_lowercase", "string.ascii_uppercase", "string.digits", "string.hexdigits", "string.punctuation", "string.Template", "string.Formatter"],
+    textwrap: ["textwrap.dedent", "textwrap.fill", "textwrap.wrap", "textwrap.shorten", "textwrap.indent"],
+    pprint: ["pprint.pprint", "pprint.pformat", "pprint.pp"],
+    difflib: ["difflib.unified_diff", "difflib.get_close_matches", "difflib.SequenceMatcher", "difflib.ndiff"],
+    heapq: ["heapq.heappush", "heapq.heappop", "heapq.heapify", "heapq.nlargest", "heapq.nsmallest", "heapq.heappushpop", "heapq.heapreplace", "heapq.merge"],
+    bisect: ["bisect.bisect_left", "bisect.bisect_right", "bisect.insort_left", "bisect.insort_right"],
+    weakref: ["weakref.WeakValueDictionary", "weakref.WeakKeyDictionary", "weakref.WeakSet", "weakref.finalize", "weakref.ref", "weakref.proxy"],
+    copy: ["copy.deepcopy", "copy.copy"],
+    decimal: ["decimal.Decimal", "decimal.localcontext", "decimal.getcontext", "decimal.ROUND_HALF_UP", "decimal.ROUND_HALF_EVEN", "decimal.InvalidOperation"],
+    fractions: ["fractions.Fraction"],
+    statistics: ["statistics.fmean", "statistics.mean", "statistics.median", "statistics.stdev", "statistics.variance", "statistics.quantiles", "statistics.mode", "statistics.correlation"],
+
+          // Интерпретатор, интроспекция, AST, метапрограммирование и отладка
+    sys: ["sys.argv", "sys.path", "sys.exit", "sys.stdin", "sys.stdout", "sys.stderr", "sys.version", "sys.version_info", "sys.platform", "sys.executable", "sys.modules", "sys.exc_info"],
+    inspect: ["inspect.signature", "inspect.getmembers", "inspect.getsource", "inspect.getfile", "inspect.isfunction", "inspect.isclass", "inspect.iscoroutinefunction", "inspect.Parameter", "inspect.Signature"],
+    ast: ["ast.parse", "ast.literal_eval", "ast.walk", "ast.dump", "ast.unparse", "ast.NodeVisitor", "ast.NodeTransformer"],
+    tokenize: ["tokenize.tokenize", "tokenize.generate_tokens", "tokenize.TokenInfo"],
+    dis: ["dis.dis", "dis.Bytecode"],
+    warnings: ["warnings.warn", "warnings.filterwarnings", "warnings.catch_warnings", "warnings.simplefilter"],
+    traceback: ["traceback.format_exc", "traceback.print_exc", "traceback.format_exception", "traceback.extract_tb"],
+    weakref: ["weakref.WeakKeyDictionary", "weakref.WeakValueDictionary", "weakref.WeakSet", "weakref.finalize", "weakref.ref"],
+    copy: ["copy.deepcopy", "copy.copy"],
+    types: ["types.SimpleNamespace", "types.MappingProxyType", "types.ModuleType", "types.FunctionType", "types.MethodType", "types.GenericAlias"],
+    importlib: ["importlib.import_module", "importlib.reload", "importlib.resources.files", "importlib.resources.as_file", "importlib.metadata.version", "importlib.metadata.entry_points"],
+
+    // Математика, статистика, алгоритмы и структуры данных
+    decimal: ["decimal.Decimal", "decimal.getcontext", "decimal.localcontext", "decimal.ROUND_HALF_UP", "decimal.ROUND_HALF_EVEN", "decimal.InvalidOperation"],
+    fractions: ["fractions.Fraction"],
+    statistics: ["statistics.mean", "statistics.fmean", "statistics.median", "statistics.stdev", "statistics.variance", "statistics.quantiles", "statistics.mode"],
+    heapq: ["heapq.heappush", "heapq.heappop", "heapq.heapify", "heapq.nlargest", "heapq.nsmallest", "heapq.heappushpop"],
+    bisect: ["bisect.bisect_left", "bisect.bisect_right", "bisect.insort", "bisect.insort_left"],
+    array: ["array.array"],
+    cmath: ["cmath.phase", "cmath.polar", "cmath.rect", "cmath.sqrt", "cmath.exp", "cmath.log"],
+    graphlib: ["graphlib.TopologicalSorter", "graphlib.CycleError"],
+
+    // Параллелизм, контекст, сигналы, безопасность и диагностика
+    multiprocessing: ["multiprocessing.Process", "multiprocessing.Queue", "multiprocessing.Pool", "multiprocessing.Lock", "multiprocessing.Event", "multiprocessing.Value", "multiprocessing.Array", "multiprocessing.cpu_count"],
+    queue: ["queue.Queue", "queue.LifoQueue", "queue.PriorityQueue", "queue.SimpleQueue", "queue.Empty", "queue.Full"],
+    contextvars: ["contextvars.ContextVar", "contextvars.copy_context", "contextvars.Token"],
+    signal: ["signal.signal", "signal.SIGINT", "signal.SIGTERM", "signal.SIGKILL", "signal.alarm"],
+    uuid: ["uuid.uuid4", "uuid.uuid7", "uuid.uuid5", "uuid.uuid1", "uuid.UUID"],
+    hmac: ["hmac.new", "hmac.compare_digest", "hmac.digest"],
+    getpass: ["getpass.getpass", "getpass.getuser"],
+    pdb: ["pdb.set_trace", "pdb.post_mortem"],
+    timeit: ["timeit.timeit", "timeit.repeat", "timeit.Timer"],
+    tracemalloc: ["tracemalloc.start", "tracemalloc.stop", "tracemalloc.take_snapshot", "tracemalloc.get_traced_memory"],
+    gc: ["gc.collect", "gc.disable", "gc.enable", "gc.get_referrers", "gc.get_objects"],
+    atexit: ["atexit.register", "atexit.unregister"],
+    faulthandler: ["faulthandler.enable", "faulthandler.dump_traceback", "faulthandler.dump_traceback_later"],
+    ctypes: ["ctypes.CDLL", "ctypes.WinDLL", "ctypes.Structure", "ctypes.c_int", "ctypes.c_char_p", "ctypes.c_void_p", "ctypes.POINTER", "ctypes.byref"],
+    pickle: ["pickle.dumps", "pickle.loads", "pickle.dump", "pickle.load"],
+
+
+          // Платформа, системные вызовы, файлы и сериализация
+    platform: ["platform.system", "platform.machine", "platform.python_version", "platform.platform", "platform.release", "platform.processor"],
+    sysconfig: ["sysconfig.get_paths", "sysconfig.get_path", "sysconfig.get_config_var", "sysconfig.get_platform"],
+    runpy: ["runpy.run_module", "runpy.run_path"],
+    pkgutil: ["pkgutil.iter_modules", "pkgutil.walk_packages", "pkgutil.get_data"],
+    compileall: ["compileall.compile_dir", "compileall.compile_file"],
+    shlex: ["shlex.split", "shlex.quote", "shlex.join"],
+    stat: ["stat.S_ISDIR", "stat.S_ISREG", "stat.S_ISLNK", "stat.filemode", "stat.S_IRUSR", "stat.S_IWUSR", "stat.S_IXUSR"],
+    filecmp: ["filecmp.cmp", "filecmp.cmpfiles", "filecmp.dircmp"],
+    fileinput: ["fileinput.input", "fileinput.filename", "fileinput.lineno"],
+    linecache: ["linecache.getline", "linecache.getlines", "linecache.clearcache"],
+    mimetypes: ["mimetypes.guess_type", "mimetypes.guess_extension", "mimetypes.add_type"],
+    pickle: ["pickle.dumps", "pickle.loads", "pickle.dump", "pickle.load", "pickle.HIGHEST_PROTOCOL"],
+    shelve: ["shelve.open"],
+    dbm: ["dbm.open"],
+    plistlib: ["plistlib.loads", "plistlib.dumps", "plistlib.load", "plistlib.dump", "plistlib.FMT_BINARY", "plistlib.FMT_XML"],
+    netrc: ["netrc.netrc"],
+
+    // Локализация, терминал, GUI, звук, системные модули ОС
+    locale: ["locale.getlocale", "locale.setlocale", "locale.getpreferredencoding"],
+    gettext: ["gettext.translation", "gettext.install", "gettext.gettext", "gettext.ngettext"],
+    errno: ["errno.ENOENT", "errno.EACCES", "errno.EEXIST", "errno.ENOSPC", "errno.EPIPE", "errno.ECONNREFUSED", "errno.errorcode"],
+    curses: ["curses.wrapper", "curses.initscr", "curses.newwin", "curses.color_pair"],
+    cmd: ["cmd.Cmd"],
+    code: ["code.interact", "code.InteractiveConsole"],
+    doctest: ["doctest.testmod", "doctest.testfile"],
+    tkinter: ["tkinter.Tk", "tkinter.ttk.Frame", "tkinter.ttk.Button", "tkinter.ttk.Label", "tkinter.ttk.Entry", "tkinter.filedialog.askopenfilename", "tkinter.messagebox.showinfo"],
+    wave: ["wave.open"],
+    winsound: ["winsound.PlaySound", "winsound.MessageBeep"],
+    ctypes: ["ctypes.CDLL", "ctypes.WinDLL", "ctypes.Structure", "ctypes.POINTER", "ctypes.byref", "ctypes.sizeof", "ctypes.c_int", "ctypes.c_char_p", "ctypes.c_void_p"],
+    fcntl: ["fcntl.flock", "fcntl.fcntl", "fcntl.ioctl", "fcntl.LOCK_EX", "fcntl.LOCK_UN"],
+    winreg: ["winreg.OpenKey", "winreg.QueryValueEx", "winreg.SetValueEx", "winreg.CreateKey", "winreg.HKEY_CURRENT_USER", "winreg.HKEY_LOCAL_MACHINE"],
+    resource: ["resource.getrusage", "resource.getrlimit", "resource.setrlimit", "resource.RUSAGE_SELF", "resource.RLIMIT_NOFILE"],
+    pwd: ["pwd.getpwnam", "pwd.getpwuid", "pwd.getpwall"],
+    grp: ["grp.getgrnam", "grp.getgrgid", "grp.getgrall"],
+    keyword: ["keyword.iskeyword", "keyword.issoftkeyword", "keyword.kwlist", "keyword.softkwlist"],
+    calendar: ["calendar.monthrange", "calendar.isleap", "calendar.month", "calendar.Calendar", "calendar.day_name", "calendar.month_name"],
+    colorsys: ["colorsys.rgb_to_hsv", "colorsys.hsv_to_rgb", "colorsys.rgb_to_hls", "colorsys.hls_to_rgb"],
+
+
+  };
+
+  const POPULAR_RANK = new Map();
+  for (const list of Object.values(POPULAR_API)) {
+    list.forEach((id, idx) => { if (!POPULAR_RANK.has(id)) POPULAR_RANK.set(id, idx); });
+  }
+
+
+
   /* ====================================================================
    *  ЛОКАЛИЗАЦИЯ
    * ==================================================================== */
@@ -2007,9 +2228,25 @@
       titleApi: (n) => `Указатель API (${n})`,
       phPk: "Фильтр пакетов…",
       phFn: "Фильтр функций…",
-      sortTopic: "Категории: по № темы (внутри — по доле)",
-      sortAlpha: "Категории: по алфавиту (внутри — А–Я)",
-      sortOut: "Категории: сначала с полной заменой",
+            sortTopic: "По темам", sortTopicTip: "По № темы (внутри — по доле)",
+      sortAlpha: "А–Я", sortAlphaTip: "Категории и пакеты по алфавиту",
+      sortOut: "С заменой", sortOutTip: "Сначала категории с полной заменой",
+      apiSortDoc: "По доке", apiSortDocTip: "В порядке появления в документации",
+      apiSortRank: "По важности", apiSortRankTip: "Сначала ключевые и популярные элементы API",
+
+      apiSortAlpha: "A–Z", apiSortAlphaTip: "По алфавиту (A–Z)",
+
+            dockTip: "Пристыковать к правому краю / плавающее окно",
+       impl_rust: "Rust", impl_c: "C / C++", impl_cython: "Cython",
+ implTip_rust: "Ядро пакета написано на Rust и скомпилировано в машинный код: работает в разы быстрее чистого Python и безопасно по памяти, но требует готового бинарного пакета (wheel) под вашу ОС.",
+ implTip_c: "Критичная часть написана на C/C++ как нативное расширение CPython: даёт высокую скорость, но на редких платформах может потребовать компилятор при установке.",
+ implTip_cython: "Код скомпилирован через Cython в C-расширение: заметно ускоряет работу без полного переписывания на C.",
+
+            shareKind: "доля в задаче",
+      trend_up: "Доля в экосистеме растёт", trend_down: "Доля в экосистеме снижается",
+
+
+
       share: (v) => (v > 0 ? `≥ ${v}% от std` : "Отн.: все"),
       shareTip: "Минимальная доля относительно самого stdlib-модуля (0% — показывать все)",
             st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "есть конкуренты", st_alt_api: "есть аналог",
@@ -2058,8 +2295,11 @@
 
         close: "Закрыть",
       exportJson: "Экспорт JSON", exportMd: "Экспорт Markdown",
-      themeAuto: "Тема: авто", themeDark: "Тема: тёмная", themeLight: "Тема: светлая",
-      langTip: "Язык интерфейса", collapse: "Свернуть / развернуть", catalogTip: "Открыть каталог (Alt+K)",
+    themeAuto: "Авто", themeDark: "Тёмная", themeLight: "Светлая",
+    lblLang: "Язык", lblTheme: "Тема", lblSort: "Порядок", lblLevel: "Сложность",
+    prefsTip: "Настройки отображения и фильтры",
+    langTip: "Язык интерфейса", collapse: "Свернуть / развернуть", catalogTip: "Открыть каталог (Alt+K)",
+
       src: "Доли и оценки сложности — редакторская оценка, а не телеметрия. Лицензии и версии приведены для справки — проверяйте на PyPI.",
       keys: "Горячие клавиши",
       keysList: ["Alt+K — каталог", "Alt+M — показать/скрыть панель", "Alt+L — язык RU/EN", "/ — фокус на фильтр", "Esc — закрыть окно"],
@@ -2072,9 +2312,25 @@
       titleApi: (n) => `API index (${n})`,
       phPk: "Filter packages…",
       phFn: "Filter functions…",
-      sortTopic: "Categories: by topic № (inside — by share)",
-      sortAlpha: "Categories: alphabetical (inside — A–Z)",
-      sortOut: "Categories: full replacements first",
+            sortTopic: "By topic", sortTopicTip: "By topic № (inside — by share)",
+      sortAlpha: "A–Z", sortAlphaTip: "Categories and packages alphabetically",
+      sortOut: "Replaced", sortOutTip: "Categories with full replacements first",
+      apiSortDoc: "Doc order", apiSortDocTip: "Order of appearance in docs",
+      apiSortRank: "By importance", apiSortRankTip: "Key & popular APIs first",
+
+      apiSortAlpha: "A–Z", apiSortAlphaTip: "Alphabetical (A–Z)",
+
+            dockTip: "Dock to right edge / floating window",
+       impl_rust: "Rust", impl_c: "C / C++", impl_cython: "Cython",
+ implTip_rust: "Core engine is written in Rust and compiled to native machine code: orders of magnitude faster than pure Python and memory-safe, requiring a prebuilt wheel for your OS.",
+ implTip_c: "Performance-critical parts are written in C/C++ as a native CPython extension: delivers high speed, though uncommon platforms may need a C compiler to build from source.",
+ implTip_cython: "Compiled via Cython into a native C extension: speeds up execution without rewriting from scratch in C.",
+
+            shareKind: "domain share",
+      trend_up: "Ecosystem share growing", trend_down: "Ecosystem share declining",
+
+
+
       share: (v) => (v > 0 ? `≥ ${v}% of std` : "Rel.: all"),
       shareTip: "Minimum share relative to the stdlib module itself (0% — show all)",
             st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "has alternatives", st_alt_api: "better alternative",
@@ -2123,8 +2379,11 @@
 
         close: "Close",
       exportJson: "Export JSON", exportMd: "Export Markdown",
-      themeAuto: "Theme: auto", themeDark: "Theme: dark", themeLight: "Theme: light",
-      langTip: "Interface language", collapse: "Collapse / expand", catalogTip: "Open catalog (Alt+K)",
+    themeAuto: "Auto", themeDark: "Dark", themeLight: "Light",
+    lblLang: "Language", lblTheme: "Theme", lblSort: "Order", lblLevel: "Difficulty",
+    prefsTip: "Display settings & filters",
+    langTip: "Interface language", collapse: "Collapse / expand", catalogTip: "Open catalog (Alt+K)",
+
       src: "Shares and difficulty ratings are an editorial estimate, not telemetry. Licenses and versions are for reference — verify on PyPI.",
       keys: "Hotkeys",
       keysList: ["Alt+K — catalog", "Alt+M — show/hide panel", "Alt+L — language RU/EN", "/ — focus the filter", "Esc — close dialog"],
@@ -2141,11 +2400,14 @@
   const LS_KEY = "pdn:settings:v3";
     const DEFAULTS = {
         lang: (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en",
-        minShare: 20, maxLevel: 3, sort: "topic", collapsed: false, theme: "auto", pos: null, height: null,
+        minShare: 20, maxLevel: 3, sort: "topic", apiSort: "doc", collapsed: false, prefsOpen: false, theme: "auto",
+
+        pos: null, height: null, docked: false, dockWidth: 330,
         libStatuses: ["outranked", "alt", "active"],
         apiStatuses: ["deprecated", "soft", "alt", "active"],
         offMode: "fold",
     };
+
 
 
   const S = (() => {
@@ -2320,29 +2582,7 @@
     "os.path.basename": ["stdlib", "Path.name", "Свойство .name у объекта Path вместо строковых функций", "The .name property on Path instead of string helpers", "pathlib"],
     "os.path.splitext": ["stdlib", "Path.suffix / Path.stem", "Свойства .suffix и .stem у Path избавляют от распаковки кортежа [0]/[1]", "Path.suffix and Path.stem avoid error-prone tuple indexing [0]/[1]", "pathlib"],
     "os.path.expanduser": ["stdlib", "Path.expanduser() / Path.home()", "Удобнее и нагляднее через методы объекта Path", "Cleaner and more readable via Path instance methods", "pathlib"],
-          // os (запуск команд и файловые операции)
-    "os.system": ["stdlib", "subprocess.run()", "Запускает системную оболочку (риск инъекций) и не перехватывает stdout/stderr", "Invokes a system shell (injection risk) and cannot capture stdout/stderr", "subprocess.html#subprocess.run"],
-    "os.popen": ["stdlib", "subprocess.run(..., capture_output=True)", "Устаревший стиль запуска команд через оболочку; используйте subprocess.run()", "Legacy shell-based command wrapper; prefer subprocess.run()", "subprocess.html#subprocess.run"],
-    "os.makedirs": ["stdlib", "Path.mkdir(parents=True, exist_ok=True)", "В современном коде создание вложенных каталогов удобнее через объект pathlib.Path", "In modern Python, creating nested directories is cleaner via pathlib.Path", "pathlib.html#pathlib.Path.mkdir"],
-    "os.mkdir": ["stdlib", "Path.mkdir()", "Объектный метод pathlib.Path.mkdir() читается чище при работе с путями", "Object-oriented pathlib.Path.mkdir() reads cleaner when working with paths", "pathlib.html#pathlib.Path.mkdir"],
-    "os.remove": ["stdlib", "Path.unlink(missing_ok=True)", "Path.unlink(missing_ok=True) удаляет файл без лишнего try/except FileNotFoundError", "Path.unlink(missing_ok=True) deletes a file without try/except FileNotFoundError boilerplate", "pathlib.html#pathlib.Path.unlink"],
-    "os.unlink": ["stdlib", "Path.unlink(missing_ok=True)", "Объектный аналог для pathlib.Path с поддержкой флага missing_ok=True", "Object-oriented equivalent on pathlib.Path with built-in missing_ok=True support", "pathlib.html#pathlib.Path.unlink"],
-    "os.rename": ["stdlib", "Path.rename() / Path.replace()", "Для атомарной перезаписи существующего файла кроссплатформенно используйте Path.replace()", "For cross-platform atomic overwrite of an existing file, prefer Path.replace()", "pathlib.html#pathlib.Path.replace"],
-    "os.replace": ["stdlib", "Path.replace()", "Объектный метод pathlib.Path.replace() для атомарной замены файла", "Object-oriented pathlib.Path.replace() for atomic file replacement", "pathlib.html#pathlib.Path.replace"],
-    "os.listdir": ["stdlib", "Path.iterdir()", "Возвращает готовые объекты Path вместо голых строк имён файлов", "Yields ready-to-use Path objects instead of raw filename strings", "pathlib.html#pathlib.Path.iterdir"],
-    "os.walk": ["stdlib", "Path.walk() / Path.rglob()", "С Python 3.12 у pathlib.Path появился встроенный метод Path.walk(), а для поиска по маске проще Path.rglob()", "Since Python 3.12 pathlib.Path includes Path.walk(), and Path.rglob() is simpler for pattern matching", "pathlib.html#pathlib.Path.walk"],
-    "os.stat": ["stdlib", "Path.stat()", "Доступно прямо как метод объекта pathlib.Path", "Available directly as a method on pathlib.Path objects", "pathlib.html#pathlib.Path.stat"],
-    "os.chmod": ["stdlib", "Path.chmod()", "Доступно прямо как метод объекта pathlib.Path", "Available directly as a method on pathlib.Path objects", "pathlib.html#pathlib.Path.chmod"],
 
-    // os.path (процедурная работа с путями -> pathlib.Path)
-    "os.path.join": ["stdlib", "Path / 'sub' / 'file'", "Оператор / у pathlib.Path заменяет вложенные вызовы os.path.join()", "The / operator on pathlib.Path replaces nested os.path.join() calls", "pathlib.html#pathlib.Path"],
-    "os.path.exists": ["stdlib", "Path.exists()", "Объектный метод проверки существования пути на pathlib.Path", "Object-oriented existence check on pathlib.Path", "pathlib.html#pathlib.Path.exists"],
-    "os.path.isfile": ["stdlib", "Path.is_file()", "Объектный метод проверки файла на pathlib.Path", "Object-oriented regular-file check on pathlib.Path", "pathlib.html#pathlib.Path.is_file"],
-    "os.path.isdir": ["stdlib", "Path.is_dir()", "Объектный метод проверки каталога на pathlib.Path", "Object-oriented directory check on pathlib.Path", "pathlib.html#pathlib.Path.is_dir"],
-    "os.path.splitext": ["stdlib", "Path.suffix / Path.with_suffix()", "Вместо распаковки кортежа (root, ext) берите p.suffix или меняйте расширение через p.with_suffix()", "Instead of unpacking (root, ext), read p.suffix or change extensions via p.with_suffix()", "pathlib.html#pathlib.Path.suffix"],
-    "os.path.basename": ["stdlib", "Path.name / Path.stem", "p.name даёт имя с расширением, а p.stem — имя файла без расширения", "p.name gives the filename with extension, and p.stem gives the name without extension", "pathlib.html#pathlib.Path.name"],
-    "os.path.dirname": ["stdlib", "Path.parent", "Свойство p.parent (и p.parents) нагляднее вложенных вызовов os.path.dirname()", "The p.parent (and p.parents) property is cleaner than nested os.path.dirname() calls", "pathlib.html#pathlib.Path.parent"],
-    "os.path.abspath": ["stdlib", "Path.resolve()", "Path.resolve() возвращает канонический абсолютный путь и раскрывает символические ссылки", "Path.resolve() returns a canonical absolute path and resolves symlinks", "pathlib.html#pathlib.Path.resolve"],
     // datetime и time
     "datetime.datetime.today": ["stdlib", "datetime.now()", "Не принимает часовой пояс tz; в современном коде используйте datetime.now(timezone.utc) или ZoneInfo", "Accepts no tz argument; prefer datetime.now(timezone.utc) or ZoneInfo in modern code", "#datetime.datetime.now"],
     "datetime.datetime.utcnow": ["stdlib", "datetime.now(timezone.utc)", "Возвращает naive UTC и помечен deprecated в Python 3.12 — передавайте timezone.utc в datetime.now()", "Returns naive UTC and is deprecated since 3.12 — pass timezone.utc to datetime.now()", "#datetime.datetime.now"],
@@ -2807,33 +3047,34 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
 
+  let isSyncingTheme = false;
+
   function syncDocsTheme(mode) {
-    const selects = [...document.querySelectorAll("select")];
-    const nativeSelect = selects.find((sel) => {
-      const vals = [...sel.options].map((o) => o.value);
-      const hasThemeOpts = vals.includes("dark") && vals.includes("light");
-      const onchange = sel.getAttribute("onchange") || "";
-      return hasThemeOpts && (
-        /theme/i.test(onchange) ||
-        /theme/i.test(sel.id) ||
-        /theme/i.test(sel.className) ||
-        !!sel.closest(".theme-selector")
-      );
-    });
+    isSyncingTheme = true;
+    try {
+      const selects = [...document.querySelectorAll("select")];
+      const nativeSelect = selects.find((sel) => {
+        const vals = [...sel.options].map((o) => o.value);
+        return vals.includes("dark") && vals.includes("light");
+      });
 
-    if (nativeSelect) {
-      const target = [...nativeSelect.options].some((o) => o.value === mode)
-        ? mode
-        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      nativeSelect.value = target;
-      nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
-    }
+      if (nativeSelect) {
+        const target = [...nativeSelect.options].some((o) => o.value === mode)
+          ? mode
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        nativeSelect.value = target;
+        nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      }
 
-    try { localStorage.setItem("currentTheme", mode); } catch { /* ignore */ }
-    if (typeof window.activateTheme === "function") {
-      try { window.activateTheme(mode); } catch { /* ignore */ }
+      try { localStorage.setItem("currentTheme", mode); } catch { /* ignore */ }
+      if (typeof window.activateTheme === "function") {
+        try { window.activateTheme(mode); } catch { /* ignore */ }
+      }
+    } finally {
+      setTimeout(() => { isSyncingTheme = false; }, 50);
     }
   }
+
 
 
 
@@ -2934,11 +3175,17 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
 .pdn-legend>summary{cursor:pointer;user-select:none;font-weight:600}
 .pdn-legend-box{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 #${TOOLTIP_ID}{position:fixed;z-index:2147483647;max-width:470px;min-width:290px;max-height:78vh;overflow:auto;padding:14px 16px;border-radius:12px;background:$bg;border:1px solid $bd;box-shadow:$sh;font-size:14px;line-height:1.48;display:none;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
-#${PANEL_ID}{position:fixed;z-index:9999;width:min(320px,94vw);max-height:62vh;display:flex;flex-direction:column;border-radius:10px;background:$bg;border:1px solid $bd;box-shadow:$sh;overflow:hidden}
+#${PANEL_ID}{position:fixed;z-index:9999;width:min(320px,94vw);height:62vh;max-height:92vh;display:flex;flex-direction:column;border-radius:10px;background:$bg;border:1px solid $bd;box-shadow:$sh;overflow:hidden}
+#${PANEL_ID}.pdn-collapsed{height:auto !important}
+#${PANEL_ID}.pdn-docked{top:0 !important;right:0 !important;bottom:0 !important;left:auto !important;height:100vh !important;max-height:none !important;border-radius:0 !important;border-top:0;border-right:0;border-bottom:0;box-shadow:none}
+#${PANEL_ID}.pdn-docked.pdn-collapsed{height:auto !important;bottom:auto !important;border-bottom:1px solid $bd;border-left:1px solid $bd;border-bottom-left-radius:8px !important}
 #${PANEL_ID} .pdn-resizer{position:absolute;top:0;left:10px;right:10px;height:6px;cursor:ns-resize;z-index:2}
+#${PANEL_ID}.pdn-docked .pdn-resizer{top:0;bottom:0;left:0;right:auto;width:6px;height:auto;cursor:ew-resize}
 #${PANEL_ID}.pdn-collapsed .pdn-resizer{display:none}
 #${PANEL_ID}.pdn-snapped{border-radius:10px 10px 0 0;border-bottom:0}
 #${PANEL_ID} .pdn-hdr{display:flex;align-items:center;gap:4px;padding:7px 8px 7px 10px;border-radius:10px 10px 0 0;font-weight:600;user-select:none;background:$hbg;border-bottom:1px solid $bd;cursor:grab}
+#${PANEL_ID}.pdn-docked .pdn-hdr{border-radius:0;cursor:default}
+.pdn-kind-tag{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-right:5px;border-radius:3px;border:1px solid $bd;background:$inp;color:$mut;font:700 9.5px/1 ui-monospace,Menlo,Consolas,monospace;flex-shrink:0;cursor:default}
 #${PANEL_ID}.pdn-collapsed:not(.pdn-snapped) .pdn-hdr{border-radius:10px;border-bottom:0}
 #${PANEL_ID}.pdn-collapsed.pdn-snapped .pdn-hdr{border-bottom:0}
 #${PANEL_ID} .pdn-hdr .pdn-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2950,7 +3197,13 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
 .pdn-seg{display:inline-flex}
 .pdn-seg .pdn-btn{border-radius:0;padding:1px 6px}
 .pdn-seg .pdn-btn:first-child{border-radius:6px 0 0 6px}
-.pdn-seg .pdn-btn:last-child{border-radius:0 6px 6px 0;border-left:0}
+.pdn-seg .pdn-btn:not(:first-child){border-left:0}
+.pdn-seg .pdn-btn:last-child{border-radius:0 6px 6px 0}
+.pdn-seg .pdn-btn+.pdn-btn{border-left:0}
+.pdn-prefs{display:flex;flex-direction:column;gap:6px;padding:7px 8px;background:$hbg;border-bottom:1px solid $bd;font-size:11px}
+.pdn-prefs-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pdn-prefs-row>span{color:$mut;white-space:nowrap}
+.pdn-prefs-row>select{flex:1;min-width:0;padding:2px 6px;font-size:11px}
 .pdn-row-item{display:flex;align-items:center;justify-content:space-between;padding:4px 7px;border-radius:6px}
 .pdn-row-item a{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;word-break:break-all;color:$fg}
 .pdn-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
@@ -2958,6 +3211,10 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
 .pdn-dlg-hdr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:$hbg;border-bottom:1px solid $bd}
 .pdn-dlg-hdr h2{margin:0;padding:0;font-size:16px;border:0;color:$fg;background:none}
 .pdn-bar-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid $bd}
+.pdn-srch-wrap{position:relative;display:flex;align-items:center;flex:1;min-width:220px}
+.pdn-srch-wrap .pdn-input{width:100%;padding-right:24px}
+.pdn-srch-clr{position:absolute;right:5px;border:0;background:transparent;color:$mut;cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;display:none}
+.pdn-srch-clr:hover{color:$fg}
 .pdn-dlg-main{display:flex;flex:1;min-height:0}
 .pdn-nav{width:260px;overflow:auto;border-right:1px solid $bd;padding:8px;display:flex;flex-direction:column;gap:2px}
 .pdn-nav button{text-align:left;border:0;background:transparent;color:$fg;border-radius:6px;padding:3px 6px;cursor:pointer;font-size:12px}
@@ -3394,9 +3651,51 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
     if (isSelf) top.append(h("span", { class: "pdn-tag", text: t("self") }));
 
     top.append(h("span", {
-      class: "pdn-badge", text: share ? `${roleLabel(role)} · ${share}` : roleLabel(role),
+      class: "pdn-badge",
+      text: roleLabel(role),
       style: `background:${rs.bg};border-color:${rs.border};color:${rs.fg}`,
     }));
+
+    const tr = TREND[name];
+    if (share) {
+      const shareChip = h("span", {
+        class: "pdn-chip",
+        style: tr ? "cursor:help" : null,
+        text: share,
+      });
+      if (tr) {
+        shareChip.append(h("span", {
+          text: tr === "up" ? " ▲" : " ▼",
+          style: "font-size:11px;margin-left:1px",
+        }));
+        shareChip.addEventListener("mouseenter", () => {
+          showSymTip(shareChip, `${name} · ${share}`, t(`trend_${tr}`), S.lang === "en" ? "share & trend" : "доля и динамика");
+        });
+        shareChip.addEventListener("mouseleave", hideSymTip);
+      }
+      top.append(shareChip);
+    }
+
+
+
+ const implKey = IMPL[name];
+ if (implKey) {
+   const implChip = h("span", {
+     class: "pdn-chip",
+     style: "cursor:help",
+     text: t(`impl_${implKey}`),
+   });
+
+   implChip.addEventListener("mouseenter", () => {
+     const kindLabel = S.lang === "en" ? "Implementation" : "Реализация ядра";
+     showSymTip(implChip, t(`impl_${implKey}`), t(`implTip_${implKey}`), kindLabel);
+   });
+   implChip.addEventListener("mouseleave", hideSymTip);
+   top.append(implChip);
+ }
+
+
+
     const level = COMPLEXITY[name];
     const cm = COMPLEXITY_META[level];
     if (cm) top.append(h("span", { class: "pdn-chip", text: `${cm.dots} ${cm[S.lang]}`, title: t("level", cm[S.lang], level) }));
@@ -3540,16 +3839,18 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
   tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
   tooltip.addEventListener("mouseleave", scheduleHideTooltip);
 
-  function modNameFromHref(href) {
+  function modNameFromHref(href, allowParent = true) {
     if (!href) return null;
     const clean = href.split("#")[0].split("?")[0];
     const m = clean.match(/(?:^|\/)([A-Za-z0-9_.]+)\.html$/);
     if (!m) return null;
     const full = m[1];
     if (STDLIB_INDEX.has(full)) return full;
+    if (!allowParent) return null;
     const top = full.split(".")[0];
     return STDLIB_INDEX.has(top) ? top : null;
   }
+
 
   /* ====================================================================
    *  СКАНИРОВАНИЕ СТРАНИЦЫ
@@ -3565,7 +3866,8 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
     const seenModules = new Set();
     document.querySelectorAll(".toctree-wrapper a.reference.internal").forEach((anchor) => {
       if (anchor.dataset.pkgMarked) return;
-      const modName = modNameFromHref(anchor.getAttribute("href"));
+      const modName = modNameFromHref(anchor.getAttribute("href"), false);
+
       if (!modName) return;
       const records = STDLIB_INDEX.get(modName);
       anchor.dataset.pkgMarked = "1";
@@ -3595,38 +3897,73 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
       }
     });
     } else {
+    const NOT_DEPRECATED = new Set([
+      "classmethod", "complex", "re.sub", "re.split",
+      "base64.b64decode", "base64.urlsafe_b64decode",
+      "urllib.parse.parse_qs", "urllib.parse.urlencode",
+      "asyncio.gather", "asyncio.Future", "asyncio.Task",
+      "select.epoll", "xml.etree.ElementTree.iterparse",
+    ]);
     const partialDepRe = /\b(?:argument|arguments|parameter|parameters)\s+(?:is|are)\s+deprecated\b|\bpassing\b.+\bas\s+positional\b|\bthe\s+loop\s+parameter\b/i;
 
     document.querySelectorAll("dl.py").forEach((dl) => {
       const dts = [...dl.querySelectorAll(":scope > dt.sig")];
       const dd = dl.querySelector(":scope > dd");
       if (dts.length === 0 || !dd) return;
-      const depBlocks = [...dd.querySelectorAll(".deprecated, .deprecated-removed, .versionmodified.deprecated")]
+
+      const dtIds = dts.map((dt) => dt.id || dt.textContent.trim().split("(")[0].trim()).filter(Boolean);
+      const isExempt = dtIds.length > 0 && dtIds.every((id) => NOT_DEPRECATED.has(id));
+
+      const depBlocks = isExempt ? [] : [...dd.querySelectorAll(".deprecated, .deprecated-removed, .versionmodified.deprecated")]
         .filter((el) => el.closest("dd") === dd && !partialDepRe.test(el.textContent));
       const ownText = [...dd.children].filter((el) => el.tagName !== "DL").map((el) => el.textContent).join(" ");
 
       let baseStatus = "active";
       let noteText = "";
-      if (depBlocks.length > 0) {
-        const txt = depBlocks.map((el) => el.textContent).join(" ");
-        baseStatus = /soft[\s-]+deprecated/i.test(txt) ? "soft" : "deprecated";
-        noteText = txt.replace(/\s+/g, " ").trim().slice(0, 140);
-      } else if (/\bsoft[\s-]+deprecated\b/i.test(ownText)) {
-        baseStatus = "soft"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
-      } else if (/\bdeprecated\s+since\b/i.test(ownText) && !partialDepRe.test(ownText)) {
-        baseStatus = "deprecated"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
+      if (!isExempt) {
+        if (depBlocks.length > 0) {
+          const txt = depBlocks.map((el) => el.textContent).join(" ");
+          baseStatus = /soft[\s-]+deprecated/i.test(txt) ? "soft" : "deprecated";
+          noteText = txt.replace(/\s+/g, " ").trim().slice(0, 140);
+        } else if (/\bsoft[\s-]+deprecated\b/i.test(ownText)) {
+          baseStatus = "soft"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
+        } else if (/\bdeprecated\s+since\b/i.test(ownText) && !partialDepRe.test(ownText)) {
+          baseStatus = "deprecated"; noteText = ownText.replace(/\s+/g, " ").trim().slice(0, 140);
+        }
       }
 
-      dts.forEach((dt) => {
+            const dlCls = dl.classList;
+      let entityKind = "ƒ";
+      if (dlCls.contains("class") || dlCls.contains("exception")) entityKind = "C";
+      else if (dlCls.contains("method") || dlCls.contains("classmethod") || dlCls.contains("staticmethod")) entityKind = "m";
+      else if (dlCls.contains("attribute") || dlCls.contains("data") || dlCls.contains("property")) entityKind = "v";
+      else if ([...dts[0].querySelectorAll("em.property")].some((el) => /\basync\b/.test(el.textContent))) entityKind = "a";
+
+      const seenDlIds = new Set();
+      dts.forEach((dt, dtIdx) => {
         const id = dt.id || dt.textContent.trim().split("(")[0].trim();
         if (!id) return;
+        const isPrimary = dt.id ? !seenDlIds.has(id) : dtIdx === 0 && !seenDlIds.has(id);
+        seenDlIds.add(id);
+
         const hint = API_HINTS[id];
         const status = baseStatus !== "active" ? baseStatus : (hint ? "alt" : "active");
 
-        counts[status] += 1;
-        items.push({ id, el: dt, status, noteText, outranked: false });
-        if (dt.dataset.modernized) return;
+        if (isPrimary) {
+          const sigTxt = dt.textContent.trim();
+          const hasParens = sigTxt.includes("(");
+          const isAsync = /\basync\b/.test(sigTxt);
+          const isClass = /^class\b/.test(sigTxt);
+          const isMethod = !isClass && hasParens && id.split(".").length >= 2 && /^[A-Z]/.test(id.split(".").slice(-2, -1)[0] || "");
+          const memberKind = isClass ? "C" : isAsync ? "a" : isMethod ? "m" : hasParens ? "ƒ" : "v";
+          counts[status] += 1;
+          items.push({ id, el: dt, status, noteText, outranked: false, memberKind, hasHint: !!hint, docOrder: items.length });
+        }
+
+
+        if (!isPrimary || dt.dataset.modernized) return;
         dt.dataset.modernized = "1";
+
 
         const setFolded = (folded) => {
           dd.style.display = folded ? "none" : "";
@@ -3734,23 +4071,65 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
   const panel = h("aside", { id: PANEL_ID, class: "pdn" });
   const header = h("div", { class: "pdn-hdr" });
 
-  const title = h("span", { class: "pdn-title" });
+    const title = h("span", { class: "pdn-title" });
+  const catBtn = h("button", {
+    type: "button", class: "pdn-btn",
+    style: "display:inline-flex;align-items:center;gap:4px;font-weight:600;",
+    onClick: () => toggleCatalog(),
+  });
+  const prefsBtn = h("button", {
+    type: "button", class: "pdn-btn", text: "⚙",
+    onClick: () => {
+      S.prefsOpen = !S.prefsOpen;
+      saveSettings();
+      prefsBox.style.display = S.prefsOpen ? "flex" : "none";
+      prefsBtn.setAttribute("aria-pressed", String(!!S.prefsOpen));
+      placePanel();
+    },
+  });
+  prefsBtn.setAttribute("aria-pressed", String(!!S.prefsOpen));
+
+const dockBtn = h("button", { type: "button", class: "pdn-btn", text: "◫", onClick: () => {
+ S.docked = !S.docked;
+ if (S.docked && S.collapsed) S.collapsed = false;
+ saveSettings();
+ dockBtn.setAttribute("aria-pressed", String(!!S.docked));
+ setCollapsed(!!S.collapsed);
+} });
+
+  dockBtn.setAttribute("aria-pressed", String(!!S.docked));
+
+  const collapseBtn = h("button", { type: "button", class: "pdn-btn", text: "–" });
+  header.append(title, catBtn, prefsBtn, dockBtn, collapseBtn);
+
+  const langLabelEl = h("span");
   const langSeg = h("span", { class: "pdn-seg" });
   const langBtns = ["ru", "en"].map((l) => {
     const b = h("button", { type: "button", class: "pdn-btn", text: l.toUpperCase(), onClick: () => setLang(l) });
     langSeg.append(b);
     return { l, b };
   });
-  const catBtn = h("button", { type: "button", class: "pdn-btn", text: "☰", onClick: () => toggleCatalog() });
-  const themeBtn = h("button", { type: "button", class: "pdn-btn", text: "◐", onClick: () => {
-    S.theme = S.theme === "auto" ? "dark" : S.theme === "dark" ? "light" : "auto";
-    saveSettings();
-    syncDocsTheme(S.theme);
-    applyTheme();
-  } });
 
-  const collapseBtn = h("button", { type: "button", class: "pdn-btn", text: "–" });
-  header.append(title, langSeg, catBtn, themeBtn, collapseBtn);
+  const themeLabelEl = h("span");
+  const themeSeg = h("span", { class: "pdn-seg" });
+  const themeBtns = [["auto", "themeAuto"], ["dark", "themeDark"], ["light", "themeLight"]].map(([mode, key]) => {
+    const b = h("button", {
+      type: "button", class: "pdn-btn", "data-k": key,
+      onClick: () => {
+        S.theme = mode;
+        saveSettings();
+        syncDocsTheme(mode);
+        applyTheme();
+      },
+    });
+    themeSeg.append(b);
+    return { mode, b };
+  });
+
+  const sortLabelEl = h("span");
+  const levelLabelEl = h("span");
+
+
   panel.appendChild(header);
 
   const resizer = h("div", { class: "pdn-resizer" });
@@ -3758,13 +4137,35 @@ panel.appendChild(resizer);
 
   const body = h("div", { class: "pdn-body" });
   const legend = h("div", { style: "display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px 4px;font-size:11px;" });
-  const search = h("input", { type: "search", class: "pdn-input", style: "margin:6px 8px 2px;font-size:12px" });
-  const sortSelect = h("select", { class: "pdn-input", style: "margin:2px 8px 4px;padding:3px 6px;font-size:11.5px" });
-  [["topic", "sortTopic"], ["alpha", "sortAlpha"], ["outranked", "sortOut"]].forEach(([val, key]) => {
-    sortSelect.append(h("option", { value: val, "data-k": key }));
+  const search = h("input", { type: "text", class: "pdn-input", style: "width:100%;padding-right:22px;font-size:12px" });
+  const searchClr = h("button", {
+    type: "button", class: "pdn-srch-clr", text: "×", style: "right:4px;",
+    onClick: () => { search.value = ""; searchClr.style.display = "none"; search.focus(); renderList(); },
   });
-  sortSelect.value = S.sort;
-  if (!isLibraryIndexPage) sortSelect.style.display = "none";
+  const searchWrap = h("div", { style: "position:relative;display:flex;align-items:center;margin:6px 8px 2px;" }, search, searchClr);
+
+    const sortSeg = h("div", { class: "pdn-seg", style: "display:flex;margin:3px 8px 4px;" });
+  const sortModes = isLibraryIndexPage
+    ? [["topic", "sortTopic", "sortTopicTip"], ["alpha", "sortAlpha", "sortAlphaTip"], ["outranked", "sortOut", "sortOutTip"]]
+    : [["doc", "apiSortDoc", "apiSortDocTip"], ["rank", "apiSortRank", "apiSortRankTip"], ["alpha", "apiSortAlpha", "apiSortAlphaTip"]];
+  const sortBtns = sortModes.map(([val, key, tipKey]) => {
+    const b = h("button", {
+      type: "button",
+      class: "pdn-btn",
+      style: "flex:1;font-size:11px;min-height:21px;padding:1px 4px;text-align:center;",
+      onClick: () => {
+        if (isLibraryIndexPage) S.sort = val;
+        else S.apiSort = val;
+        saveSettings();
+        sortBtns.forEach(({ val: v, b: btn }) => btn.setAttribute("aria-pressed", String((isLibraryIndexPage ? S.sort : S.apiSort) === v)));
+        renderList();
+      },
+    });
+    sortSeg.append(b);
+    return { val, key, tipKey, b };
+  });
+
+
 
   const shareLabel = h("span", { style: "white-space:nowrap;font-variant-numeric:tabular-nums;min-width:74px;" });
   const minShareSlider = h("input", { type: "range", min: "0", max: "100", step: "5", style: "flex:1;margin:0;cursor:pointer" });
@@ -3786,7 +4187,8 @@ panel.appendChild(resizer);
     onClick: () => { pinnedExtPkg = null; applyCoverageHighlight(); } });
   coverageBanner.append(coverageText, coverageClear);
 
-  const list = h("div", { style: "overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px;" });
+  const list = h("div", { style: "flex:1;min-height:0;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px;" });
+
     const footer = h("div", { class: "pdn-ftr-wrap" });
   const footerBar = h("div", { class: "pdn-ftr-bar", tabindex: "0" });
   const footerBarLabel = h("span");
@@ -3794,7 +4196,8 @@ panel.appendChild(resizer);
 
   const footerPop = h("div", { class: "pdn-ftr-pop" });
   const footerText = h("div");
-  const stDet = h("details", { open: true });
+  const stDet = h("details");
+
   const stSum = h("summary", { style: "cursor:pointer;font-weight:600" });
   const stBox = h("div", { style: "display:flex;flex-direction:column;gap:4px;margin-top:4px;" });
   stDet.append(stSum, stBox);
@@ -3815,8 +4218,23 @@ panel.appendChild(resizer);
     });
   }
 
-  rows = items.map(({ id, el, status, records, noteText, outranked }) => {
+    const KIND_TITLES = {
+    C: ["Класс / исключение", "Class / exception"],
+    m: ["Метод", "Method"],
+    ƒ: ["Функция", "Function"],
+    a: ["Асинхронная функция (async)", "Async coroutine function"],
+    v: ["Атрибут / константа / свойство", "Attribute / constant / property"],
+  };
+
+  rows = items.map(({ id, el, status, records, noteText, outranked, memberKind, hasHint, docOrder }) => {
     const row = h("div", { class: "pdn-row-item" });
+    const leftWrap = h("div", { style: "display:flex;align-items:center;min-width:0;flex:1;" });
+    let kindBadgeEl = null;
+    if (!isLibraryIndexPage && memberKind) {
+      kindBadgeEl = h("span", { class: "pdn-kind-tag", text: memberKind });
+      leftWrap.append(kindBadgeEl);
+    }
+
     const jump = h("a", { href: el.id ? `#${el.id}` : "#", text: id, style: outranked ? "text-decoration:line-through" : "" });
     jump.addEventListener("click", (e) => {
       e.preventDefault();
@@ -3825,7 +4243,8 @@ panel.appendChild(resizer);
       el.style.backgroundColor = getPalette(isDarkTheme()).highlight;
       setTimeout(() => { el.style.backgroundColor = prev; }, 1200);
     });
-    row.append(jump);
+    leftWrap.append(jump);
+    row.append(leftWrap);
 
     const primary = records?.[0] || null;
     const selfEntry = primary?.entries.find(([n, r]) => n === id && r === "stdlib");
@@ -3847,18 +4266,39 @@ panel.appendChild(resizer);
     return {
       id, searchable: searchableParts.join(" "), status, row, jump, outranked, selfShare,
       topicNum: primary ? primary.num : 9999, topicTitle: primary ? primary.topic : "—",
+      memberKind, kindBadgeEl, hasHint, docOrder,
     };
   });
+
 
   function renderList() {
     const q = search.value.trim().toLowerCase();
     const filtered = rows.filter(({ searchable, status }) => enabled.has(status) && (!q || searchable.includes(q)));
     list.textContent = "";
     if (!isLibraryIndexPage) {
-      filtered.forEach(({ row }) => list.appendChild(row));
+      const aMode = S.apiSort || "doc";
+      const statusWeight = { alt: 0, active: 1, soft: 2, deprecated: 3 };
+      const sortedApi = [...filtered].sort((a, b) => {
+        if (aMode === "alpha") return a.id.localeCompare(b.id);
+        if (aMode === "rank") {
+          const pa = POPULAR_RANK.has(a.id) ? POPULAR_RANK.get(a.id) : 99999;
+          const pb = POPULAR_RANK.has(b.id) ? POPULAR_RANK.get(b.id) : 99999;
+          if (pa !== pb) return pa - pb;
+          const wa = statusWeight[a.status] ?? 9;
+          const wb = statusWeight[b.status] ?? 9;
+          if (wa !== wb) return wa - wb;
+          const da = a.id.split(".").length;
+          const db = b.id.split(".").length;
+          if (da !== db) return da - db;
+        }
+        return (a.docOrder ?? 0) - (b.docOrder ?? 0);
+      });
+      sortedApi.forEach(({ row }) => list.appendChild(row));
       return;
     }
-    const mode = sortSelect.value;
+
+
+    const mode = S.sort || "topic";
     const groups = new Map();
     for (const it of filtered) {
       if (!groups.has(it.topicNum)) groups.set(it.topicNum, { num: it.topicNum, title: it.topicTitle, entries: [] });
@@ -4009,24 +4449,46 @@ panel.appendChild(resizer);
   function applyI18n() {
     title.textContent = isLibraryIndexPage ? t("titlePk", items.length) : t("titleApi", items.length);
     search.placeholder = isLibraryIndexPage ? t("phPk") : t("phFn");
-    [...sortSelect.options].forEach((o) => { o.textContent = t(o.dataset.k); });
+sortBtns.forEach(({ val, key, tipKey, b }) => {
+  b.textContent = t(key);
+  b.title = t(tipKey);
+  b.setAttribute("aria-pressed", String((isLibraryIndexPage ? S.sort : (S.apiSort || "doc")) === val));
+});
+
+    dockBtn.title = t("dockTip");
+
       [...levelSelect.options].forEach((o) => { o.textContent = t(o.dataset.k); });
 
     shareLabel.textContent = t("share", Number(S.minShare) || 0);
     minShareSlider.title = t("shareTip");
-    langSeg.title = t("langTip");
-        langBtns.forEach(({ l, b }) => b.setAttribute("aria-pressed", String(S.lang === l)));
-        offModeBtn.textContent = t(S.offMode === "hide" ? "apiModeHide" : "apiModeFold");
-    expandAllBtn.textContent = t(allExpanded ? "resetFold" : "expandAll");
+      langLabelEl.textContent = t("lblLang");
+  themeLabelEl.textContent = t("lblTheme");
+  sortLabelEl.textContent = t("lblSort");
+  levelLabelEl.textContent = t("lblLevel");
+  langSeg.title = t("langTip");
+  langBtns.forEach(({ l, b }) => b.setAttribute("aria-pressed", String(S.lang === l)));
+  themeBtns.forEach(({ mode, b }) => {
+    b.textContent = t(b.dataset.k);
+    b.setAttribute("aria-pressed", String(S.theme === mode));
+  });
+  offModeBtn.textContent = t(S.offMode === "hide" ? "apiModeHide" : "apiModeFold");
+  expandAllBtn.textContent = t(allExpanded ? "resetFold" : "expandAll");
 
+  catBtn.textContent = `☰ ${t("catalog")}`;
+  catBtn.title = t("catalogTip");
+  prefsBtn.title = t("prefsTip");
+  collapseBtn.title = t("collapse");
 
-    catBtn.title = t("catalogTip");
-    themeBtn.title = t(S.theme === "auto" ? "themeAuto" : S.theme === "dark" ? "themeDark" : "themeLight");
-    collapseBtn.title = t("collapse");
         footerBarLabel.textContent = t("footerHint");
     footerText.textContent = t("src");
 
-    stSum.textContent = t("statusHelp");
+        stSum.textContent = t("statusHelp");
+    rows.forEach(({ memberKind, kindBadgeEl }) => {
+      if (kindBadgeEl && memberKind && KIND_TITLES[memberKind]) {
+        kindBadgeEl.title = S.lang === "en" ? KIND_TITLES[memberKind][1] : KIND_TITLES[memberKind][0];
+      }
+    });
+
     keysSum.textContent = t("keys");
 
     keysBox.textContent = "";
@@ -4105,9 +4567,12 @@ panel.appendChild(resizer);
     S.lang = l; saveSettings(); applyTheme();
   }
 
-  search.addEventListener("input", renderList);
-  sortSelect.addEventListener("change", () => { S.sort = sortSelect.value; saveSettings(); renderList(); });
-  minShareSlider.addEventListener("input", () => {
+    search.addEventListener("input", () => {
+    searchClr.style.display = search.value ? "block" : "none";
+    renderList();
+  });
+
+    minShareSlider.addEventListener("input", () => {
     S.minShare = Number(minShareSlider.value) || 0;
     saveSettings();
     shareLabel.textContent = t("share", S.minShare);
@@ -4116,25 +4581,42 @@ panel.appendChild(resizer);
     if (activeTip && tooltip.style.display === "block") fillTooltip(activeTip.modName, activeTip.records);
   });
   levelSelect.addEventListener("change", () => {
-  S.maxLevel = Number(levelSelect.value) || 3;
-  saveSettings();
-  refreshPills();
-  inlineRefresh.forEach((fn) => fn());
-  if (activeTip && tooltip.style.display === "block") fillTooltip(activeTip.modName, activeTip.records);
-});
+    S.maxLevel = Number(levelSelect.value) || 3;
+    saveSettings();
+    refreshPills();
+    inlineRefresh.forEach((fn) => fn());
+    if (activeTip && tooltip.style.display === "block") fillTooltip(activeTip.modName, activeTip.records);
+  });
 
-const setCollapsed = (c) => {
-  S.collapsed = c; saveSettings();
-  body.style.display = c ? "none" : "flex";
-  panel.classList.toggle("pdn-collapsed", !!c);
-  collapseBtn.textContent = c ? "+" : "–";
-  placePanel();
-};
-
+  const setCollapsed = (c) => {
+    const next = S.docked ? false : !!c;
+    S.collapsed = next; saveSettings();
+    body.style.display = next ? "none" : "flex";
+    panel.classList.toggle("pdn-collapsed", next);
+    collapseBtn.textContent = next ? "+" : "–";
+    placePanel();
+  };
 
   collapseBtn.addEventListener("click", () => setCollapsed(!S.collapsed));
 
-      body.append(legend, apiCtrlBar, shareBar, levelSelect, search, sortSelect, coverageBanner, list, footer);
+  const levelRow = h("div", { class: "pdn-prefs-row" }, levelLabelEl, levelSelect);
+  if (!isLibraryIndexPage) levelRow.style.display = "none";
+
+  const prefsBox = h("div", { class: "pdn-prefs", style: S.prefsOpen ? "" : "display:none" },
+    h("div", { class: "pdn-prefs-row" }, langLabelEl, langSeg),
+    h("div", { class: "pdn-prefs-row" }, themeLabelEl, themeSeg),
+    levelRow,
+    shareBar
+  );
+  levelSelect.style.margin = "0";
+  shareBar.style.padding = "2px 0 0";
+
+  body.append(prefsBox, searchWrap, sortSeg, legend, apiCtrlBar, coverageBanner, list, footer);
+
+
+
+
+
 
 
 
@@ -4153,6 +4635,45 @@ const setCollapsed = (c) => {
   }
 
   function placePanel() {
+    panel.classList.toggle("pdn-docked", !!S.docked);
+    collapseBtn.style.display = S.docked ? "none" : "";
+    if (S.docked) {
+      if (S.collapsed) {
+        S.collapsed = false;
+        body.style.display = "flex";
+        panel.classList.remove("pdn-collapsed");
+        collapseBtn.textContent = "–";
+      }
+      const w = Math.min(Math.max(260, Number(S.dockWidth) || 330), Math.max(280, Math.floor(window.innerWidth * 0.5)));
+      panel.style.width = `${w}px`;
+      panel.style.left = "auto";
+      panel.style.right = "0px";
+      panel.style.top = "0px";
+      panel.style.bottom = "0px";
+      panel.style.height = "100vh";
+      panel.style.maxHeight = "100vh";
+      panel.classList.remove("pdn-snapped");
+      document.documentElement.style.overflow = "hidden";
+      document.documentElement.style.height = "100%";
+      document.body.style.overflowY = "auto";
+      document.body.style.overflowX = "hidden";
+      document.body.style.height = "100vh";
+      document.body.style.width = `calc(100vw - ${w}px)`;
+      document.body.style.margin = "0";
+      return;
+    }
+
+    document.documentElement.style.overflow = "";
+    document.documentElement.style.height = "";
+    document.body.style.overflowY = "";
+    document.body.style.overflowX = "";
+    document.body.style.height = "";
+    document.body.style.width = "";
+    document.body.style.margin = "";
+    panel.style.width = "";
+
+
+
     if (S.pos && Number.isFinite(S.pos.x)) {
       const x = Math.min(Math.max(0, S.pos.x), Math.max(0, window.innerWidth - 80));
       panel.style.left = `${x}px`;
@@ -4189,7 +4710,7 @@ const setCollapsed = (c) => {
   placePanel();
 
   header.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button")) return;
+    if (S.docked || e.target.closest("button")) return;
     const r = panel.getBoundingClientRect();
     const dx = e.clientX - r.left;
     const dy = e.clientY - r.top;
@@ -4222,11 +4743,7 @@ const setCollapsed = (c) => {
       header.style.cursor = "";
       const rr = panel.getBoundingClientRect();
       const snappedBottom = panel.classList.contains("pdn-snapped");
-      S.pos = {
-        x: Math.round(rr.left),
-        y: Math.round(rr.top),
-        snappedBottom,
-      };
+      S.pos = { x: Math.round(rr.left), y: Math.round(rr.top), snappedBottom };
       saveSettings();
     };
 
@@ -4238,6 +4755,7 @@ const setCollapsed = (c) => {
     if (e.target.closest("button")) return;
     S.pos = null;
     S.height = null;
+    S.dockWidth = 330;
     placePanel();
     saveSettings();
   });
@@ -4246,6 +4764,8 @@ const setCollapsed = (c) => {
     e.preventDefault();
     e.stopPropagation();
     const r = panel.getBoundingClientRect();
+    const startX = e.clientX;
+    const startW = r.width;
     const startY = e.clientY;
     const startH = r.height;
     const startBottom = r.bottom;
@@ -4254,6 +4774,13 @@ const setCollapsed = (c) => {
     resizer.setPointerCapture(e.pointerId);
 
     const move = (ev) => {
+   if (S.docked) {
+     const w = Math.min(Math.max(260, startW + (startX - ev.clientX)), Math.max(280, Math.floor(window.innerWidth * 0.5)));
+     panel.style.width = `${Math.round(w)}px`;
+     document.body.style.width = `calc(100vw - ${Math.round(w)}px)`;
+     return;
+   }
+
       const dy = startY - ev.clientY;
       if (snapped) {
         const h = Math.min(Math.max(minH, startH + dy), window.innerHeight - 16);
@@ -4273,15 +4800,18 @@ const setCollapsed = (c) => {
       resizer.removeEventListener("pointermove", move);
       resizer.removeEventListener("pointerup", up);
       const rr = panel.getBoundingClientRect();
-      S.height = Math.round(rr.height);
-      if (!snapped && S.pos) S.pos.y = Math.round(rr.top);
+      if (S.docked) {
+        S.dockWidth = Math.round(rr.width);
+      } else {
+        S.height = Math.round(rr.height);
+        if (!snapped && S.pos) S.pos.y = Math.round(rr.top);
+      }
       saveSettings();
     };
 
     resizer.addEventListener("pointermove", move);
     resizer.addEventListener("pointerup", up);
   });
-
 
 
   /* ====================================================================
@@ -4293,19 +4823,19 @@ const setCollapsed = (c) => {
     let overlay = null, content = null, nav = null, resultsInfo = null;
     const api = { open: false };
 
-    const deepTexts = (name) => {
+        const deepTexts = (name) => {
       const p = PKG[name];
       return p ? [p.ru.p, p.ru.w, p.ru.n, p.en.p, p.en.w, p.en.n].join(" ") : "";
     };
     const entryText = (name, role, desc) =>
-      [name, role, ROLE_I18N[role]?.en, desc, DESC_EN[name] || "", deepTexts(name)].join(" ").toLowerCase();
+      [name, role, ROLE_I18N[role]?.en, desc, DESC_EN[name] || "", KEYWORDS[name] || "", deepTexts(name)].join(" ").toLowerCase();
 
     function filtered() {
       const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       const out = [];
       for (const [num, topic, entries] of TOPICS) {
         const [tdRu, tdEn] = TOPIC_DESC[num] || ["", ""];
-          const topicText = `${topic} ${TOPIC_EN[num - 1] || ""} ${tdRu} ${tdEn} #${num}`.toLowerCase();
+        const topicText = `${topic} ${TOPIC_EN[num - 1] || ""} ${tdRu} ${tdEn} #${num}`.toLowerCase();
 
         const topicHit = tokens.length > 0 && tokens.every((tk) => topicText.includes(tk));
         const ents = entries.filter(([name, role, , desc]) => {
@@ -4316,10 +4846,32 @@ const setCollapsed = (c) => {
           const text = entryText(name, role, desc);
           return tokens.every((tk) => text.includes(tk) || topicText.includes(tk));
         });
-        if (ents.length) out.push({ num, topic, entries, ents });
+        if (ents.length) {
+          let bestShare = -1;
+          let exactMatch = false;
+          if (tokens.length) {
+            for (const [name, , share] of ents) {
+              const nl = name.toLowerCase();
+              if (tokens.some((tk) => nl === tk)) exactMatch = true;
+              if (tokens.some((tk) => nl.includes(tk))) {
+                const sv = parseShare(share);
+                if (sv !== null && sv > bestShare) bestShare = sv;
+              }
+            }
+          }
+          out.push({ num, topic, entries, ents, bestShare, exactMatch });
+        }
+      }
+      if (tokens.length) {
+        out.sort((a, b) =>
+          (b.exactMatch ? 1 : 0) - (a.exactMatch ? 1 : 0) ||
+          b.bestShare - a.bestShare ||
+          a.num - b.num
+        );
       }
       return out;
     }
+
 
         function matchedRefEntries() {
       const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -4415,8 +4967,20 @@ if (td) lines.push(`> ${td}`, "");
       hdr.append(h2, stats, seg, bJson, bMd, bClose);
 
       const tools = h("div", { class: "pdn-bar-tools" });
-      const input = h("input", { type: "search", class: "pdn-input", style: "flex:1;min-width:220px", value: state.q });
-      input.addEventListener("input", () => { state.q = input.value; render(); });
+      const input = h("input", { type: "text", class: "pdn-input", value: state.q });
+      const clrBtn = h("button", {
+        type: "button", class: "pdn-srch-clr", text: "×",
+        onClick: () => { state.q = ""; input.value = ""; clrBtn.style.display = "none"; input.focus(); render(); },
+      });
+      if (state.q) clrBtn.style.display = "block";
+      input.addEventListener("input", () => {
+        state.q = input.value;
+        clrBtn.style.display = state.q ? "block" : "none";
+        render();
+      });
+      const srchWrap = h("div", { class: "pdn-srch-wrap" }, input, clrBtn);
+
+
       const roleBtns = Object.keys(ROLE_I18N).map((role) => {
         const b = h("button", { type: "button", class: "pdn-btn", "aria-pressed": String(state.roles.has(role)) });
         b.addEventListener("click", () => {
@@ -4430,7 +4994,7 @@ if (td) lines.push(`> ${td}`, "");
       lvl.value = String(state.maxLevel);
       lvl.addEventListener("change", () => { state.maxLevel = Number(lvl.value); render(); });
       resultsInfo = h("span", { class: "pdn-muted" });
-      tools.append(input, ...roleBtns.map((x) => x.b), lvl, resultsInfo);
+      tools.append(srchWrap, ...roleBtns.map((x) => x.b), lvl, resultsInfo);
 
       const main = h("div", { class: "pdn-dlg-main" });
       nav = h("div", { class: "pdn-nav" });
@@ -4439,7 +5003,8 @@ if (td) lines.push(`> ${td}`, "");
       dlg.append(hdr, tools, main);
       overlay.append(dlg);
 
-      api.refs = { h2, stats, lbs, bJson, bMd, bClose, input, roleBtns, lvl };
+            api.refs = { h2, stats, lbs, bJson, bMd, bClose, input, clrBtn, roleBtns, lvl };
+
       document.body.append(overlay);
       setTimeout(() => input.focus(), 30);
     }
@@ -4455,6 +5020,8 @@ if (td) lines.push(`> ${td}`, "");
       r.lbs.forEach(({ l, b }) => b.setAttribute("aria-pressed", String(S.lang === l)));
       r.bJson.textContent = t("exportJson"); r.bMd.textContent = t("exportMd"); r.bClose.title = t("close");
       r.input.placeholder = t("catSearch");
+              r.clrBtn.style.display = r.input.value ? "block" : "none";
+
       r.roleBtns.forEach(({ role, b }) => { b.textContent = roleLabel(role); b.setAttribute("aria-pressed", String(state.roles.has(role))); });
       [...r.lvl.options].forEach((o) => { o.textContent = t(o.dataset.k); });
 
@@ -4521,29 +5088,25 @@ if (td) lines.push(`> ${td}`, "");
     function close() {
       overlay?.remove(); overlay = null; api.open = false;
     }
-    function focusPackage(targetName) {
+        function focusPackage(targetName) {
       if (!overlay) {
         build();
         api.open = true;
-        render();
       }
-      const findCard = () => [...overlay.querySelectorAll(".pdn-card")].find((el) => el.dataset.pkg === targetName);
-      let card = findCard();
-      if (!card) {
-        state.q = "";
-        api.refs.input.value = "";
-        state.roles.clear();
-        state.maxLevel = 3;
-        api.refs.lvl.value = "3";
-        render();
-        card = findCard();
-      }
+      state.q = targetName;
+      api.refs.input.value = targetName;
+      state.roles.clear();
+      state.maxLevel = 3;
+      api.refs.lvl.value = "3";
+      render();
+      const card = [...overlay.querySelectorAll(".pdn-card")].find((el) => el.dataset.pkg === targetName);
       if (card) {
         card.scrollIntoView({ behavior: "smooth", block: "center" });
         card.classList.add("pdn-flash");
         setTimeout(() => card.classList.remove("pdn-flash"), 1600);
       }
     }
+
     Object.assign(api, { openCatalog: open, closeCatalog: close, render, focusPackage });
     return api;
   })();
@@ -4583,11 +5146,41 @@ if (td) lines.push(`> ${td}`, "");
 
   applyTheme();
 
-  const themeObserver = new MutationObserver(() => { if (S.theme === "auto") applyTheme(); });
+  const onDocsThemeChange = () => {
+    if (S.theme !== "auto") {
+      S.theme = "auto";
+      saveSettings();
+    }
+    applyTheme();
+  };
+
+  document.addEventListener("change", (e) => {
+    if (isSyncingTheme || !e.isTrusted) return;
+    const sel = e.target;
+    if (sel?.tagName === "SELECT" && [...sel.options].some((o) => o.value === "dark") && [...sel.options].some((o) => o.value === "light")) {
+      setTimeout(onDocsThemeChange, 0);
+    }
+  }, true);
+
+
+  const themeObserver = new MutationObserver(() => {
+    if (S.theme === "auto") applyTheme();
+  });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (S.theme === "auto") applyTheme();
+  });
+
+  window.addEventListener("pageshow", () => {
+    try {
+      Object.assign(S, DEFAULTS, JSON.parse(localStorage.getItem(LS_KEY) || "{}"));
+    } catch { /* ignore */ }
+    setCollapsed(!!S.collapsed);
+    applyTheme();
+  });
+
   window.addEventListener("resize", placePanel);
 
-
-
 })();
+
