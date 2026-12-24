@@ -2,7 +2,7 @@
 // @name         Python Docs Navigator: stdlib vs modern ecosystem
 // @name:ru      Python Docs Navigator: stdlib и современная экосистема
 // @namespace    https://github.com/ktyz1992/python-docs-navigator
-// @version      3.4.0
+// @version      3.5.0
 // @description  Turns docs.python.org into a bilingual (RU/EN) guide to stdlib modules and their modern alternatives: roles, shares, difficulty, problems solved, install commands, catalog, export.
 // @description:ru Превращает docs.python.org в двуязычный (RU/EN) навигатор по stdlib и современным альтернативам: роли, доли, сложность, решаемые проблемы, команды установки, каталог, экспорт.
 // @author       Leonid Antonov (ktyz1992), Claude (Anthropic), Gemini (Google)
@@ -2227,7 +2227,12 @@
       titlePk: (n) => `Пакеты (${n})`,
       titleApi: (n) => `Указатель API (${n})`,
       phPk: "Фильтр пакетов…",
-      phFn: "Фильтр функций…",
+      phFn: "Фильтр (t:c, t:e, t:f, t:m, t:@, t:a, t:v)…",
+      emptyApiPage: "На этой странице нет определений классов, функций или атрибутов.",
+      noPopNotice: "Для этого модуля рейтинг популярности ещё не составлен — показаны советы и порядок из документации.",
+      themeAutoDark: "◐ Авто (тёмная)",
+      themeAutoLight: "◐ Авто (светлая)",
+
             sortTopic: "По темам", sortTopicTip: "По № темы (внутри — по доле)",
       sortAlpha: "А–Я", sortAlphaTip: "Категории и пакеты по алфавиту",
       sortOut: "С заменой", sortOutTip: "Сначала категории с полной заменой",
@@ -2249,7 +2254,8 @@
 
       share: (v) => (v > 0 ? `≥ ${v}% от std` : "Отн.: все"),
       shareTip: "Минимальная доля относительно самого stdlib-модуля (0% — показывать все)",
-            st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "есть конкуренты", st_alt_api: "есть аналог",
+                     st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "есть конкуренты", st_alt_api: "альтернатива в PyPI", st_alt_std: "аналог в stdlib",
+
 
       st_active: "актуально", st_outranked: "вытеснен",
                hint_stdlib: "современный stdlib", hint_eco: "экосистема PyPI", hint_ctx: "контекст / ловушка",
@@ -2262,7 +2268,9 @@
     stDesc_soft: "Мягко устарел (PEP 387): предупреждений при запуске нет и удаление не планируется, но для нового кода рекомендован более современный способ.",
     stDesc_outranked: "Вытеснен: в экосистеме есть более популярная и не более сложная полная замена или надмножество.",
     stDesc_alt_lib: "Есть конкуренты: у модуля есть востребованные альтернативы или дополнения на PyPI.",
-    stDesc_alt_api: "Есть аналог: функция живая, но в современном Python или на PyPI есть более удобный, быстрый или безопасный способ.",
+     stDesc_alt_std: "Аналог в stdlib: в самой стандартной библиотеке Python есть более современный, удобный или безопасный способ.",
+ stDesc_alt_api: "Альтернатива в PyPI: задача лучше или быстрее решается популярным пакетом из экосистемы PyPI.",
+
     stDesc_active_lib: "Актуально: основной рабочий инструмент в своей задаче.",
     stDesc_active_api: "Актуально: современный и рекомендуемый API без прямой замены.",
 
@@ -2311,7 +2319,12 @@
       titlePk: (n) => `Packages (${n})`,
       titleApi: (n) => `API index (${n})`,
       phPk: "Filter packages…",
-      phFn: "Filter functions…",
+      phFn: "Filter (t:c, t:e, t:f, t:m, t:@, t:a, t:v)…",
+      emptyApiPage: "This page contains no class, function, or attribute definitions.",
+      noPopNotice: "No popularity ranking has been curated for this module yet — showing hints and doc order.",
+      themeAutoDark: "◐ Auto (dark)",
+      themeAutoLight: "◐ Auto (light)",
+
             sortTopic: "By topic", sortTopicTip: "By topic № (inside — by share)",
       sortAlpha: "A–Z", sortAlphaTip: "Categories and packages alphabetically",
       sortOut: "Replaced", sortOutTip: "Categories with full replacements first",
@@ -2333,7 +2346,8 @@
 
       share: (v) => (v > 0 ? `≥ ${v}% of std` : "Rel.: all"),
       shareTip: "Minimum share relative to the stdlib module itself (0% — show all)",
-            st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "has alternatives", st_alt_api: "better alternative",
+                     st_deprecated: "deprecated", st_soft: "soft deprecated", st_alt: "has alternatives", st_alt_api: "PyPI alternative", st_alt_std: "stdlib alternative",
+
 
       st_active: "current", st_outranked: "outranked",
                hint_stdlib: "modern stdlib", hint_eco: "PyPI ecosystem", hint_ctx: "context / caveat",
@@ -2346,7 +2360,9 @@
     stDesc_soft: "Soft deprecated (PEP 387): emits no runtime warning and won't be removed soon, but a newer approach is preferred for new code.",
     stDesc_outranked: "Outranked: the ecosystem has a more popular, no-harder full replacement or superset.",
     stDesc_alt_lib: "Has alternatives: popular PyPI replacements or companions exist for this module.",
-    stDesc_alt_api: "Better alternative: still supported, but modern Python or PyPI offers a cleaner, faster or safer API.",
+     stDesc_alt_std: "Stdlib alternative: Python's own standard library already offers a newer, cleaner or safer API.",
+ stDesc_alt_api: "PyPI alternative: a popular third-party package from PyPI solves this much faster or cleaner.",
+
     stDesc_active_lib: "Current: the primary go-to tool for its domain.",
     stDesc_active_api: "Current: modern, recommended API with no direct replacement.",
 
@@ -2404,7 +2420,8 @@
 
         pos: null, height: null, docked: false, dockWidth: 330,
         libStatuses: ["outranked", "alt", "active"],
-        apiStatuses: ["deprecated", "soft", "alt", "active"],
+             apiStatuses: ["deprecated", "soft", "alt_std", "alt", "active"],
+
         offMode: "fold",
     };
 
@@ -2523,16 +2540,16 @@
     partial: ["functools", "Фиксация части аргументов функции", "Pre-fills a subset of a function's arguments"],
     wraps: ["functools", "Сохранение имени и docstring при написании декораторов", "Preserves function metadata when writing decorators"],
     singledispatch: ["functools", "Перегрузка функций по типу первого аргумента", "Generic function overloading by first argument type"],
-    TaskGroup: ["asyncio", "Группа задач с автоматической отменой при ошибке (Python 3.11+)", "Structured concurrency task group with auto-cancellation (3.11+)"],
-    EventLoop: ["asyncio", "Цикл событий для выполнения асинхронных задач", "Core loop executing async tasks and I/O"],
+    TaskGroup: ["asyncio", "Группа задач с автоматической отменой при ошибке (Python 3.11+)", "Structured concurrency task group with auto-cancellation (3.11+)", "asyncio-task.html#asyncio.TaskGroup"],
+    EventLoop: ["asyncio", "Цикл событий для выполнения асинхронных задач", "Core loop executing async tasks and I/O", "asyncio-eventloop.html#asyncio.EventLoop"],
     deque: ["collections", "Двусторонняя очередь с O(1) добавлением/удалением с краёв", "Double-ended queue with O(1) appends and pops on both ends"],
     Counter: ["collections", "Словарь для быстрого подсчёта количества элементов", "Dict subclass for counting hashable objects"],
     defaultdict: ["collections", "Словарь со значением по умолчанию для новых ключей", "Dict that calls a factory function for missing keys"],
-    ElementTree: ["xml", "Встроенный парсер и генератор XML-деревьев", "Built-in XML tree parser and serializer"],
+    ElementTree: ["xml", "Встроенный парсер и генератор XML-деревьев", "Built-in XML tree parser and serializer", "xml.etree.elementtree.html#xml.etree.ElementTree.ElementTree"],
     BytesIO: ["io", "Поток байтов в памяти с интерфейсом файла", "In-memory byte stream with a file-like interface"],
     StringIO: ["io", "Текстовый поток в памяти с интерфейсом файла", "In-memory text stream with a file-like interface"],
-    ThreadPoolExecutor: ["concurrent", "Пул потоков для параллельного выполнения I/O-задач", "Thread pool for concurrent I/O execution"],
-    ProcessPoolExecutor: ["concurrent", "Пул процессов для параллельных CPU-вычислений в обход GIL", "Process pool for parallel CPU execution bypassing the GIL"],
+    ThreadPoolExecutor: ["concurrent", "Пул потоков для параллельного выполнения I/O-задач", "Thread pool for concurrent I/O execution", "concurrent.futures.html#concurrent.futures.ThreadPoolExecutor"],
+    ProcessPoolExecutor: ["concurrent", "Пул процессов для параллельных CPU-вычислений в обход GIL", "Process pool for parallel CPU execution bypassing the GIL", "concurrent.futures.html#concurrent.futures.ProcessPoolExecutor"],
     ExitStack: ["contextlib", "Динамическое управление переменным числом контекстных менеджеров", "Dynamic management of a variable number of context managers"],
     ContextVar: ["contextvars", "Переменная контекста, изолированная для каждой async-задачи", "Context-local variable isolated per async task or thread"],
     Path: ["pathlib", "Объектно-ориентированный путь к файлу или каталогу", "Object-oriented filesystem path"],
@@ -2817,8 +2834,18 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
           tabindex: "0",
           text: name,
           title: sym ? null : (S.lang === "en" ? `Jump to ${name}` : `Перейти к ${name}`),
-          onClick: (e) => { e.stopPropagation(); hideSymTip(); jumpToPackage(targetPkg, e.currentTarget); },
+          onClick: (e) => {
+            e.stopPropagation();
+            hideSymTip();
+            if (sym) {
+              const targetRel = sym[3] || `${sym[0]}.html#${sym[0]}.${name}`;
+              location.href = `${base}${targetRel}`;
+              return;
+            }
+            jumpToPackage(targetPkg, e.currentTarget);
+          },
         });
+
         if (sym) {
           const kindLabel = S.lang === "en" ? (isClass ? "class" : "function") : (isClass ? "класс" : "функция");
           link.addEventListener("mouseenter", () => showSymTip(link, `${sym[0]}.${name}`, S.lang === "en" ? sym[2] : sym[1], kindLabel));
@@ -3040,7 +3067,13 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
     if (attr === "dark") return true;
     if (attr === "light") return false;
     if (html.classList.contains("dark-theme") || body.classList.contains("dark-theme")) return true;
+    try {
+      const docTheme = (localStorage.getItem("currentTheme") || "").toLowerCase();
+      if (docTheme === "dark") return true;
+      if (docTheme === "light") return false;
+    } catch { /* ignore */ }
     const rgb = getComputedStyle(body).backgroundColor.match(/\d+/g);
+
     if (rgb && rgb.length >= 3) {
       return (Number(rgb[0]) * 299 + Number(rgb[1]) * 587 + Number(rgb[2]) * 114) / 1000 < 128;
     }
@@ -3085,20 +3118,25 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
         fg: "#f0f6fc", muted: "#9ba3ae", desc: "#c9d1d9", cardBg: "#1c2128", selfCardBg: "#222933",
         inputBg: "#0d1117", btnBg: "#21262d", link: "#79c0ff", highlight: "#3b3214",
         roles: {
-          "полная замена": { bg: "#3b1d22", border: "#7a2e38", fg: "#ffb4be" },
-          "компаньон": { bg: "#1a2d44", border: "#2f5685", fg: "#a8d1ff" },
-          "ускоритель / drop-in": { bg: "#1f351a", border: "#3d6b32", fg: "#b7ecaa" },
-          "расширение задачи": { bg: "#2c1f44", border: "#5b3f8c", fg: "#d6bfff" },
-          stdlib: { bg: "#272c34", border: "#454e5c", fg: "#d0d7de" },
-          "надмножество": { bg: "#143538", border: "#2c6e73", fg: "#93e5eb" },
+          // 1. Замена (красный спектр)
+          "полная замена":       { bg: "#3b181c", border: "#8c2d38", fg: "#ffb4be" },
+          // 2. Расширения поверх stdlib (градиент от светло-голубого к глубокому индиго)
+          "компаньон":           { bg: "#172a3e", border: "#2c547d", fg: "#a8d1ff" },
+          "надмножество":        { bg: "#12343b", border: "#256d7a", fg: "#8ce8f2" },
+          "расширение задачи":   { bg: "#241f42", border: "#4d408c", fg: "#cfc2ff" },
+          // 3. База stdlib (нейтральный) и турбо-ускоритель (зелёный)
+          stdlib:                { bg: "#252a32", border: "#424b57", fg: "#d0d7de" },
+          "ускоритель / drop-in":{ bg: "#17331d", border: "#2f6e3c", fg: "#9be9a8" },
         },
         statuses: {
-          deprecated: { rowBg: "#2b1619", border: "#7a2e38", dot: "#f85149" },
-          soft: { rowBg: "#231b35", border: "#5b3f8c", dot: "#a371f7" },
-          alt: { rowBg: "#2b2313", border: "#7c5c1f", dot: "#d29922" },
-          active: { rowBg: "#15261b", border: "#2f6b41", dot: "#3fb950" },
-          outranked: { rowBg: "#2b1619", border: "#7a2e38", dot: "#f85149" },
+          deprecated: { rowBg: "#331418", border: "#8e2f3b", dot: "#ff5c5c" },
+          outranked:  { rowBg: "#331418", border: "#8e2f3b", dot: "#ff5c5c" },
+          soft:       { rowBg: "#261a1d", border: "#663c44", dot: "#e0858c" },
+          alt_std:    { rowBg: "#2b2313", border: "#856422", dot: "#e3b341" },
+          alt:        { rowBg: "#152538", border: "#2f5685", dot: "#58a6ff" },
+          active:     { rowBg: "#14261a", border: "#2d6a40", dot: "#3fb950" },
         },
+
       };
     }
     return {
@@ -3106,22 +3144,28 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
       fg: "#1f2328", muted: "#59636e", desc: "#32383f", cardBg: "#f6f8fa", selfCardBg: "#eef2f6",
       inputBg: "#ffffff", btnBg: "#ffffff", link: "#0969da", highlight: "#fff3b0",
       roles: {
-        "полная замена": { bg: "#ffebe9", border: "#ff8182", fg: "#82071e" },
-        "компаньон": { bg: "#ddf4ff", border: "#54aeff", fg: "#0a3069" },
-        "ускоритель / drop-in": { bg: "#dafbe1", border: "#4ac26b", fg: "#116329" },
-        "расширение задачи": { bg: "#fbefff", border: "#c297ff", fg: "#3e1f79" },
-        stdlib: { bg: "#eaeef2", border: "#afb8c1", fg: "#24292f" },
-        "надмножество": { bg: "#e3f7f8", border: "#4eb3ba", fg: "#0b4f54" },
+        // 1. Замена (красный спектр)
+        "полная замена":       { bg: "#ffebe9", border: "#ff8182", fg: "#82071e" },
+        // 2. Расширения поверх stdlib (градиент от светло-голубого к глубокому индиго)
+        "компаньон":           { bg: "#e6f4ff", border: "#7cc0ff", fg: "#0a3b75" },
+        "надмножество":        { bg: "#d6f3f5", border: "#42a8b0", fg: "#074a50" },
+        "расширение задачи":   { bg: "#eeeaff", border: "#a996ff", fg: "#371f7a" },
+        // 3. База stdlib (нейтральный) и турбо-ускоритель (зелёный)
+        stdlib:                { bg: "#eaeef2", border: "#afb8c1", fg: "#24292f" },
+        "ускоритель / drop-in":{ bg: "#dafbe1", border: "#4ac26b", fg: "#116329" },
       },
       statuses: {
-        deprecated: { rowBg: "#fdf2f2", border: "#e5a3a3", dot: "#c62828" },
-        soft: { rowBg: "#f3f1fc", border: "#c2b7eb", dot: "#5e35b1" },
-        alt: { rowBg: "#fffaf0", border: "#e6c770", dot: "#b7791f" },
-        active: { rowBg: "#f6fbf7", border: "#cce3d0", dot: "#2e7d32" },
-        outranked: { rowBg: "#fdf2f2", border: "#e5a3a3", dot: "#c62828" },
+        deprecated: { rowBg: "#fdeaea", border: "#e08b8b", dot: "#c62828" },
+        outranked:  { rowBg: "#fdeaea", border: "#e08b8b", dot: "#c62828" },
+        soft:       { rowBg: "#fdf5f5", border: "#e8bcbc", dot: "#d46a6a" },
+        alt_std:    { rowBg: "#fff9e6", border: "#e6c25a", dot: "#b7791f" },
+        alt:        { rowBg: "#eef6ff", border: "#79b8ff", dot: "#0969da" },
+        active:     { rowBg: "#f2fbf4", border: "#b7dec0", dot: "#2e7d32" },
       },
+
     };
   }
+
 
   function paintVars(el, pal) {
     const v = {
@@ -3186,6 +3230,17 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
 #${PANEL_ID} .pdn-hdr{display:flex;align-items:center;gap:4px;padding:7px 8px 7px 10px;border-radius:10px 10px 0 0;font-weight:600;user-select:none;background:$hbg;border-bottom:1px solid $bd;cursor:grab}
 #${PANEL_ID}.pdn-docked .pdn-hdr{border-radius:0;cursor:default}
 .pdn-kind-tag{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-right:5px;border-radius:3px;border:1px solid $bd;background:$inp;color:$mut;font:700 9.5px/1 ui-monospace,Menlo,Consolas,monospace;flex-shrink:0;cursor:default}
+.pdn-tree-rail{position:relative;width:11px;align-self:stretch;margin:-4px 3px -4px -2px;flex-shrink:0}
+.pdn-tree-rail::before,.pdn-tree-rail::after{content:"";position:absolute;background:$lnk;opacity:.75}
+.pdn-tree-anchor .pdn-tree-rail::before{left:4px;top:50%;bottom:-4px;width:1.5px}
+.pdn-tree-anchor .pdn-tree-rail::after{left:1.5px;top:calc(50% - 3px);width:6.5px;height:6.5px;border-radius:50%;background:$lnk;opacity:1}
+.pdn-tree-pass .pdn-tree-rail::before{left:4px;top:-4px;bottom:-4px;width:1.5px;opacity:.45}
+.pdn-tree-mid .pdn-tree-rail::before{left:4px;top:-4px;bottom:-4px;width:1.5px}
+.pdn-tree-mid .pdn-tree-rail::after{left:4px;top:50%;right:0;height:1.5px}
+.pdn-tree-last .pdn-tree-rail::before{left:4px;top:-4px;height:calc(50% + 4px);width:1.5px}
+.pdn-tree-last .pdn-tree-rail::after{left:4px;top:50%;right:0;height:1.5px}
+
+
 #${PANEL_ID}.pdn-collapsed:not(.pdn-snapped) .pdn-hdr{border-radius:10px;border-bottom:0}
 #${PANEL_ID}.pdn-collapsed.pdn-snapped .pdn-hdr{border-bottom:0}
 #${PANEL_ID} .pdn-hdr .pdn-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3204,7 +3259,9 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
 .pdn-prefs-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pdn-prefs-row>span{color:$mut;white-space:nowrap}
 .pdn-prefs-row>select{flex:1;min-width:0;padding:2px 6px;font-size:11px}
-.pdn-row-item{display:flex;align-items:center;justify-content:space-between;padding:4px 7px;border-radius:6px}
+.pdn-row-item{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:4px 7px;border-radius:6px}
+.pdn-view-layer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pdn-view-box{position:absolute;left:4px;right:4px;border-radius:8px;border:1.5px solid $lnk;background:color-mix(in srgb,$lnk 9%,transparent)}
 .pdn-row-item a{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;word-break:break-all;color:$fg}
 .pdn-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
 .pdn-dlg{width:min(1180px,96vw);height:92vh;display:flex;flex-direction:column;background:$bg;border:1px solid $bd;border-radius:12px;box-shadow:$sh;overflow:hidden}
@@ -3858,7 +3915,8 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
 
   const isLibraryIndexPage = /(?:^|\/)library\/(?:index\.html|superseded\.html)?$/.test(location.pathname);
   const items = [];
-  const counts = { deprecated: 0, soft: 0, outranked: 0, alt: 0, active: 0 };
+  const counts = { deprecated: 0, soft: 0, outranked: 0, alt_std: 0, alt: 0, active: 0 };
+
   const sigBadgeRefs = [];
   const dlRefs = [];
 
@@ -3866,7 +3924,8 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
     const seenModules = new Set();
     document.querySelectorAll(".toctree-wrapper a.reference.internal").forEach((anchor) => {
       if (anchor.dataset.pkgMarked) return;
-      const modName = modNameFromHref(anchor.getAttribute("href"), false);
+      const modName = modNameFromHref(anchor.getAttribute("href"), true);
+
 
       if (!modName) return;
       const records = STDLIB_INDEX.get(modName);
@@ -3946,19 +4005,29 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
         const isPrimary = dt.id ? !seenDlIds.has(id) : dtIdx === 0 && !seenDlIds.has(id);
         seenDlIds.add(id);
 
-        const hint = API_HINTS[id];
-        const status = baseStatus !== "active" ? baseStatus : (hint ? "alt" : "active");
+     const hint = API_HINTS[id];
+     const hintStatus = hint ? ((hint[0] === "stdlib" || hint[0] === "контекст") ? "alt_std" : "alt") : "active";
+     const status = baseStatus !== "active" ? baseStatus : hintStatus;
+
 
         if (isPrimary) {
           const sigTxt = dt.textContent.trim();
+          const isException = dl.classList.contains("exception") || /^exception\b/.test(sigTxt);
+          const isDecorator = dl.classList.contains("decorator") || sigTxt.startsWith("@");
           const hasParens = sigTxt.includes("(");
           const isAsync = /\basync\b/.test(sigTxt);
-          const isClass = /^class\b/.test(sigTxt);
-          const isMethod = !isClass && hasParens && id.split(".").length >= 2 && /^[A-Z]/.test(id.split(".").slice(-2, -1)[0] || "");
-          const memberKind = isClass ? "C" : isAsync ? "a" : isMethod ? "m" : hasParens ? "ƒ" : "v";
+          const isClass = !isException && (dl.classList.contains("class") || /^class\b/.test(sigTxt));
+          const parts = id.split(".");
+          const prevPart = parts.length >= 2 ? parts[parts.length - 2] : "";
+          const isMethod = !isClass && !isException && !isDecorator && hasParens && /^[A-Z]/.test(prevPart);
+          const parentDl = dl.parentElement?.closest("dl.py");
+          const parentId = parentDl?.querySelector(":scope > dt.sig")?.id || "";
+          const memberKind = isException ? "E" : isDecorator ? "@" : isClass ? "C" : isAsync ? "a" : (isMethod || (parentId && !isClass && !isDecorator && hasParens)) ? "m" : hasParens ? "ƒ" : "v";
           counts[status] += 1;
-          items.push({ id, el: dt, status, noteText, outranked: false, memberKind, hasHint: !!hint, docOrder: items.length });
+          items.push({ id, el: dt, status, noteText, outranked: false, memberKind, parentId, hasHint: !!hint, docOrder: items.length });
+
         }
+
 
 
         if (!isPrimary || dt.dataset.modernized) return;
@@ -4060,7 +4129,8 @@ function showSymTip(anchorEl, titleText, desc, kindLabel) {
    *  ПАНЕЛЬ
    * ==================================================================== */
 
-    const visibleStatuses = isLibraryIndexPage ? ["outranked", "alt", "active"] : ["deprecated", "soft", "alt", "active"];
+     const visibleStatuses = isLibraryIndexPage ? ["outranked", "alt", "active"] : ["deprecated", "soft", "alt_std", "alt", "active"];
+
     const savedStatuses = isLibraryIndexPage ? S.libStatuses : S.apiStatuses;
     const enabled = new Set(
         Array.isArray(savedStatuses)
@@ -4187,7 +4257,9 @@ panel.appendChild(resizer);
     onClick: () => { pinnedExtPkg = null; applyCoverageHighlight(); } });
   coverageBanner.append(coverageText, coverageClear);
 
-  const list = h("div", { style: "flex:1;min-height:0;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px;" });
+  const list = h("div", { style: "position:relative;flex:1;min-height:0;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px;" });
+  const viewLayer = h("div", { class: "pdn-view-layer" });
+
 
     const footer = h("div", { class: "pdn-ftr-wrap" });
   const footerBar = h("div", { class: "pdn-ftr-bar", tabindex: "0" });
@@ -4218,22 +4290,28 @@ panel.appendChild(resizer);
     });
   }
 
-    const KIND_TITLES = {
-    C: ["Класс / исключение", "Class / exception"],
+ const KIND_TITLES = {
+ "@": ["Декоратор", "Decorator"],
+ C: ["Класс", "Class"],
+ "E": ["Исключение (Exception)", "Exception"],
+
     m: ["Метод", "Method"],
     ƒ: ["Функция", "Function"],
     a: ["Асинхронная функция (async)", "Async coroutine function"],
     v: ["Атрибут / константа / свойство", "Attribute / constant / property"],
   };
 
-  rows = items.map(({ id, el, status, records, noteText, outranked, memberKind, hasHint, docOrder }) => {
+
+  rows = items.map(({ id, el, status, records, noteText, outranked, memberKind, hasHint, docOrder, parentId }) => {
     const row = h("div", { class: "pdn-row-item" });
     const leftWrap = h("div", { style: "display:flex;align-items:center;min-width:0;flex:1;" });
     let kindBadgeEl = null;
     if (!isLibraryIndexPage && memberKind) {
+      leftWrap.append(h("span", { class: "pdn-tree-rail" }));
       kindBadgeEl = h("span", { class: "pdn-kind-tag", text: memberKind });
       leftWrap.append(kindBadgeEl);
     }
+
 
     const jump = h("a", { href: el.id ? `#${el.id}` : "#", text: id, style: outranked ? "text-decoration:line-through" : "" });
     jump.addEventListener("click", (e) => {
@@ -4263,22 +4341,83 @@ panel.appendChild(resizer);
         }
       }
     }
-    return {
-      id, searchable: searchableParts.join(" "), status, row, jump, outranked, selfShare,
-      topicNum: primary ? primary.num : 9999, topicTitle: primary ? primary.topic : "—",
-      memberKind, kindBadgeEl, hasHint, docOrder,
-    };
+ return {
+   id, el, searchable: searchableParts.join(" "), status, row, jump, outranked, selfShare,
+   topicNum: primary ? primary.num : 9999, topicTitle: primary ? primary.topic : "—",
+   memberKind, kindBadgeEl, hasHint, docOrder, parentId ,
+ };
+
   });
 
 
+const KIND_ALIAS = {
+c: "C", class: "C", cls: "C",
+e: "E", exc: "E", exception: "E", err: "E", error: "E",
+    f: "ƒ", fn: "ƒ", func: "ƒ", function: "ƒ",
+    m: "m", method: "m",
+    d: "@", dec: "@", decorator: "@", "@": "@",
+    a: "a", async: "a",
+    v: "v", var: "v", attr: "v", prop: "v", const: "v",
+  };
+
+  function parseApiQuery(raw) {
+    let kindFilter = null;
+    const words = [];
+    for (const tok of raw.trim().toLowerCase().split(/\s+/).filter(Boolean)) {
+      const m = tok.match(/^(?:t|type):(.+)$/);
+      if (m && KIND_ALIAS[m[1]]) {
+        kindFilter = KIND_ALIAS[m[1]];
+      } else {
+        words.push(tok);
+      }
+    }
+    return { kindFilter, q: words.join(" ") };
+  }
+
+  function matchScore(id, q) {
+    if (!q) return 0;
+    const low = id.toLowerCase();
+    const shortName = low.split(".").pop();
+    if (low === q || shortName === q) return 0;
+    if (low.startsWith(q) || shortName.startsWith(q)) return 1;
+    if (low.includes(q)) return 2;
+    return 3;
+  }
+
   function renderList() {
-    const q = search.value.trim().toLowerCase();
-    const filtered = rows.filter(({ searchable, status }) => enabled.has(status) && (!q || searchable.includes(q)));
+    const rawQ = search.value;
+    const { kindFilter, q } = isLibraryIndexPage ? { kindFilter: null, q: rawQ.trim().toLowerCase() } : parseApiQuery(rawQ);
+    const filtered = rows.filter(({ searchable, status, memberKind }) =>
+      enabled.has(status) &&
+      (!kindFilter || memberKind === kindFilter) &&
+      (!q || searchable.includes(q))
+    );
     list.textContent = "";
+
     if (!isLibraryIndexPage) {
+      if (items.length === 0) {
+        list.append(h("div", { class: "pdn-muted", style: "padding:12px 8px;text-align:center;line-height:1.45;", text: t("emptyApiPage") }));
+        return;
+      }
+
+      const curMod = modNameFromHref(location.pathname, false) || location.pathname.match(/([^/]+)\.html$/)?.[1] || "";
       const aMode = S.apiSort || "doc";
-      const statusWeight = { alt: 0, active: 1, soft: 2, deprecated: 3 };
+      if (aMode === "rank" && curMod && !(curMod in POPULAR_API)) {
+        list.append(h("div", {
+          class: "pdn-muted",
+          style: "padding:5px 7px;margin-bottom:2px;border-radius:6px;border:1px dashed var(--pdn-bd);font-size:11px;line-height:1.35;",
+          text: t("noPopNotice"),
+        }));
+      }
+
+         const statusWeight = { alt_std: 0, alt: 1, active: 2, soft: 3, deprecated: 4 };
+
       const sortedApi = [...filtered].sort((a, b) => {
+        if (q) {
+          const sa = matchScore(a.id, q);
+          const sb = matchScore(b.id, q);
+          if (sa !== sb) return sa - sb;
+        }
         if (aMode === "alpha") return a.id.localeCompare(b.id);
         if (aMode === "rank") {
           const pa = POPULAR_RANK.has(a.id) ? POPULAR_RANK.get(a.id) : 99999;
@@ -4293,7 +4432,55 @@ panel.appendChild(resizer);
         }
         return (a.docOrder ?? 0) - (b.docOrder ?? 0);
       });
-      sortedApi.forEach(({ row }) => list.appendChild(row));
+      const showTree = (aMode === "doc" || aMode === "alpha") && !q && !kindFilter;
+      const classIds = new Set(
+        sortedApi.filter((x) => x.memberKind === "C" || x.memberKind === "E").map((x) => x.id)
+      );
+      const ownerOf = (it) => {
+        if (it.parentId && classIds.has(it.parentId)) return it.parentId;
+        if (it.memberKind === "C" || it.memberKind === "E") return "";
+        const dot = it.id.lastIndexOf(".");
+        if (dot <= 0) return "";
+        const cand = it.id.slice(0, dot);
+        return classIds.has(cand) ? cand : "";
+      };
+
+      // Находим индекс первого (якорного) и последнего потомка для каждого класса
+      const firstChildIdx = new Map();
+      const lastChildIdx = new Map();
+      if (showTree) {
+        sortedApi.forEach((it, idx) => {
+          const own = ownerOf(it);
+          if (!own) return;
+          if (!firstChildIdx.has(own)) firstChildIdx.set(own, idx);
+          lastChildIdx.set(own, idx);
+        });
+      }
+
+      let activeOwner = "";
+      sortedApi.forEach((it, idx) => {
+        it.row.classList.remove("pdn-tree-anchor", "pdn-tree-pass", "pdn-tree-mid", "pdn-tree-last");
+        if (showTree) {
+          const own = ownerOf(it);
+          if (!activeOwner && classIds.has(it.id) && lastChildIdx.has(it.id) && lastChildIdx.get(it.id) > idx) {
+            activeOwner = it.id;
+            it.row.classList.add("pdn-tree-anchor");
+          } else if (activeOwner) {
+            if (own === activeOwner) {
+              const isLast = lastChildIdx.get(activeOwner) === idx;
+              it.row.classList.add(isLast ? "pdn-tree-last" : "pdn-tree-mid");
+              if (isLast) activeOwner = "";
+            } else {
+              it.row.classList.add("pdn-tree-pass");
+            }
+          }
+        }
+        list.appendChild(it.row);
+      });
+
+
+
+      requestAnimationFrame(updateViewportBox);
       return;
     }
 
@@ -4301,10 +4488,13 @@ panel.appendChild(resizer);
     const mode = S.sort || "topic";
     const groups = new Map();
     for (const it of filtered) {
-      if (!groups.has(it.topicNum)) groups.set(it.topicNum, { num: it.topicNum, title: it.topicTitle, entries: [] });
-      groups.get(it.topicNum).entries.push(it);
+      if (!groups.has(it.topicNum)) groups.set(it.topicNum, { num: it.topicNum, title: it.topicTitle, bestMatch: 3, entries: [] });
+      const g = groups.get(it.topicNum);
+      if (q) g.bestMatch = Math.min(g.bestMatch, matchScore(it.id, q));
+      g.entries.push(it);
     }
     const sorted = [...groups.values()].sort((a, b) => {
+      if (q && a.bestMatch !== b.bestMatch) return a.bestMatch - b.bestMatch;
       if (mode === "alpha") return topicName(a.num, a.title).localeCompare(topicName(b.num, b.title), S.lang);
       if (mode === "outranked") {
         const ao = a.entries.some((x) => x.outranked) ? 0 : 1;
@@ -4330,13 +4520,87 @@ panel.appendChild(resizer);
       list.appendChild(grpHead);
 
       grp.entries.sort((a, b) => {
+        if (q) {
+          const sa = matchScore(a.id, q);
+          const sb = matchScore(b.id, q);
+          if (sa !== sb) return sa - sb;
+        }
         if (mode === "alpha") return a.id.localeCompare(b.id);
         if (mode === "outranked" && a.outranked !== b.outranked) return a.outranked ? -1 : 1;
         return b.selfShare - a.selfShare || a.id.localeCompare(b.id);
       });
       grp.entries.forEach(({ row }) => list.appendChild(row));
     }
+
+    requestAnimationFrame(updateViewportBox);
   }
+
+
+  function updateViewportBox() {
+    if (isLibraryIndexPage || S.collapsed) return;
+    if (!viewLayer.isConnected) list.appendChild(viewLayer);
+    viewLayer.textContent = "";
+
+    const vh = window.innerHeight;
+    const visibleSet = new Set();
+    for (const item of rows) {
+      if (!item.row.isConnected) continue;
+      const dl = item.el.closest("dl.py");
+      const hasNestedDl = dl && dl.querySelector("dd dl.py");
+      const target = hasNestedDl ? item.el : (dl || item.el);
+      const r = target.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 24 && r.top < vh - 24) {
+        visibleSet.add(item.row);
+      }
+    }
+
+
+ if (!visibleSet.size) return;
+
+ const clusters = [];
+ let cur = null;
+ for (const child of list.children) {
+   if (child === viewLayer) continue;
+   if (child.classList.contains("pdn-row-item") && visibleSet.has(child)) {
+     if (!cur) cur = [child, child];
+     else cur[1] = child;
+   } else if (cur) {
+     clusters.push(cur);
+     cur = null;
+   }
+ }
+ if (cur) clusters.push(cur);
+
+    for (const [first, last] of clusters) {
+      const top = Math.max(0, first.offsetTop - 2);
+      const height = (last.offsetTop + last.offsetHeight) - first.offsetTop + 4;
+      viewLayer.appendChild(h("div", {
+        class: "pdn-view-box",
+        style: `top:${top}px;height:${Math.max(18, height)}px;`,
+      }));
+    }
+
+    const isDocOrder = !isLibraryIndexPage && (S.apiSort || "doc") === "doc" && !search.value.trim();
+    if (isDocOrder && clusters.length && !panel.matches(":hover")) {
+      const [first, last] = clusters[0];
+      const boxTop = first.offsetTop - 6;
+      const boxBot = last.offsetTop + last.offsetHeight + 6;
+      const viewTop = list.scrollTop;
+      const viewBot = viewTop + list.clientHeight;
+      if (boxTop < viewTop) {
+        list.scrollTop = Math.max(0, boxTop);
+      } else if (boxBot > viewBot) {
+        list.scrollTop = Math.min(boxTop, boxBot - list.clientHeight);
+      }
+    }
+  }
+
+  let lastListScrollAt = 0;
+  list.addEventListener("wheel", () => { lastListScrollAt = Date.now(); }, { passive: true });
+  list.addEventListener("pointerdown", () => { lastListScrollAt = Date.now(); }, { passive: true });
+
+
+
 
   function syncStatusFold(key) {
     if (isLibraryIndexPage) return;
@@ -4467,10 +4731,15 @@ sortBtns.forEach(({ val, key, tipKey, b }) => {
   levelLabelEl.textContent = t("lblLevel");
   langSeg.title = t("langTip");
   langBtns.forEach(({ l, b }) => b.setAttribute("aria-pressed", String(S.lang === l)));
-  themeBtns.forEach(({ mode, b }) => {
-    b.textContent = t(b.dataset.k);
-    b.setAttribute("aria-pressed", String(S.theme === mode));
-  });
+    const darkNow = isDarkTheme();
+    themeBtns.forEach(({ mode, b }) => {
+      b.textContent = mode === "auto"
+        ? t(darkNow ? "themeAutoDark" : "themeAutoLight")
+        : t(b.dataset.k);
+      b.setAttribute("aria-pressed", String(S.theme === mode));
+    });
+
+
   offModeBtn.textContent = t(S.offMode === "hide" ? "apiModeHide" : "apiModeFold");
   expandAllBtn.textContent = t(allExpanded ? "resetFold" : "expandAll");
 
@@ -4529,14 +4798,15 @@ sortBtns.forEach(({ val, key, tipKey, b }) => {
     setPillStyles(pal);
     sigBadgeRefs.forEach((ref) => {
       if (ref.pill) {
-        const rs = ref.kind === "контекст"
-          ? { bg: pal.statuses.alt.rowBg, border: pal.statuses.alt.border, fg: pal.statuses.alt.dot }
-          : (pal.roles[ref.kind] || pal.roles.stdlib);
-        ref.pill.style.background = rs.bg;
-        ref.pill.style.border = `1px solid ${rs.border}`;
-        ref.pill.style.color = rs.fg;
+        const st = (ref.kind === "stdlib" || ref.kind === "контекст")
+          ? pal.statuses.alt_std
+          : pal.statuses.alt;
+        ref.pill.style.background = st.rowBg;
+        ref.pill.style.border = `1px solid ${st.border}`;
+        ref.pill.style.color = st.dot;
         return;
       }
+
       const { tag, toggle, status } = ref;
       if (tag && status) {
         const st = pal.statuses[status];
@@ -4612,6 +4882,13 @@ sortBtns.forEach(({ val, key, tipKey, b }) => {
   shareBar.style.padding = "2px 0 0";
 
   body.append(prefsBox, searchWrap, sortSeg, legend, apiCtrlBar, coverageBanner, list, footer);
+      if (!isLibraryIndexPage && items.length === 0) {
+    legend.style.display = "none";
+    apiCtrlBar.style.display = "none";
+    searchWrap.style.display = "none";
+    sortSeg.style.display = "none";
+  }
+
 
 
 
@@ -5139,16 +5416,34 @@ if (td) lines.push(`> ${td}`, "");
       search.focus();
     }
   });
-  document.addEventListener("scroll", () => { clearFamilyArrows(); hideSymTip(); }, true);
+  let spyRaf = 0;
+document.addEventListener("scroll", () => {
+clearFamilyArrows();
+hideSymTip();
+if (!spyRaf) {
+ spyRaf = requestAnimationFrame(() => { spyRaf = 0; updateViewportBox(); });
+}
+}, true);
+
 
   setCollapsed(!!S.collapsed);
   if (S.theme !== "auto") syncDocsTheme(S.theme);
 
   applyTheme();
 
-  const onDocsThemeChange = () => {
-    if (S.theme !== "auto") {
+      const syncFromDocsUi = () => {
+    if (isSyncingTheme) return;
+    let nextMode = null;
+    try {
+      const cur = (localStorage.getItem("currentTheme") || "").toLowerCase();
+      if (cur === "auto" || cur === "dark" || cur === "light") nextMode = cur;
+    } catch { /* ignore */ }
+    if (!nextMode) {
       S.theme = "auto";
+      nextMode = isDarkTheme() ? "dark" : "light";
+    }
+    if (S.theme !== nextMode) {
+      S.theme = nextMode;
       saveSettings();
     }
     applyTheme();
@@ -5158,19 +5453,34 @@ if (td) lines.push(`> ${td}`, "");
     if (isSyncingTheme || !e.isTrusted) return;
     const sel = e.target;
     if (sel?.tagName === "SELECT" && [...sel.options].some((o) => o.value === "dark") && [...sel.options].some((o) => o.value === "light")) {
-      setTimeout(onDocsThemeChange, 0);
+      const v = sel.value;
+      if (v === "auto" || v === "dark" || v === "light") {
+        S.theme = v;
+        saveSettings();
+      }
+      applyTheme();
+      setTimeout(syncFromDocsUi, 60);
     }
   }, true);
 
+  let themeTimer = 0;
+  const scheduleThemeSync = () => {
+    if (isSyncingTheme) return;
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(syncFromDocsUi, 60);
+  };
 
-  const themeObserver = new MutationObserver(() => {
-    if (S.theme === "auto") applyTheme();
-  });
+
+  const themeObserver = new MutationObserver(scheduleThemeSync);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
   themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+  if (document.head) {
+    themeObserver.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "media", "href"] });
+  }
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (S.theme === "auto") applyTheme();
   });
+
 
   window.addEventListener("pageshow", () => {
     try {
@@ -5182,5 +5492,18 @@ if (td) lines.push(`> ${td}`, "");
 
   window.addEventListener("resize", placePanel);
 
+  if (location.hash && location.hash.length > 1) {
+    const hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (hashTarget) {
+      setTimeout(() => {
+        hashTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+        const prev = hashTarget.style.backgroundColor;
+        hashTarget.style.backgroundColor = getPalette(isDarkTheme()).highlight;
+        setTimeout(() => { hashTarget.style.backgroundColor = prev; }, 1600);
+      }, 120);
+    }
+  }
+
 })();
+
 
